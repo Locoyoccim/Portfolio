@@ -1,11 +1,9 @@
 import React, { useState } from "react";
 import "/src/components/navbar/navbar.css";
 import { motion } from "framer-motion";
+import { ListIcon, XIcon } from "../icons/Icons.jsx";
 
 function Navbar() {
-  const hamburgerBtn = "bi bi-list";
-  const closeBtn = "bi bi-x";
-  const [btn, setBtn] = useState(hamburgerBtn);
   const [isOpen, setIsOpen] = useState(false);
   const variantNav = {
     visible: { x: 0 },
@@ -18,7 +16,6 @@ function Navbar() {
 
   const onClick = () => {
     if (window.innerWidth <= 769) {
-      setBtn(btn === closeBtn ? hamburgerBtn : closeBtn);
       setIsOpen(isOpen ? false : true);
     }
   };
@@ -27,11 +24,16 @@ function Navbar() {
     <>
       <header id="navbar_container">
         <nav className="navbar">
-          <a href="#sobre_mi" className="logo_container">
+          <a href="#sobre_mi" className="logo_container" aria-label="Ir al inicio">
             <p>&lt; CAHR &#47;&gt;</p>
           </a>
-          <button onClick={() => onClick()} className="btn_hamburger">
-            <i className={btn}></i>
+          <button
+            onClick={() => onClick()}
+            className="btn_hamburger"
+            aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <XIcon /> : <ListIcon />}
           </button>
           <motion.ul
             className={`options`}

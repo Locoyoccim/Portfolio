@@ -1,7 +1,7 @@
 @import url("/src/components/colors.css");
 
 form {
-  margin-top: 80px;
+  margin-top: var(--space-xl);
   background-color: var(--bg_article);
   height: max-content;
   display: flex;
@@ -9,7 +9,7 @@ form {
   z-index: 4;
   bottom: 0;
   width: 100%;
-  padding: 20px 0;
+  padding: var(--space-sm) 0;
   border-top: 3px solid var(--Tittles);
 }
 textarea {
@@ -18,11 +18,11 @@ textarea {
   width: 450px;
   height: 70px;
   resize: none;
-  padding: 10px 10px;
+  padding: var(--space-xs);
   outline: none;
   background-color: var(--white);
   border-radius: 5px;
-  font-size: 16px;
+  font-size: var(--text-small);
 }
 textarea:focus,
 input:focus {
@@ -36,20 +36,40 @@ input:focus {
   border-radius: 10px;
   background: transparent;
   height: 40px;
-  font-size: 22px;
+  font-size: var(--text-lead);
   transition: all 0.5s ease;
 }
 .btn:hover {
-  border: solid 3px black;
-  color: black;
+  background: var(--Tittles);
+  border-color: var(--Tittles);
+  color: var(--white);
+  font-weight: 700;
   transition: all 0.5s ease;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.form_success {
+  color: var(--white);
+  text-align: center;
+  font-size: var(--text-lead);
+  letter-spacing: 1px;
+}
+.form_error {
+  color: var(--white);
+  background: var(--bg_article);
+  border-radius: 5px;
+  padding: var(--space-2xs) var(--space-xs);
+  font-size: var(--text-caption);
+  text-align: center;
 }
 .input_container {
   height: max-content;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 50px;
+  gap: var(--space-lg);
 }
 .email_input {
   display: flex;
@@ -58,33 +78,34 @@ input:focus {
 input {
   width: 270px;
   height: 40px;
-  padding-left: 10px;
+  padding-left: var(--space-xs);
   outline: none;
   border: none;
   border-radius: 5px;
   background-color: var(--white);
-  font-size: 16px;
+  font-size: var(--text-small);
 }
 .carlos_mail {
   width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 10px;
+  margin-top: var(--space-xs);
   color: var(--white);
 }
 .carlos_mail p {
-  font-size: 26px;
+  font-size: var(--text-lead);
   letter-spacing: 2px;
 }
-.email {
+.field_label {
+  display: block;
   color: var(--white);
-  margin-bottom: 5px;
+  margin-bottom: var(--space-2xs);
 }
 @media screen and (max-width: 768px) {
   .input_container {
     flex-direction: column;
-    gap: 25px;
+    gap: var(--space-md);
   }
   input,
   textarea {

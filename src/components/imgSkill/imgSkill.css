@@ -5,10 +5,6 @@
   height: fit-content;
   width: fit-content;
   position: relative;
-  cursor: grab;
-}
-#skill_img_container:active {
-  cursor: grabbing;
 }
 .skill_img {
   position: absolute;
@@ -22,10 +18,10 @@
 .skill_name {
   position: absolute;
   display: inline-block;
-  padding: 10px 20px;
+  padding: var(--space-xs) var(--space-sm);
   background: var(--bg_article);
   color: var(--white);
-  font-size: 20px;
+  font-size: var(--text-body);
   font-weight: 500;
   border-radius: 8px;
   transform: scale(0);

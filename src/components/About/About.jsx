@@ -1,14 +1,14 @@
 import "/src/components/About/about.css";
-import "bootstrap-icons/font/bootstrap-icons.css";
 import { useScramble } from "use-scramble";
 import mentor from "/frontendmentor-svgrepo-com.svg";
 import { motion } from "framer-motion";
 import { useRef } from "react";
+import { GithubIcon, LinkedinIcon, ResumeIcon } from "../icons/Icons.jsx";
 
 function About() {
     const constraintsRef = useRef(null);
     const { ref, replay } = useScramble({
-        text: "Carlos Antonio Hernandez robles",
+        text: "Carlos Antonio Hernandez Robles",
         speed: 0.45,
         tick: 1,
         overflow: true,
@@ -22,17 +22,26 @@ function About() {
                         carlos_360@outlook.es | 374 107 7582 | Tequila, Jal, Mexico
                     </p>
                     <div className="social">
-                        <a href="https://github.com/Locoyoccim" target="_blank">
-                            <i className="bi bi-github"></i>
+                        <a
+                            href="https://github.com/Locoyoccim"
+                            target="_blank"
+                            aria-label="Perfil de GitHub de Carlos"
+                        >
+                            <GithubIcon />
                         </a>
                         <a
                             href="https://www.linkedin.com/in/carlos-antonio-hernandez-robles-1990021a4/"
                             target="_blank"
+                            aria-label="Perfil de LinkedIn de Carlos"
                         >
-                            <i className="bi bi-linkedin"></i>
+                            <LinkedinIcon />
                         </a>
-                        <a href="/Hoja_de_Vida_Carlos.pdf" target="_blank">
-                            <i className="bi bi-file-earmark-person-fill"></i>
+                        <a
+                            href="/Hoja_de_Vida_Carlos.pdf"
+                            target="_blank"
+                            aria-label="Descargar currículum en PDF"
+                        >
+                            <ResumeIcon />
                         </a>
                         <a
                             href="https://www.frontendmentor.io/profile/Locoyoccim"
@@ -42,6 +51,8 @@ function About() {
                                 src={mentor}
                                 alt="FrontEndMentor"
                                 className="frontEndMentor"
+                                width="36"
+                                height="36"
                             />
                         </a>
                     </div>
@@ -58,7 +69,9 @@ function About() {
                         drag
                         dragConstraints={constraintsRef}
                         className="male_computer"
-                        src="/developer_male.jpg"
+                        src="/developer_male.webp"
+                        width="1000"
+                        height="1000"
                         alt="developer"
                     />
                 </motion.div>

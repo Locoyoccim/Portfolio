@@ -9,10 +9,7 @@
   top: 0;
   left: 0;
   z-index: 5;
-  padding: 0 200px;
-}
-#block_navbar {
-  box-shadow: 0 10px 10px -5px rgba(0, 0, 255, 0.5);
+  padding: 0 var(--space-gutter);
 }
 .btn_hamburger,
 .x {
@@ -28,7 +25,7 @@
   align-items: center;
   justify-content: space-between;
   position: relative;
-  gap: 20px;
+  gap: var(--space-sm);
   right: 800px;
 }
 .logo_container {
@@ -49,18 +46,18 @@ li {
   cursor: pointer;
   list-style: none;
   font-weight: 500;
-  font-size: 24px;
+  font-size: var(--text-lead);
   letter-spacing: 2px;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 3;
-  padding: 5px 10px;
+  padding: var(--space-2xs) var(--space-xs);
   overflow: hidden;
   width: 140px;
   height: 45px;
-  gap: 5px;
+  gap: var(--space-2xs);
   border-radius: 10px;
   right: 200px;
 }
@@ -85,7 +82,7 @@ a {
 }
 @media screen and (max-width: 1025px) {
   #navbar_container {
-    padding: 0 50px;
+    padding: 0 var(--space-lg);
   }
 }
 @media screen and (max-width: 768px) {
@@ -98,7 +95,7 @@ a {
     width: 100%;
     background: black;
     justify-content: center;
-    gap: 35px;
+    gap: var(--space-md);
     box-shadow: 0px 30px 55px var(--Tittles);
     overflow: hidden;
   }
@@ -108,12 +105,12 @@ a {
     color: var(--Tittles);
     background: none;
     border: none;
-    font-size: 46px;
+    font-size: 2.875rem;
     cursor: pointer;
     z-index: 3;
   }
   .x_btn {
-    font-size: 58px;
+    font-size: 3.625rem;
   }
   .x {
     display: initial;
@@ -129,6 +126,6 @@ a {
 }
 @media screen and (max-width: 490px) {
   #navbar_container {
-    padding: 20px 20px;
+    padding: var(--space-sm);
   }
 }

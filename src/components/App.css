@@ -4,7 +4,7 @@
   position: relative;
 }
 .main_container {
-  padding: 20px 200px;
+  padding: var(--space-sm) var(--space-gutter);
   position: relative;
   overflow: hidden;
 }
@@ -16,12 +16,20 @@
   flex-direction: column;
   height: max-content;
   margin-top: 100px;
-  gap: 80px;
+  gap: var(--space-xl);
+}
+.content_section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
 }
 .sub_tittles {
   color: var(--Tittles);
   letter-spacing: 3px;
-  font-size: 38px;
+  font-size: var(--text-headline);
+  line-height: 1.15;
   font-style: italic;
   text-align: center;
 }
@@ -33,26 +41,26 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-around;
-  column-gap: 110px;
-  row-gap: 80px;
+  column-gap: var(--space-2xl);
+  row-gap: var(--space-lg);
   height: max-content;
 }
 .experience_container {
   background-color: var(--bg_article);
   border: 5px solid var(--Tittles);
   border-radius: 80px;
-  padding: 80px 20px;
+  padding: var(--space-xl) var(--space-sm);
   display: grid;
-  row-gap: 50px;
+  row-gap: var(--space-lg);
 }
 @media screen and (max-width: 1025px) {
   .main_container {
-    padding: 20px 50px;
+    padding: var(--space-sm) var(--space-lg);
   }
 }
 @media screen and (max-width: 490px) {
   .main_container {
-    padding: 20px 20px;
+    padding: var(--space-sm);
   }
 }
 @media screen and (max-width: 385px) {
@@ -62,6 +70,6 @@
   }
   .skills_list,
   .To_learn {
-    column-gap: 20px;
+    column-gap: var(--space-sm);
   }
 }

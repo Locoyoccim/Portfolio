@@ -2,4 +2,23 @@
   --Tittles: #0073cc;
   --white: #e0effe;
   --bg_article: #0074cc8a;
+
+  /* Spacing scale — see DESIGN.md, page rhythm */
+  --space-2xs: 0.3125rem; /* 5px — icon-to-label micro gaps */
+  --space-xs: 0.625rem; /* 10px — tight, within a control (padding, icon gaps) */
+  --space-sm: 1.25rem; /* 20px — related-element spacing (card padding, form gaps) */
+  --space-md: 2rem; /* 32px — heading-to-content, moderate mobile stacking gaps */
+  --space-lg: 3.125rem; /* 50px — within-section rhythm (cards, entries, headings) */
+  --space-xl: 5rem; /* 80px — between major theme sections, reserved exclusively for section breaks */
+  --space-2xl: 6.875rem; /* 110px — wide icon-grid column gutters */
+  --space-gutter: 12.5rem; /* 200px — page-edge gutter, desktop */
+
+  /* Type scale — see DESIGN.md §3 Typography */
+  --text-caption: 0.875rem; /* 14px — fine print, validation errors */
+  --text-small: 1rem; /* 16px — form fields, compact mobile text */
+  --text-body: 1.25rem; /* 20px — base paragraph copy, metadata, tooltips */
+  --text-lead: 1.5rem; /* 24px — nav items, CTA label, emphasized callouts */
+  --text-title: clamp(1.3125rem, 0.85rem + 2vw, 1.75rem); /* 21px → 28px — entry titles */
+  --text-headline: 2.375rem; /* 38px — section titles */
+  --text-display: clamp(2.1875rem, 1.5rem + 3.1vw, 2.875rem); /* 35px → 46px — hero name reveal */
 }

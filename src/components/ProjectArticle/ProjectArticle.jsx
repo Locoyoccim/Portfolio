@@ -1,45 +1,52 @@
 import React from "react";
 import "/src/components/ProjectArticle/projectArticle.css";
-import Aos from "aos";
+import { GithubIcon, LinkIcon } from "../icons/Icons.jsx";
 
 function ProjectArticle({
   imgProject,
+  projectName,
   description,
   githubLink,
   webLink,
-  html,
-  css,
-  js,
-  reactImg,
+  skills = [],
   direction,
 }) {
-  Aos.init();
   return (
     <>
       {/* direction, "reverse", especifica el sentido que tomara el contenido e la tarjeta */}
       <article
-        id="article_container"
-        className={direction}
+        className={`article_container ${direction || ""}`.trim()}
       >
         <div className="project_preview_img">
-          <img src={imgProject} alt="project img preview" />
+          <img
+            src={imgProject}
+            alt={`Vista previa del proyecto ${projectName}`}
+            loading="lazy"
+          />
         </div>
         <div className="project_details">
           <p className="project_description">{description}</p>
           <div className="skills_links_container">
             <div className="skills">
-              <img src={html} alt="html_img" />
-              <img src={css} alt="css_img" />
-              <img src={js} alt="JS_img" />
-              <img src={reactImg} alt="react_logo" />
+              {skills.map(({ img, name }) => (
+                <img key={name} src={img} alt={name} loading="lazy" />
+              ))}
             </div>
           </div>
           <div className="links">
-            <a href={githubLink} target="_blank">
-              <i className="bi bi-github"></i>
+            <a
+              href={githubLink}
+              target="_blank"
+              aria-label={`Ver el código de ${projectName} en GitHub`}
+            >
+              <GithubIcon />
             </a>
-            <a href={webLink} target="_blank">
-              <i className="bi bi-link"></i>
+            <a
+              href={webLink}
+              target="_blank"
+              aria-label={`Ver ${projectName} en vivo`}
+            >
+              <LinkIcon />
             </a>
           </div>
         </div>

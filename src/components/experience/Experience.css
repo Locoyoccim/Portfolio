@@ -1,26 +1,25 @@
 @import url("/src/components/colors.css");
 
-#experience {
+.experience {
   color: var(--white);
+  max-width: 65ch;
 }
-#experience h3 {
-  font-size: 28px;
+.experience h3 {
+  font-size: var(--text-title);
+  line-height: 1.2;
   font-weight: 700;
   word-spacing: 5px;
-  margin-bottom: 10px;
+  margin-bottom: var(--space-xs);
 }
-#experience p {
+.experience p {
   word-spacing: 5px;
-  line-height: 30px;
+  line-height: 1.5;
 }
 @media screen and (max-width: 717px) {
-  #experience {
+  .experience {
     text-align: center;
   }
-  #experience h3 {
-    font-size: 21px;
-  }
-  #experience p {
-    font-size: 18px;
+  .experience p {
+    font-size: var(--text-small);
   }
 }

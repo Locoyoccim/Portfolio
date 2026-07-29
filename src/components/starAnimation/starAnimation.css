@@ -53,15 +53,21 @@
     --scale: calc(0.5 + var(--i) * 0.03);
     --pulse-duration: calc(1s + var(--i) * 0.05s);
   }
-  @media screen and (max-width: 790) {
+  @media screen and (max-width: 790px) {
     .stars_container {
       height: 4500px;
     }
   }
-  
-  @media screen and (max-width: 425) {
+
+  @media screen and (max-width: 425px) {
     .stars_container {
       height: 6800px;
     }
   }
-  
+
+  @media (prefers-reduced-motion: reduce) {
+    .star,
+    .star::before {
+      animation: none;
+    }
+  }
