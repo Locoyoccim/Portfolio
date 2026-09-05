@@ -1,95 +1,77 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import "/src/components/navbar/navbar.css";
-import { motion } from "framer-motion";
-import { ListIcon, XIcon } from "../icons/Icons.jsx";
+
+const LINKS = [
+  { href: "#proyectos", label: "Proyectos" },
+  { href: "#bitacora", label: "Bitácora" },
+  { href: "#contacto", label: "Contacto" },
+];
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const variantNav = {
-    visible: { x: 0 },
-    hidden: { x: 800 },
-  };
-  const variantLi = {
-    visible: { x: 0, display: 1 },
-    hidden: { x: 200, display: 0 },
-  };
 
-  const onClick = () => {
-    if (window.innerWidth <= 768) {
-      setIsOpen(isOpen ? false : true);
-    }
-  };
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e) => e.key === "Escape" && setIsOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isOpen]);
 
   return (
-    <>
-      <header id="navbar_container">
-        <nav className="navbar">
-          <a href="#sobre_mi" className="logo_container" aria-label="Ir al inicio">
-            <p>&lt; CAHR &#47;&gt;</p>
-          </a>
-          <button
-            onClick={() => onClick()}
-            className="btn_hamburger"
-            aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <XIcon /> : <ListIcon />}
-          </button>
-          <motion.ul
-            className={`options`}
-            variants={variantNav}
-            animate={isOpen ? "visible" : "hidden"}
-            transition={{ ease: "easeInOut", duration: 0.8 }}
-          >
-            <a onClick={() => onClick()} href="#sobre_mi">
-              <motion.li
-                variants={variantLi}
-                animate={isOpen ? "visible" : "hidden"}
-                transition={{ ease: "easeInOut", duration: 0.5, delay: 0.4 }}
-              >
-                Sobre mi
-              </motion.li>
-            </a>
-            <a onClick={() => onClick()} href="#proyectos">
-              <motion.li
-                variants={variantLi}
-                animate={isOpen ? "visible" : "hidden"}
-                transition={{ ease: "easeInOut", duration: 0.5, delay: 0.5 }}
-              >
-                Proyectos
-              </motion.li>
-            </a>
-            <a onClick={() => onClick()} href="#tecnologias">
-              <motion.li
-                variants={variantLi}
-                animate={isOpen ? "visible" : "hidden"}
-                transition={{ ease: "easeInOut", duration: 0.5, delay: 0.6 }}
-              >
-                Tecnologías
-              </motion.li>
-            </a>
-            <a onClick={() => onClick()} href="#experiencia">
-              <motion.li
-                variants={variantLi}
-                animate={isOpen ? "visible" : "hidden"}
-                transition={{ ease: "easeInOut", duration: 0.5, delay: 0.7 }}
-              >
-                Experiencia
-              </motion.li>
-            </a>
-            <a onClick={() => onClick()} href="#contacto">
-              <motion.li
-                variants={variantLi}
-                animate={isOpen ? "visible" : "hidden"}
-                transition={{ ease: "easeInOut", duration: 0.5, delay: 0.8 }}
-              >
-                Contacto
-              </motion.li>
-            </a>
-          </motion.ul>
-        </nav>
-      </header>
-    </>
+    <header className="nav_bar">
+      <a className="nav_logo" href="#top" aria-label="Inicio">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="13" fill="var(--face)" stroke="var(--plate)" strokeWidth="1.5" />
+          <path d="M4 16h24" stroke="var(--radium)" strokeWidth="1.5" />
+          <path
+            d="M10 16h4l2 3 2-3h4"
+            fill="none"
+            stroke="var(--radium)"
+            strokeWidth="2"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+        </svg>
+        <span className="nav_wordmark">CAHR</span>
+        <span className="nav_sub">Desarrollo</span>
+      </a>
+
+      <button
+        className="nav_toggle"
+        onClick={() => setIsOpen((open) => !open)}
+        aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
+        aria-expanded={isOpen}
+        aria-controls="nav_menu"
+      >
+        <span className="placard">{isOpen ? "Cerrar" : "Menú"}</span>
+      </button>
+
+      <nav
+        id="nav_menu"
+        className={`nav_menu ${isOpen ? "is_open" : ""}`}
+        aria-label="Secciones"
+      >
+        <ul>
+          {LINKS.map(({ href, label }) => (
+            <li key={href}>
+              <a href={href} onClick={() => setIsOpen(false)}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a
+          className="nav_cta"
+          href="/Hoja_de_Vida_Carlos.pdf"
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => setIsOpen(false)}
+        >
+          <span className="nav_cta_dot" aria-hidden="true" />
+          Descargar CV
+        </a>
+      </nav>
+    </header>
   );
 }
 

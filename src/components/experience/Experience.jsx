@@ -1,20 +1,15 @@
-import React from "react";
 import "/src/components/experience/Experience.css";
 
-function Experience({ job, children }) {
+function Experience({ code, role, place, children }) {
   return (
-    <>
-      <article
-        className="experience"
-        data-aos="zoom-in"
-        data-aos-duration="2000"
-        data-aos-delay="200"
-        data-aos-once="true"
-      >
-        <h3>{job}</h3>
-        <p>{children}</p>
-      </article>
-    </>
+    <article className="log_entry">
+      <p className="log_code placard">{code}</p>
+      <div className="log_body">
+        <h3 className="log_role">{role}</h3>
+        <p className="log_place">{place}</p>
+        <p className="log_note">{children}</p>
+      </div>
+    </article>
   );
 }
 

@@ -1,133 +1,170 @@
 @import url("/src/components/colors.css");
-#navbar_container {
-  height: 90px;
-  display: flex;
-  align-items: center;
-  position: fixed;
-  width: 100%;
-  background-color: black;
-  top: 0;
-  left: 0;
-  z-index: 5;
-  padding: 0 var(--space-gutter);
-}
-.btn_hamburger,
-.x {
-  display: none;
-}
-.navbar {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-}
-.options {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-  gap: var(--space-sm);
-  right: 800px;
-}
-.logo_container {
-  border-radius: 34px;
-  background: #0073cc;
-  color: var(--white);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-width: 140px;
-  height: 45px;
-  font-style: italic;
-  cursor: pointer;
-  margin-top: 4px;
-}
-li {
-  color: var(--white);
-  cursor: pointer;
-  list-style: none;
-  font-weight: 500;
-  font-size: var(--text-lead);
-  letter-spacing: 2px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 3;
-  padding: var(--space-2xs) var(--space-xs);
-  overflow: hidden;
-  min-width: 140px;
-  width: max-content;
-  height: 45px;
-  gap: var(--space-2xs);
-  border-radius: 10px;
-  right: 200px;
-}
-.options li::after {
-  content: "";
-  background-color: var(--Tittles);
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 100%;
-  transition: 0.5s ease all;
-  z-index: -1;
-  border-radius: 10px;
-}
-a:hover li::after{
-  left: 0;
-  transition: 0.5s ease all;
-  color: var(--white);
-}
-a {
-  text-decoration: none;
-}
-@media screen and (max-width: 1025px) {
-  #navbar_container {
-    padding: 0 var(--space-lg);
-  }
-}
-@media screen and (max-width: 768px) {
-  .options {
-    position: fixed;
-    height: 350px;
-    left: 0;
-    top: 70px;
-    flex-direction: column;
-    width: 100%;
-    background: black;
-    justify-content: center;
-    gap: var(--space-md);
-    box-shadow: 0px 30px 55px var(--Tittles);
-    overflow: hidden;
-  }
-  .btn_hamburger,
-  .x_btn {
-    display: initial;
-    color: var(--Tittles);
-    background: none;
-    border: none;
-    font-size: 2.875rem;
-    cursor: pointer;
-    z-index: 3;
-  }
-  .x_btn {
-    font-size: 3.625rem;
-  }
-  .x {
-    display: initial;
-    position: absolute;
-    top: 20px;
-    right: -20px;
 
-    height: max-content;
+.nav_bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 20;
+  height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 0 var(--space-gutter);
+  background: rgba(11, 13, 15, 0.92);
+  border-bottom: var(--hairline);
+}
+
+/* Logo block: instrument mark, wordmark, engraved sub-label */
+.nav_logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.nav_logo svg {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+.nav_wordmark {
+  font-family: var(--font-placard);
+  font-size: var(--text-mark);
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  color: var(--lum);
+}
+.nav_sub {
+  font-family: var(--font-placard);
+  font-size: var(--text-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--lum-dim);
+  padding-top: 0.35em;
+}
+
+.nav_menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+.nav_menu ul {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  list-style: none;
+  border: var(--hairline);
+  border-radius: var(--radius-plate);
+  padding: 3px;
+}
+.nav_menu ul a {
+  display: block;
+  font-family: var(--font-placard);
+  font-size: var(--text-placard);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--lum-dim);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-plate);
+  border: 1px solid transparent;
+  transition: color var(--dur-state) var(--ease-instrument),
+    border-color var(--dur-state) var(--ease-instrument),
+    background-color var(--dur-state) var(--ease-instrument);
+}
+.nav_menu ul a:hover {
+  color: var(--radium);
+  border-color: var(--radium-dim);
+  background: color-mix(in srgb, var(--radium) 6%, transparent);
+}
+
+/* Primary action: the engaged switch from the panel's button vocabulary */
+.nav_cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-placard);
+  font-size: var(--text-placard);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--radium);
+  border: 1px solid var(--radium-dim);
+  border-radius: var(--radius-plate);
+  padding: 0.6rem 1.1rem;
+  white-space: nowrap;
+  transition: background-color var(--dur-state) var(--ease-instrument),
+    border-color var(--dur-state) var(--ease-instrument);
+}
+.nav_cta_dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--radium);
+  transition: box-shadow var(--dur-state) var(--ease-instrument),
+    background-color var(--dur-state) var(--ease-instrument);
+}
+.nav_cta:hover {
+  background: color-mix(in srgb, var(--radium) 10%, transparent);
+  border-color: var(--radium);
+}
+.nav_cta:hover .nav_cta_dot {
+  background: var(--radium);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--radium) 80%, transparent);
+}
+
+.nav_toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--plate);
+  border-radius: var(--radius-plate);
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 860px) {
+  .nav_toggle {
+    display: block;
   }
-  li{
+  .nav_menu {
+    position: fixed;
+    top: 4.5rem;
     right: 0;
+    width: min(20rem, 100%);
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-md);
+    background: var(--panel-raised);
+    border-left: var(--hairline);
+    border-bottom: var(--hairline);
+    /* visibility keeps the closed drawer out of the tab order and the a11y tree */
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform var(--dur-sweep) var(--ease-instrument),
+      visibility var(--dur-sweep) var(--ease-instrument);
+  }
+  .nav_menu.is_open {
+    visibility: visible;
+    transform: translateX(0);
+  }
+  .nav_menu ul {
+    flex-direction: column;
+    align-items: stretch;
+    border: none;
+    padding: 0;
+    gap: var(--space-2xs);
+  }
+  .nav_menu ul a {
+    border: var(--hairline);
+    padding: 0.75rem 1rem;
+  }
+  .nav_cta {
+    justify-content: center;
   }
 }
-@media screen and (max-width: 490px) {
-  #navbar_container {
-    padding: var(--space-sm);
+
+@media screen and (max-width: 420px) {
+  .nav_sub {
+    display: none;
   }
 }

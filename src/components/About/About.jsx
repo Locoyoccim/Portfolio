@@ -1,101 +1,132 @@
 import "/src/components/About/about.css";
-import { useScramble } from "use-scramble";
-import mentor from "/frontendmentor-svgrepo-com.svg";
-import { motion } from "framer-motion";
-import { useRef } from "react";
-import { GithubIcon, LinkedinIcon, ResumeIcon } from "../icons/Icons.jsx";
+import SixPack from "../instruments/Instruments.jsx";
+import { PROJECTS } from "../data/projects.js";
+import { GithubIcon, LinkedinIcon, MailIcon, ResumeIcon } from "../icons/Icons.jsx";
+
+const FRONT = ["React", "TypeScript", "JavaScript", "HTML5", "CSS"];
+const BACK = ["Python", "Django", "PostgreSQL"];
+const LEARNING = ["Angular", "Docker", "WebSocket"];
 
 function About() {
-    const constraintsRef = useRef(null);
-    const { ref } = useScramble({
-        text: "Carlos Antonio Hernandez Robles",
-        speed: 0.45,
-        tick: 1,
-        overflow: true,
-    });
-    return (
-        <>
-            <section id="sobre_mi">
-                <div className="performance">
-                    <h1 className="name" ref={ref}>
-                        Carlos Antonio Hernandez Robles
-                    </h1>
-                    <p className="role">
-                        Desarrollador Full-Stack · React · TypeScript · Python · Django
-                    </p>
-                    <p className="contact_details">
-                        carlos_360@outlook.es | 374 107 7582 | Tequila, Jal, Mexico
-                    </p>
-                    <div className="social">
-                        <a
-                            href="https://github.com/Locoyoccim"
-                            target="_blank"
-                            aria-label="Perfil de GitHub de Carlos"
-                        >
-                            <GithubIcon />
-                        </a>
-                        <a
-                            href="https://www.linkedin.com/in/carlos-antonio-hernandez-robles-1990021a4/"
-                            target="_blank"
-                            aria-label="Perfil de LinkedIn de Carlos"
-                        >
-                            <LinkedinIcon />
-                        </a>
-                        <a
-                            href="/Hoja_de_Vida_Carlos.pdf"
-                            target="_blank"
-                            aria-label="Descargar currículum en PDF"
-                        >
-                            <ResumeIcon />
-                        </a>
-                        <a
-                            href="https://www.frontendmentor.io/profile/Locoyoccim"
-                            target="_blank"
-                            aria-label="Perfil de Frontend Mentor de Carlos"
-                        >
-                            <img
-                                src={mentor}
-                                alt=""
-                                className="frontEndMentor"
-                                width="36"
-                                height="36"
-                            />
-                        </a>
-                    </div>
-                </div>
-                <motion.div ref={constraintsRef} className="img_performance">
-                    <motion.img
-                        initial={{ scale: 0.8, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{
-                            duration: 0.6,
-                            ease: "easeInOut",
-                        }}
-                        whileHover={{ scale: 1.05 }}
-                        drag
-                        dragConstraints={constraintsRef}
-                        className="male_computer"
-                        src="/developer_male.webp"
-                        width="1000"
-                        height="1000"
-                        alt="developer"
-                    />
-                </motion.div>
-            </section>
-            <div className="description">
-                <p>
-                    Soy un desarrollador con experiencia en tecnologías front-end y
-                    back-end, especializado en <span className="blue_text">ReactJS</span>,
-                    <span className="blue_text"> HTML5</span>,
-                    <span className="blue_text"> CSS</span> y
-                    <span className="blue_text"> JavaScript.</span> He desempeñado roles
-                    de coordinación y atención al cliente, lo que me ha permitido
-                    fortalecer habilidades clave como la solución de problemas, la gestión
-                    de equipos y la comunicación efectiva.
-                </p>
+  return (
+    <>
+      <section id="top" className="hero">
+        <div className="hero_brief">
+          <p className="placard hero_kicker">
+            Desarrollador full-stack · Tequila, Jalisco
+          </p>
+
+          <h1 className="hero_name">
+            <span>Carlos Antonio</span>
+            <span>Hernández Robles</span>
+          </h1>
+
+          <p className="hero_body">
+            Construyo aplicaciones completas: la interfaz en React y TypeScript,
+            y detrás el servidor y la base de datos en Python y Django. Antes
+            coordiné equipos y operación en hostelería, que es donde aprendí a
+            sostener un servicio cuando algo falla.
+          </p>
+
+          <div className="hero_actions">
+            <a className="btn btn--primary" href="#proyectos">
+              <span className="btn_dot" aria-hidden="true" />
+              Ver proyectos
+            </a>
+            <a
+              className="btn btn--secondary"
+              href="/Hoja_de_Vida_Carlos.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <ResumeIcon />
+              Descargar CV
+            </a>
+          </div>
+
+          <p className="hero_verify">
+            <span className="verify_mark" aria-hidden="true" />
+            {PROJECTS.length} aplicaciones full-stack · Repositorios públicos
+          </p>
+
+          <div className="hero_links">
+            {/* the direct channel, in the first viewport: on a phone the form
+                is two screens down and "Contacto" is behind the hamburger */}
+            <a href="mailto:carlos_360@outlook.es" aria-label="Escribir a Carlos por correo">
+              <MailIcon />
+            </a>
+            <a
+              href="https://github.com/Locoyoccim"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Perfil de GitHub de Carlos"
+            >
+              <GithubIcon />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/carlos-antonio-hernandez-robles-1990021a4/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Perfil de LinkedIn de Carlos"
+            >
+              <LinkedinIcon />
+            </a>
+          </div>
+        </div>
+
+        <div className="hero_cluster">
+          <SixPack />
+        </div>
+      </section>
+
+      {/* Detail the dials cannot hold, in the panel's own readout vocabulary */}
+      <section className="band" aria-label="Lecturas detalladas">
+        <article className="band_panel">
+          <h2 className="placard">Stack en uso</h2>
+          <dl className="readout">
+            <div>
+              <dt>Front-end</dt>
+              <dd>{FRONT.join(" · ")}</dd>
             </div>
-        </>
-    );
+            <div>
+              <dt>Back-end</dt>
+              <dd>{BACK.join(" · ")}</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article className="band_panel band_panel--caution">
+          <h2 className="placard placard--caution">En formación</h2>
+          <ul className="chip_row">
+            {LEARNING.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          <p className="band_note">
+            Rumbo, no posición: en aprendizaje, todavía no en producción.
+          </p>
+        </article>
+
+        <article className="band_panel">
+          <h2 className="placard">Contacto directo</h2>
+          <dl className="readout">
+            <div>
+              <dt>Correo</dt>
+              <dd>
+                <a href="mailto:carlos_360@outlook.es">carlos_360@outlook.es</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Teléfono</dt>
+              <dd>
+                <a href="tel:+523741077582">374 107 7582</a>
+              </dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+    </>
+  );
 }
 
 export default About;

@@ -1,221 +1,231 @@
 ---
-name: Carlos Portafolio
-description: A dark, blueprint-precise developer portfolio where signal blue draws every line of structure.
+name: Panel de Vuelo Nocturno
+description: A matte instrument panel where six luminous readings agree with each other and earn a recruiter's trust in one sweep.
 colors:
-  blueprint-blue: "#0073cc"
-  blueprint-black: "#000000"
-  frost-white: "#e0effe"
-  tinted-panel-blue: "#0074cc8a"
-  star-white: "#ffffff"
+  panel: "#0b0d0f"
+  panel-raised: "#14171a"
+  panel-lit: "#16191d"
+  face: "#0f1114"
+  plate: "#2a2d31"
+  bezel: "#1b1f23"
+  screw-head: "#3c4147"
+  lum: "#f2f5f5"
+  lum-dim: "#9aa3a7"
+  lum-faint: "#7a8488"
+  radium: "#7cff9e"
+  radium-dim: "#3d7f52"
+  caution: "#ffb000"
+  warning: "#ff3b30"
 typography:
   display:
-    fontFamily: "Alegreya, serif"
-    fontSize: "clamp(2.1875rem, 1.5rem + 3.1vw, 2.875rem)"
-    fontWeight: 400
-    lineHeight: "1.1"
-    letterSpacing: "0"
-  headline:
-    fontFamily: "Alegreya, serif"
-    fontSize: "2.375rem"
-    fontWeight: 400
-    lineHeight: "1.15"
-    letterSpacing: "3px"
-  title:
-    fontFamily: "Alegreya, serif"
-    fontSize: "clamp(1.3125rem, 0.85rem + 2vw, 1.75rem)"
+    fontFamily: "Saira Condensed, sans-serif"
+    fontSize: "clamp(3.25rem, 1.9rem + 6.2vw, 7rem)"
     fontWeight: 700
-    lineHeight: "1.2"
-    letterSpacing: "0"
-  lead:
-    fontFamily: "Alegreya, serif"
-    fontSize: "1.5rem"
-    fontWeight: 400
-    lineHeight: "1.6"
-    letterSpacing: "0"
+    lineHeight: "1.02"
+    letterSpacing: "-0.005em"
+    textTransform: "uppercase"
+  headline:
+    fontFamily: "Saira Condensed, sans-serif"
+    fontSize: "clamp(2rem, 1.4rem + 2.6vw, 3.25rem)"
+    fontWeight: 700
+    lineHeight: "1.02"
+    textTransform: "uppercase"
+  title:
+    fontFamily: "Saira Condensed, sans-serif"
+    fontSize: "clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem)"
+    fontWeight: 700
+    lineHeight: "1.02"
+    letterSpacing: "0.05em"
+    textTransform: "uppercase"
+  mark:
+    fontFamily: "Saira Condensed, sans-serif"
+    fontSize: "1.35rem"
+    fontWeight: 700
+    letterSpacing: "0.26em"
+    textTransform: "uppercase"
   body:
-    fontFamily: "Alegreya, serif"
-    fontSize: "1.25rem"
+    fontFamily: "JetBrains Mono, monospace"
+    fontSize: "0.9375rem"
     fontWeight: 400
-    lineHeight: "1.6"
-    letterSpacing: "0"
-  small:
-    fontFamily: "Alegreya, serif"
+    lineHeight: "1.65"
+  input:
+    fontFamily: "JetBrains Mono, monospace"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: "1.5"
-    letterSpacing: "0"
-  caption:
-    fontFamily: "Alegreya, serif"
-    fontSize: "0.875rem"
-    fontWeight: 400
-    lineHeight: "1.4"
-    letterSpacing: "0"
+  placard:
+    fontFamily: "Saira Condensed, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 500
+    letterSpacing: "0.16em"
+    textTransform: "uppercase"
+  micro:
+    fontFamily: "Saira Condensed, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 500
+    letterSpacing: "0.2em"
+    textTransform: "uppercase"
 rounded:
-  sm: "5px"
-  md: "10px"
-  pill: "34px"
-  blob: "80px"
-  full: "50%"
+  plate: "4px"
+  panel: "10px"
+  bezel: "50%"
 spacing:
-  2xs: "5px"
-  xs: "10px"
-  sm: "20px"
-  md: "32px"
-  lg: "50px"
-  xl: "80px"
-  2xl: "110px"
-  gutter: "200px"
+  2xs: "0.25rem"
+  xs: "0.5rem"
+  sm: "0.75rem"
+  md: "1.25rem"
+  lg: "2rem"
+  xl: "3.5rem"
+  2xl: "6rem"
+  gutter: "clamp(1rem, 0.3rem + 3.2vw, 3.5rem)"
+motion:
+  ease-instrument: "cubic-bezier(0.16, 1, 0.3, 1)"
+  dur-sweep: "900ms"
+  dur-state: "220ms"
 components:
-  button-primary:
+  btn-primary:
     backgroundColor: "transparent"
-    textColor: "{colors.frost-white}"
-    rounded: "{rounded.md}"
-    padding: "0 16px"
-    height: "40px"
-    width: "150px"
-  button-primary-hover:
-    backgroundColor: "{colors.blueprint-blue}"
-    textColor: "{colors.frost-white}"
-  nav-pill:
+    textColor: "{colors.radium}"
+    border: "1px solid {colors.radium-dim}"
+    rounded: "{rounded.plate}"
+    padding: "0.85rem 1.4rem"
+  btn-primary-hover:
+    backgroundColor: "color-mix(in srgb, {colors.radium} 12%, transparent)"
+    border: "1px solid {colors.radium}"
+  btn-secondary:
     backgroundColor: "transparent"
-    textColor: "{colors.frost-white}"
-    typography: "{typography.lead}"
-    rounded: "{rounded.md}"
-    height: "45px"
-    width: "140px"
-  nav-pill-hover:
-    backgroundColor: "{colors.blueprint-blue}"
-    textColor: "{colors.frost-white}"
-  card-project:
-    backgroundColor: "{colors.tinted-panel-blue}"
-    rounded: "{rounded.md}"
-  card-experience:
-    backgroundColor: "{colors.tinted-panel-blue}"
-    rounded: "{rounded.blob}"
-    padding: "80px 20px"
+    textColor: "{colors.lum}"
+    border: "1px solid {colors.plate}"
+  btn-secondary-hover:
+    backgroundColor: "{colors.lum}"
+    textColor: "{colors.panel}"
+  instrument:
+    bezel: "conic-gradient, 4px ring, {rounded.bezel}"
+    face: "radial-gradient({colors.panel-lit} → {colors.face})"
+    mount: "four {colors.screw-head} screws at the corners"
+  placard-plate:
+    backgroundColor: "{colors.face}"
+    textColor: "{colors.lum}"
+    border: "1px solid {colors.plate}"
+    rounded: "{rounded.plate}"
+  lamp:
+    textColor: "{colors.radium}"
+    border: "1px solid {colors.radium-dim}"
+    light: "7px dot, {colors.radium}, 8px glow"
+  panel-card:
+    backgroundColor: "{colors.panel-raised}"
+    border: "1px solid {colors.plate}"
+    rounded: "{rounded.panel}"
+  input:
+    backgroundColor: "{colors.face}"
+    textColor: "{colors.lum}"
+    border: "1px solid {colors.plate}"
+    fontSize: "1rem"
+  input-focus:
+    border: "1px solid {colors.radium}"
 ---
 
-# Design System: Carlos Portafolio
+# Design System: Panel de Vuelo Nocturno
 
 ## 1. Overview
 
-**Creative North Star: "The Blueprint"**
+**Creative North Star: "The Night Panel"**
 
-This system reads like a technical schematic rendered at night: a black canvas, precise blue lines, and structure that never apologizes for being visible. Signal blue (`#0073cc`) is the only accent, and it does double duty as both the wayfinding color (titles, links, hover states) and the literal border/ink that draws every card, pill, and panel. Depth comes from line weight and translucent blue fills, not shadows — this is a drafting-table aesthetic, not a glass-and-blur one.
+This system is a small aircraft's instrument cluster at night: a matte black panel, luminous markings, and six readings that agree with each other. Outside the glass there is nothing to see — trust comes entirely from instruments that are legible, calm, and internally consistent. That is the argument the portfolio makes about its owner.
 
-The personality is confident and polished, tech-minimal per the brand line in PRODUCT.md — a recruiter should feel they're looking at someone who builds precise, considered software. Within that restraint, the system allows itself two playful, tactile moments: the scramble-text name reveal and the hover-reveal skill icon tooltips. Those are the handshake; everything else is schematic.
+The register is sober, not spectacular. A night panel is the opposite of flashy: every glowing thing on it is glowing because it means something. Radium green is never decoration; it marks a live, true, or interactive state. Amber means "noted, not yet" — it is how the system tells the truth about things still in progress instead of hiding them.
 
-This system explicitly rejects gradient-text titles, glassmorphism panels, and generic SaaS card grids — the structure here is drawn with borders and fills, not simulated with blur.
+**Key characteristics:**
+- Matte panel ground lit from above, with instruments physically mounted on it (bezels, screws, engraved placards)
+- One luminous green for live state and interaction; one amber for honest caveats; everything else is grayscale marking
+- Two faces only: a condensed grotesk for engraved placards and headings, a monospace for every value and every line of prose
+- Every instrument carries exactly one reading, and every reading is a fact that can be verified elsewhere
+- Depth comes from real hardware language — bezel rings, inset highlights, screw heads — never from blur or glass
 
-**Key Characteristics:**
-- Pure black canvas with signal-blue ink for structure and hierarchy
-- Borders and translucent blue fills carry depth; shadows are rare and used sparingly
-- A single serif typeface (Alegreya) spans display through body — no secondary font
-- Two tactile interactive signatures: scramble-text reveal, hover-reveal skill icons
-- A two-beat spacing rhythm: 80px between major theme sections, 50px within one — the gap itself tells you whether you've changed topics
-- Generous, asymmetric page gutter (200px on desktop down to 20px on mobile)
+### Named rules
 
-### Named Rules
-**The Two-Beat Rhythm Rule.** `--space-xl` (80px) is reserved exclusively for the gap between major theme sections (Proyectos → Tecnologías → Experiencia). Everything within one section — heading to content, card to card, entry to entry — uses `--space-lg` (50px) or tighter. The gap size itself signals whether you're still in the same topic or have moved to a new one; collapsing the two into one value is what made the page feel monotonous before this fix.
+**The One Reading Rule.** An instrument reports one truth and no more. If a panel needs to say two things, it gets two instruments. This is what keeps a six-pack scannable at a glance instead of becoming a dashboard.
+
+**The No Invented Metric Rule.** Nothing on this panel displays a number the product cannot verify. Readings are states and orientations (`FULL-STACK`, `3/3 EN LÍNEA`, `EN FORMACIÓN`), never fabricated counts, percentages, or scores. A gauge with an invented value is the hero-metric template wearing a bezel.
 
 ## 2. Colors
 
-A two-color system by design: blueprint black for the canvas, signal blue for everything that matters. Frost white carries body text so it never competes with the blue accent.
+Two-layer system: a near-black panel stack that recedes completely, and luminous marks that carry every meaning.
 
-### Primary
-- **Blueprint Blue** (`#0073cc`): Section titles, links, active nav pill, card/panel borders, focus rings, the logo badge. This is the only saturated color in the system — it marks "this is structure" or "this is interactive" wherever it appears.
+### Ground
+- **Panel** (`#0b0d0f`): the page. The matte surface everything mounts to.
+- **Panel raised** (`#14171a`): any card, bay, or band lifted off the panel.
+- **Panel lit** (`#16191d`): the top of a gradient where panel light falls — cluster background, instrument face center.
+- **Face** (`#0f1114`): the anti-reflective inside of an instrument, and input fields.
+- **Plate** (`#2a2d31`): every hairline border in the system.
+- **Bezel** (`#1b1f23`) and **screw head** (`#3c4147`): hardware only.
 
-### Neutral
-- **Blueprint Black** (`#000000`): Page and navbar background. The canvas the blueprint is drawn on.
-- **Frost White** (`#e0effe`): Body copy, contact details, nav labels, icon color. A faint blue tint keeps it from reading as stark white against the black canvas.
-- **Tinted Panel Blue** (`#0074cc8a`, blue at ~54% opacity): Fill for project cards, the experience panel, the footer form band, and skill-name tooltips. This is how "panel" is distinguished from "canvas" without introducing a second hue.
-- **Star White** (`#ffffff`): Reserved for the ambient star-field background animation only — never used for UI text or surfaces.
+### Marks
+- **Luminous white** (`#f2f5f5`): headings, values, primary text. 17.8:1 on panel.
+- **Dim** (`#9aa3a7`): body prose and placard labels. 7.6:1 on panel, 7.0:1 on raised.
+- **Faint** (`#7a8488`): input placeholders only. 4.9:1 on face — the floor, deliberately.
+- **Radium green** (`#7cff9e`): live state, interactive affordance, focus ring. 15.4:1 on panel.
+- **Radium dim** (`#3d7f52`): resting borders on green controls. 4.0:1 — above the 3:1 non-text bar.
+- **Caution amber** (`#ffb000`): honest caveats and recoverable errors. 10.6:1 on panel.
+- **Warning red** (`#ff3b30`): reserved for hard failure. Not currently used; do not spend it on anything recoverable.
 
-### Named Rules
-**The One Ink Rule.** Blue is the only accent color in the system. If something needs a second color for emphasis, the answer is weight or size, not a new hue.
+### Named rules
+
+**The Lit-Means-Live Rule.** Radium green appears only where something is genuinely live, true, or interactive. A green element that is decorative breaks the panel's only promise — that a lit mark means something.
+
+**The Amber-Is-Honesty Rule.** Amber marks things that are true but incomplete: skills in training, a submission that failed and can be retried. It never marks danger, and it is never softened into a second brand accent.
 
 ## 3. Typography
 
-**Display Font:** Alegreya, serif (Google Fonts, with system serif fallback)
+**Placards:** Saira Condensed — condensed, squarish, engraved. Every heading, label, button, and placard, always uppercase and letterspaced.
 
-**Character:** A single humanist serif carries the entire type scale, from the 46px name reveal down to 14px fine print. Italics and letter-spacing (not a second typeface) do the work of signaling "this is a heading."
+**Data:** JetBrains Mono — every value, every readout, and all body prose. Monospace here is not a "technical" costume; it is the panel's actual register for measurement and record, and it keeps tabular readouts aligned.
 
 ### Hierarchy
+- **Display** (`--text-display`, 700, `clamp(3.25rem → 7rem)`): the name in the hero. Appears once.
+- **Headline** (`--text-headline`, 700, `clamp(2rem → 3.25rem)`): section titles.
+- **Title** (`--text-title`, 700, `clamp(1.25rem → 1.625rem)`): project names and log roles.
+- **Mark** (`--text-mark`, 1.35rem, `0.26em` tracking): the CAHR wordmark and hero social glyphs.
+- **Body** (`--text-body`, 0.9375rem, mono, 1.65): all prose, capped at 46–70ch by context.
+- **Placard** (`--text-placard`, 0.8125rem, `0.16em`): labels, buttons, nav, form labels.
+- **Micro** (`--text-micro`, 0.6875rem, `0.2em`): instrument placards, status lamps, project codes.
 
-Root is the browser default (16px = 1rem); every step below is a `rem` token defined once in `colors.css` and consumed everywhere via `var(--text-*)` — no component hardcodes a pixel size.
+Form inputs override to `1rem` regardless of scale — iOS Safari force-zooms a focused field under 16px.
 
-- **Display** (`--text-display`, 400, `clamp(2.1875rem, 1.5rem + 3.1vw, 2.875rem)` — 35px→46px fluid, uppercase, 15px word-spacing): The name reveal in the hero — appears once, with the scramble-text interaction. Scales smoothly with viewport instead of jumping at a single breakpoint.
-- **Headline** (`--text-headline`, 400, 2.375rem/38px, italic, 3px letter-spacing): Section titles (PROYECTOS, TECNOLOGÍAS, EXPERIENCIA) — centered, all-caps by convention, fixed size (this one doesn't need to shrink — the container centers it at any width).
-- **Title** (`--text-title`, 700, `clamp(1.3125rem, 0.85rem + 2vw, 1.75rem)` — 21px→28px fluid): Experience entry job titles.
-- **Lead** (`--text-lead`, 400, 1.5rem/24px): The mid-emphasis step — nav items, the CTA button label, the About description paragraph, the footer contact line. Anything that needs to read slightly heavier than body without becoming a heading.
-- **Body** (`--text-body`, 400, 1.25rem/20px, line-height 1.6): Base paragraph copy, project descriptions, contact details, skill tooltips — capped at `max-width: 65ch` wherever it runs as a paragraph, so no line of prose over-extends on wide viewports.
-- **Small** (`--text-small`, 400, 1rem/16px): Form fields (email/message inputs), compact mobile text where the title/headline steps would crowd a narrow screen.
-- **Caption** (`--text-caption`, 400, 0.875rem/14px): Fine print — form validation messages.
+### Named rules
 
-Icon glyphs sized via `font-size` on `<i>` elements (nav hamburger/close, social/project link icons) are **not** part of this scale — they're component-specific dimensions (`2.25rem`–`3.625rem`), kept separate so resizing the type ramp never accidentally resizes an icon.
-
-### Named Rules
-**The Single-Voice Rule.** One typeface for the entire system. Hierarchy comes from size, weight, italics, and letter-spacing — never from switching fonts.
-
-**The Seven-Step Rule.** Every text element maps to one of the seven `--text-*` tokens above. A new one-off size is a sign something needs to reuse an existing step, not that the scale needs an eighth.
+**The Two-Voice Rule.** Saira Condensed engraves, JetBrains Mono reports. A label is never mono; a value is never condensed. Introducing a third face breaks the panel.
 
 ## 4. Elevation
 
-This system is drawn, not lit. Depth comes almost entirely from 5px blue borders and translucent blue fills rather than drop shadows — cards and panels look like they're outlined in ink, not lifted off the page. The one exception is the mobile navigation drawer, which uses a soft blue glow to separate itself from page content when it overlays the canvas.
+Depth is hardware, not light. An instrument reads as mounted because it has a bezel ring, four screw heads, and an inset top highlight — not because it has a drop shadow. The only shadows in the system sit under genuinely raised objects: the cluster (`0 24px 60px -30px`) and each bezel (`0 6px 16px -6px`).
 
-### Shadow Vocabulary
-- **Nav overlay glow** (`box-shadow: 0px 30px 55px var(--Tittles)`): Used only on the mobile navigation drawer when it opens, to separate it from the page behind it.
-
-### Named Rules
-**The Ink-Not-Light Rule.** Structure is drawn with borders and blue fills first. Reach for a shadow only when an element genuinely overlays other content (like the mobile nav drawer) — never as decoration on a resting card.
+**The Hardware-Not-Halo Rule.** Reach for a bezel, a hairline, or an inset highlight before a shadow. A colored glow is permitted in exactly one place: a lit lamp or engaged switch dot, where the glow *is* the meaning.
 
 ## 5. Components
 
-Components lean playful and tactile where the content invites it (skill icons, the profile photo) and precise/structural everywhere else (nav, cards, panels) — borders and fills are drawn with intent, not softened with blur or gradient.
-
-### Buttons
-- **Shape:** Rounded rectangle (10px radius)
-- **Primary (footer submit):** Transparent background, 3px frost-white border, frost-white text, 150×40px
-- **Hover:** Fills solid blueprint-blue with bold frost-white text — same inversion language as the nav-pill hover, verified ≥3:1 contrast at this size/weight
-
-### Nav Pills
-- **Shape:** Rounded rectangle (10px radius), 140×45px
-- **Default:** Transparent background, frost-white text
-- **Hover:** A solid blueprint-blue fill slides in from the left over 0.5s, text stays frost-white — the signature "reveal" interaction
-- **Logo badge:** Solid blueprint-blue pill (34px radius), frost-white italic wordmark
-
-### Cards / Panels
-- **Project cards:** Tinted-panel-blue fill, 5px solid blueprint-blue border, 10px corner radius, image bleeds to the card edge
-- **Experience panel:** Same fill and border treatment, but at an 80px "blob" radius — the softest shape in the system, reserved for this one section
-- **Skill tooltip:** Tinted-panel-blue fill, 8px radius, appears on hover above the skill icon with a matching-color pointer arrow
-
-### Inputs / Fields
-- **Style:** Frost-white fill, 5px radius, no border at rest
-- **Focus:** 3px solid blueprint-blue outline
-
-### Navigation
-- **Style:** Fixed, full-width, black background, pill-style items with the blue reveal-on-hover treatment described above
-- **Mobile:** Collapses to a hamburger trigger; the options list becomes a full-width overlay drawer with the nav-overlay glow shadow
-
-### Page Sections
-- Each major theme (Proyectos, Tecnologías, Experiencia) is wrapped in its own `<section>` with `gap: var(--space-lg)` internally. The page's outer `.sub_container` only sees these three sections as its direct children, so its `gap: var(--space-xl)` beats exclusively at section boundaries — see the Two-Beat Rhythm Rule in Overview.
-
-### Skill Icons (signature component)
-- On hover, a tinted-panel-blue name tag scales in above the icon (framer-motion `whileHover`/`whileInView` for the entrance and hover-scale, no drag). This is the system's clearest expression of "playful and tactile" — treat it as the personality anchor when adding new interactive elements.
+- **Instrument:** square mount with four screws, conic-gradient bezel ring, radial-gradient face, SVG art absolutely positioned inside, short reading in mono, engraved placard plate below. Always 1:1.
+- **Six-pack:** six instruments on their own gradient sub-panel, laid out `repeat(auto-fit, minmax(7.5rem, 1fr))` so the column count follows available width rather than a breakpoint — 3×2 at full width, 2×3 on a phone.
+- **Buttons:** outlined rectangles at `4px`. Primary is radium on a dim green border and fills to 12% green when engaged, with its dot lighting up. Secondary is white-on-plate and inverts to a solid white fill.
+- **Status lamp:** a bordered plate with a 7px radium dot and an 8px glow. Used only for verifiable live state.
+- **Bay (project):** two-column panel, screenshot on one side behind a slight darkening filter that clears on hover, readouts on the other. Alternates sides via `reverse`.
+- **Readout (`dl`):** label left in placard caps, value right in mono, hairline between rows. Stacks to two lines under 560px.
+- **Log entry:** a code column and a body column, separated by hairlines. No cards.
+- **Inputs:** face-colored, plate border, radium border on focus, no glow.
 
 ## 6. Do's and Don'ts
 
-### Do:
-- **Do** keep blueprint blue as the only saturated accent — new UI should reuse `#0073cc`, not introduce a second hue.
-- **Do** draw depth with 5px borders and tinted-panel-blue fills before reaching for a shadow.
-- **Do** keep the scramble-text reveal and hover-reveal skill tooltips as the system's playful signature — don't dilute them by adding more decorative motion elsewhere.
-- **Do** use Alegreya at every level of the type scale; vary size, weight, and italics instead of introducing a second font.
+### Do
+- **Do** give each new instrument exactly one verifiable reading.
+- **Do** build depth from bezels, hairlines, and screws.
+- **Do** use amber when the honest answer is "not yet."
+- **Do** keep all prose in mono — it is the panel's reading voice, not a code affectation.
+- **Do** derive translucent fills with `color-mix()` from `--radium` or `--caution` so the hue has one source.
 
-### Don't:
-- **Don't** use gradient text or background-clip text effects — titles are solid blueprint blue, full stop.
-- **Don't** add glassmorphism or blur-based panels — the panel language here is a solid border + translucent fill, not frosted glass.
-- **Don't** build identical same-sized card grids for new content — the project cards already alternate direction (`reverse` layout) specifically to avoid this.
-- **Don't** add a second accent hue "for variety" — per the One Ink Rule, everything that needs emphasis gets blueprint blue, weight, or size, not a new color.
-- **Don't** ship a hover state that reduces contrast against the black canvas — every hover/active state must stay verified-legible (≥3:1 for large/bold text, ≥4.5:1 otherwise) against `#000000`.
-- **Don't** introduce a font-size outside the seven `--text-*` tokens — reuse the nearest step rather than adding a one-off value.
-- **Don't** use `--space-xl` (80px) for anything other than a section-to-section break, and don't use it for within-section spacing — that's exactly the collapse that made the page feel monotonous (see Overview's Two-Beat Rhythm Rule).
+### Don't
+- **Don't** display a number the product cannot verify. No counts of commits, years, or projects delivered.
+- **Don't** light something green that is not live or interactive.
+- **Don't** add a third typeface, or set body copy in the condensed face.
+- **Don't** add glass, blur, or gradient text — this panel is matte, and its only gradients are the light falling on it.
+- **Don't** introduce a second accent hue. Emphasis comes from luminance and size.
+- **Don't** let an instrument grow past a 1:1 bezel or lose its placard; the plate is what makes the reading legible.
+- **Don't** animate anything by snapping. Motion is damped (`--ease-instrument`), and a needle never jumps.

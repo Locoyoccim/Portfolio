@@ -1,25 +1,54 @@
 @import url("/src/components/colors.css");
 
-.experience {
-  color: var(--white);
-  max-width: 65ch;
+.log_entry {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-lg) 0;
+  border-top: var(--hairline);
 }
-.experience h3 {
+.log_entry:last-child {
+  border-bottom: var(--hairline);
+}
+
+.log_code {
+  padding-top: 0.35rem;
+}
+
+.log_body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.log_role {
   font-size: var(--text-title);
-  line-height: 1.2;
-  font-weight: 700;
-  word-spacing: 5px;
-  margin-bottom: var(--space-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--lum);
 }
-.experience p {
-  word-spacing: 5px;
-  line-height: 1.5;
+
+.log_place {
+  font-family: var(--font-placard);
+  font-size: var(--text-placard);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--radium);
 }
-@media screen and (max-width: 717px) {
-  .experience {
-    text-align: center;
+
+.log_note {
+  color: var(--lum-dim);
+  max-width: 70ch;
+  margin-top: var(--space-xs);
+}
+
+@media screen and (max-width: 620px) {
+  .log_entry {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+    padding: var(--space-md) 0;
   }
-  .experience p {
-    font-size: var(--text-small);
+  .log_code {
+    padding-top: 0;
   }
 }

@@ -1,58 +1,75 @@
-import React from "react";
 import "/src/components/ProjectArticle/projectArticle.css";
 import { GithubIcon, LinkIcon } from "../icons/Icons.jsx";
 
 function ProjectArticle({
   imgProject,
   projectName,
+  code,
   description,
   githubLink,
   webLink,
   skills = [],
+  status,
   direction,
 }) {
+  const isLive = status === "live";
   return (
-    <>
-      {/* direction, "reverse", especifica el sentido que tomara el contenido e la tarjeta */}
-      <article
-        className={`article_container ${direction || ""}`.trim()}
-      >
-        <div className="project_preview_img">
-          <img
-            src={imgProject}
-            alt={`Vista previa del proyecto ${projectName}`}
-            loading="lazy"
-          />
+    <article className={`bay ${direction || ""}`.trim()}>
+      <div className="bay_view">
+        <img
+          src={imgProject}
+          alt={`Vista previa de ${projectName}`}
+          loading="lazy"
+          width="1200"
+          height="750"
+        />
+        <span className="bay_code placard-plate">{code}</span>
+      </div>
+
+      <div className="bay_details">
+        <div className="bay_head">
+          <h3 className="bay_title">{projectName}</h3>
+          <p className={`lamp ${isLive ? "" : "lamp--offline"}`.trim()}>
+            <span className="lamp_light" aria-hidden="true" />
+            {isLive ? "En línea" : "Demo fuera de servicio"}
+          </p>
         </div>
-        <div className="project_details">
-          <h3 className="project_title">{projectName}</h3>
-          <p className="project_description">{description}</p>
-          <div className="skills_links_container">
-            <div className="skills">
-              {skills.map(({ img, name }) => (
-                <img key={name} src={img} alt={name} loading="lazy" />
-              ))}
-            </div>
+
+        <p className="bay_description">{description}</p>
+
+        <dl className="readout bay_readout">
+          <div>
+            <dt>Stack</dt>
+            <dd>{skills.join(" · ")}</dd>
           </div>
-          <div className="links">
+        </dl>
+
+        <div className="bay_actions">
+          {isLive && (
             <a
-              href={githubLink}
-              target="_blank"
-              aria-label={`Ver el código de ${projectName} en GitHub`}
-            >
-              <GithubIcon />
-            </a>
-            <a
+              className="btn btn--primary"
               href={webLink}
               target="_blank"
-              aria-label={`Ver ${projectName} en vivo`}
+              rel="noreferrer"
+              aria-label={`Abrir ${projectName} en vivo`}
             >
               <LinkIcon />
+              Ver en vivo
             </a>
-          </div>
+          )}
+          <a
+            className={`btn ${isLive ? "btn--secondary" : "btn--primary"}`}
+            href={githubLink}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Ver el código de ${projectName} en GitHub`}
+          >
+            <GithubIcon />
+            Código
+          </a>
         </div>
-      </article>
-    </>
+      </div>
+    </article>
   );
 }
 
