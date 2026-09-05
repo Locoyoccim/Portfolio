@@ -7,7 +7,7 @@ import { GithubIcon, LinkedinIcon, ResumeIcon } from "../icons/Icons.jsx";
 
 function About() {
     const constraintsRef = useRef(null);
-    const { ref, replay } = useScramble({
+    const { ref } = useScramble({
         text: "Carlos Antonio Hernandez Robles",
         speed: 0.45,
         tick: 1,
@@ -17,7 +17,12 @@ function About() {
         <>
             <section id="sobre_mi">
                 <div className="performance">
-                    <h1 className="name" ref={ref} onMouseOver={replay}></h1>
+                    <h1 className="name" ref={ref}>
+                        Carlos Antonio Hernandez Robles
+                    </h1>
+                    <p className="role">
+                        Desarrollador Full-Stack · React · TypeScript · Python · Django
+                    </p>
                     <p className="contact_details">
                         carlos_360@outlook.es | 374 107 7582 | Tequila, Jal, Mexico
                     </p>
@@ -46,10 +51,11 @@ function About() {
                         <a
                             href="https://www.frontendmentor.io/profile/Locoyoccim"
                             target="_blank"
+                            aria-label="Perfil de Frontend Mentor de Carlos"
                         >
                             <img
                                 src={mentor}
-                                alt="FrontEndMentor"
+                                alt=""
                                 className="frontEndMentor"
                                 width="36"
                                 height="36"

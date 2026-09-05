@@ -11,6 +11,11 @@ body {
   scrollbar-width: thin;
   scrollbar-color: var(--Tittles) black;
 }
+section[id],
+form[id],
+h2[id] {
+  scroll-margin-top: 110px;
+}
 body {
   font-family: "Alegreya", serif;
   font-optical-sizing: auto;

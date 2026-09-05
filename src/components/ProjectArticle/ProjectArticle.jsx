@@ -25,6 +25,7 @@ function ProjectArticle({
           />
         </div>
         <div className="project_details">
+          <h3 className="project_title">{projectName}</h3>
           <p className="project_description">{description}</p>
           <div className="skills_links_container">
             <div className="skills">

@@ -22,8 +22,18 @@ const clearCustomValidity = (e) => e.target.setCustomValidity("");
 function Footer() {
   const [state, handleSubmit] = useForm("xpzveawr");
 
+  // Formspree reports connection and server failures as form-level errors; without
+  // this the button just re-enables and the sender assumes the message went through.
+  const matchedFieldErrors =
+    (state.errors?.getFieldErrors("email").length ?? 0) +
+    (state.errors?.getFieldErrors("message").length ?? 0);
+  const showErrorSummary = state.errors != null && matchedFieldErrors === 0;
+
   return (
-    <form id="contacto" onSubmit={handleSubmit}>
+    <form id="contacto" onSubmit={handleSubmit} aria-labelledby="contacto_titulo">
+      <h2 id="contacto_titulo" className="sub_tittles form_title">
+        CONTÁCTAME
+      </h2>
       {state.succeeded ? (
         <p className="form_success" role="status">
           ¡Gracias! Tu mensaje fue enviado correctamente.
@@ -65,9 +75,15 @@ function Footer() {
             errors={state.errors}
           />
           <button className="btn" type="submit" disabled={state.submitting}>
-            Enviar
+            {state.submitting ? "Enviando…" : "Enviar"}
           </button>
         </div>
+      )}
+      {showErrorSummary && (
+        <p className="form_error_summary" role="alert">
+          No pude enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo, o
+          escríbeme directo a carlos_360@outlook.es.
+        </p>
       )}
       <div className="carlos_mail">
         <p>carlos_360@outlook.es</p>

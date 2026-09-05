@@ -22,6 +22,12 @@
   width: 315px;
   height: 100%;
 }
+.project_title {
+  color: var(--white);
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.2;
+}
 .project_description {
   color: var(--white);
   width: 100%;
@@ -40,11 +46,20 @@
 .links a {
   font-size: 2.25rem;
   color: var(--white);
-  transition: 0.3s all ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  transition: background-color 0.3s ease;
 }
 .links a:hover {
-  color: var(--Tittles);
-  transition: 0.3s all ease;
+  background-color: var(--Tittles);
+}
+.links a:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
 }
 .skills img {
   width: 40px;

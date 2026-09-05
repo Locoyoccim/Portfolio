@@ -50,11 +50,24 @@ input:focus {
   cursor: not-allowed;
   opacity: 0.6;
 }
+.form_title {
+  margin-bottom: var(--space-sm);
+}
 .form_success {
   color: var(--white);
   text-align: center;
   font-size: var(--text-lead);
   letter-spacing: 1px;
+}
+.form_error_summary {
+  color: var(--white);
+  border: 3px solid var(--white);
+  border-radius: 10px;
+  text-align: center;
+  font-size: var(--text-body);
+  max-width: 65ch;
+  margin: var(--space-sm) auto 0;
+  padding: var(--space-xs) var(--space-sm);
 }
 .form_error {
   color: var(--white);

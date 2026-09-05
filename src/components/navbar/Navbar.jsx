@@ -15,7 +15,7 @@ function Navbar() {
   };
 
   const onClick = () => {
-    if (window.innerWidth <= 769) {
+    if (window.innerWidth <= 768) {
       setIsOpen(isOpen ? false : true);
     }
   };
@@ -75,6 +75,15 @@ function Navbar() {
                 transition={{ ease: "easeInOut", duration: 0.5, delay: 0.7 }}
               >
                 Experiencia
+              </motion.li>
+            </a>
+            <a onClick={() => onClick()} href="#contacto">
+              <motion.li
+                variants={variantLi}
+                animate={isOpen ? "visible" : "hidden"}
+                transition={{ ease: "easeInOut", duration: 0.5, delay: 0.8 }}
+              >
+                Contacto
               </motion.li>
             </a>
           </motion.ul>

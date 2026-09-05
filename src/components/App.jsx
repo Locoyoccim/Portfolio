@@ -87,7 +87,7 @@ function App() {
                                     { img: reactImg, name: "React" },
                                 ]}
                                 description={
-                                    "Aplicación para administrar usuarios y roles dentro de una empresa: consulta y actualiza el estado de cada usuario (activo o no activo). Backend en Django y Python con base de datos propia. Demo: inicia sesión con elena.cruz@example.com."
+                                    "Aplicación para administrar usuarios y roles dentro de una empresa: consulta y actualiza el estado de cada usuario (activo o no activo). Backend en Django y Python con base de datos propia. Demo: entra solo con el correo elena.cruz@example.com, no pide contraseña."
                                 }
                             />
                         </section>

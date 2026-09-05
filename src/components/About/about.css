@@ -32,6 +32,11 @@
   line-height: 1.1;
   word-spacing: 15px;
 }
+.role {
+  color: var(--white);
+  font-size: var(--text-lead);
+  letter-spacing: 1px;
+}
 .contact_details,
 .social a {
   color: var(--white);
@@ -51,24 +56,30 @@
 .social a {
   font-size: 2.25rem;
   color: var(--white);
-  transition: 0.3s all ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  transition: color 0.3s ease, transform 0.3s ease;
 }
 .social a:hover {
   color: var(--Tittles);
-  transition: 0.3s all ease;
-  font-size: 2.5rem;
+  transform: scale(1.1);
+}
+.social a:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
 }
 .frontEndMentor {
   background: var(--white);
-  border-radius: 3px;
+  border-radius: 5px;
   width: 36px;
-  transform: translateY(5px);
-  transition: 0.3s all ease;
+  transition: background 0.3s ease;
 }
-.frontEndMentor:hover {
+.social a:hover .frontEndMentor {
   background: var(--Tittles);
-  transition: 0.3s all ease;
-  scale: 1.2;
 }
 .description p {
   color: var(--white);
