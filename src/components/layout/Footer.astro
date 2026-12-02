@@ -24,7 +24,11 @@ const year = new Date().getFullYear();
         <li>
           <a href={`mailto:${person.email}`}><Icon name="mail" />{person.email}</a>
         </li>
-        <li><a href={person.whatsapp}><Icon name="whatsapp" />{t("contact.whatsapp")}</a></li>
+        <li>
+          <a href={person.whatsapp} target="_blank" rel="noopener"
+            ><Icon name="whatsapp" />{t("contact.whatsapp")}<span class="visually-hidden"> {t("web.newTab")}</span></a
+          >
+        </li>
         <li><a href={person.github} rel="me"><Icon name="github" />GitHub</a></li>
         <li><a href={person.linkedin} rel="me"><Icon name="linkedin" />LinkedIn</a></li>
       </ul>

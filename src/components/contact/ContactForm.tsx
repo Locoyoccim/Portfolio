@@ -18,7 +18,7 @@ export interface ContactFormStrings {
   messageMissing: string;
   success: string;
   failure: string;
-  errorSummary: string;
+  messageHint: string;
 }
 
 interface Props {
@@ -61,6 +61,7 @@ export default function ContactForm({ formId, strings: s, labelledBy }: Props) {
     business: `${uid}-business`,
     message: `${uid}-message`,
     emailError: `${uid}-email-error`,
+    messageHint: `${uid}-message-hint`,
     messageError: `${uid}-message-error`,
   };
 
@@ -175,6 +176,10 @@ export default function ContactForm({ formId, strings: s, labelledBy }: Props) {
             <label htmlFor={ids.message}>
               {s.message} <span className="cf-required">({s.required})</span>
             </label>
+            {/* Visible guidance; the placeholder alone disappears as soon as someone types. */}
+            <p className="cf-hint" id={ids.messageHint}>
+              {s.messageHint}
+            </p>
             <textarea
               id={ids.message}
               name="message"
@@ -182,7 +187,7 @@ export default function ContactForm({ formId, strings: s, labelledBy }: Props) {
               placeholder={s.messagePlaceholder}
               required
               aria-invalid={errors.message ? true : undefined}
-              aria-describedby={errors.message ? ids.messageError : undefined}
+              aria-describedby={errors.message ? `${ids.messageHint} ${ids.messageError}` : ids.messageHint}
               onChange={() => clear("message")}
             />
             {errors.message && (
