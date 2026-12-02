@@ -112,7 +112,17 @@ Ratios are against the background unless noted in `semantic.css`.
 - **Contact form**: email and message required; phone/WhatsApp and business optional. Inline errors tied with `aria-describedby`, a live region for success, a summary for network failure.
 - **404**: bilingual, links to both case studies, Projects and Experience; no CTA.
 
-## 6. Do's and Don'ts
+## 6. Motion
+
+GSAP + ScrollTrigger, in `src/scripts/motion.ts`, loaded once from `BaseLayout`. Components opt in with data attributes (`data-depth`, `data-reveal`, `data-parallax`, `data-rule`, `data-stagger`, `data-timeline`, `data-steps`, `data-progress`).
+
+- **Hero depth**: the NexoMesa dashboard and phone shot drift up at different speeds (40px and 120px over the hero). From 48rem only; the H1 and hero image are never hidden.
+- **Screenshot frames**: open bottom-up with `clip-path` the first time they enter, and the picture drifts ±3% inside its frame.
+- **Sequences**: dimension rules draw from the left, Capabilities and the owner band rise in order, the Experience timeline fills with scroll, case-study steps light up as they pass, and a 2px copper bar tracks reading progress.
+- **Feedback**: button press, form errors, success check, menu, TOC bar, theme crossfade, cross-page fade.
+- **Rules**: only transform, opacity and clip-path; no pinning or scroll-jacking; everything is visible without JS and static under `prefers-reduced-motion` (via `gsap.matchMedia`). CSS "before" states live under `.has-motion`.
+
+## 7. Do's and Don'ts
 
 ### Do
 - Use real screenshots with demo or seed data, with alt text that says what is on screen.
@@ -121,6 +131,7 @@ Ratios are against the background unless noted in `semantic.css`.
 
 ### Don't
 - Add a second accent hue, gradients, glows or glass effects.
+- Pin sections, hijack scroll or animate the H1 / hero image from invisible.
 - Repeat the same badge or note on every card.
 - Put a copper top border on a rounded card, or use copper for errors.
 - Invent metrics, users, clients or response times.

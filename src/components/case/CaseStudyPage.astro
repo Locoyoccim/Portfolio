@@ -63,6 +63,7 @@ const [hero, ...shots] = p.media;
     },
   ]}
 >
+  <div class="read-progress" aria-hidden="true"><span data-progress=".case__body"></span></div>
   <article class="case" aria-labelledby="case-title">
     <header class="case__head container">
       <div class="case__intro">
@@ -123,7 +124,7 @@ const [hero, ...shots] = p.media;
 
         <section id="proceso" aria-labelledby="proceso-h" class="block">
           <h2 id="proceso-h">{t("case.process")}</h2>
-          <ol class="steps" role="list">
+          <ol class="steps" role="list" data-steps>
             {
               c.process.map((step, i) => (
                 <li class="step">
@@ -380,6 +381,39 @@ const [hero, ...shots] = p.media;
   }
   .step p {
     color: var(--color-text-muted);
+  }
+  /* Steps light up in order as you read; without motion they are all lit. */
+  .step,
+  .step__n {
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      color var(--dur-base) var(--ease-out);
+  }
+  :global(.has-motion) .step:not(.is-lit) {
+    opacity: 0.4;
+  }
+  :global(.has-motion) .step:not(.is-lit) .step__n {
+    color: var(--color-text-muted);
+  }
+  .read-progress {
+    display: none;
+  }
+  :global(.has-motion) .read-progress {
+    position: fixed;
+    top: 4rem;
+    right: 0;
+    left: 0;
+    z-index: 9;
+    display: block;
+    height: 2px;
+    pointer-events: none;
+  }
+  .read-progress span {
+    display: block;
+    height: 100%;
+    background: var(--color-accent-decor);
+    transform: scaleX(0);
+    transform-origin: left;
   }
   .notes {
     display: grid;

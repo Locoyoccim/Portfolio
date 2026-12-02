@@ -68,6 +68,9 @@ const t = useTranslations(locale);
       <slot />
     </main>
     <Footer locale={locale} page={page ?? { route: "home" }} />
+    <script>
+      import "../scripts/motion";
+    </script>
   </body>
 </html>
 

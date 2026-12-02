@@ -19,7 +19,7 @@ const { locale, page, heading, lead, title, description } = Astro.props;
 <BaseLayout locale={locale} page={page} title={title ?? `${heading} · Carlos Hernández`} description={description}>
   <header class="page-head container">
     <h1>{heading}</h1>
-    <span class="page-head__rule" aria-hidden="true"></span>
+    <span class="page-head__rule" aria-hidden="true" data-rule></span>
     {lead && <p class="page-head__lead">{lead}</p>}
   </header>
   <slot />

@@ -18,7 +18,7 @@ Carlos Hernández's portfolio, V2 (Astro, Spanish at `/`, English at `/en/`). It
 
 ## Brand Personality
 
-Product Engineer with five years running hotel and restaurant service before writing software. Calm, precise, honest. The site should feel like a well-made tool, not a showcase of effects.
+Product Engineer with five years running hotel and restaurant service before writing software. Calm, precise, honest. The site should feel like a well-made tool. Motion shows the product (depth on real screenshots, sequences that follow reading); it never hides it or slows down scanning.
 
 ## Anti-references
 
