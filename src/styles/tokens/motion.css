@@ -37,7 +37,9 @@
     navigation: auto;
   }
   ::view-transition-old(root),
-  ::view-transition-new(root) {
+  ::view-transition-new(root),
+  ::view-transition-old(site-header),
+  ::view-transition-new(site-header) {
     animation-duration: 180ms;
     animation-timing-function: var(--ease-out);
   }
