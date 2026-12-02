@@ -4,6 +4,7 @@ import { localePath, useTranslations } from "../../i18n/utils";
 import { person } from "../../lib/person";
 import Button from "../ui/Button.astro";
 import SystemBlueprint from "./SystemBlueprint.astro";
+import LoopToggle from "../ui/LoopToggle.astro";
 
 interface Props {
   locale: Locale;
@@ -29,6 +30,7 @@ const t = useTranslations(locale);
       <SystemBlueprint locale={locale} />
     </div>
     <figcaption>{t("hero.blueprintCaption")}</figcaption>
+    <LoopToggle class="hero__loops" />
   </figure>
 </section>
 
@@ -89,6 +91,11 @@ const t = useTranslations(locale);
   }
   .hero__stage {
     width: 100%;
+  }
+  .hero__media :global(.hero__loops) {
+    justify-self: start;
+    margin-block-start: calc(-1 * var(--space-3));
+    margin-inline-start: calc(-1 * var(--space-2));
   }
   figcaption {
     max-width: 52ch;

@@ -367,6 +367,13 @@ const group = s("Red privada · Docker", "Private network · Docker");
     .bp[data-paused] * {
       animation-play-state: paused !important;
     }
+    /* Visitor paused the loops (LoopToggle): the plan stays, the moving dots go. */
+    :global(html[data-loops="paused"]) .bp .bp__ambient,
+    :global(html[data-loops="paused"]) .bp .bp__packet,
+    :global(html[data-loops="paused"]) .bp .bp__poll {
+      animation: none;
+      opacity: 0;
+    }
   }
 
   @keyframes bp-fade {

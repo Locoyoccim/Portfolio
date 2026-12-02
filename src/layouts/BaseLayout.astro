@@ -48,6 +48,9 @@ const t = useTranslations(locale);
           root.style.colorScheme = theme;
         };
         apply(read() ?? (mq.matches ? "dark" : "light"));
+        try {
+          if (localStorage.getItem("loops") === "paused") root.dataset.loops = "paused";
+        } catch {}
         mq.addEventListener("change", (e) => {
           if (!read()) apply(e.matches ? "dark" : "light");
         });

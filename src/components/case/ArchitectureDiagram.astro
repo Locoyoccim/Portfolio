@@ -2,6 +2,7 @@
 import type { Locale } from "../../i18n/ui";
 import type { Diagram } from "../../content/case-studies";
 import { useTranslations } from "../../i18n/utils";
+import LoopToggle from "../ui/LoopToggle.astro";
 
 interface Props {
   diagram: Diagram;
@@ -120,6 +121,7 @@ function ends(a: Box, b: Box) {
   }
 </figure>
 <p class="diagram-hint" aria-hidden="true">{t("case.diagramScroll")}</p>
+<LoopToggle class="diagram__loops" />
 
 <style>
   .diagram {
@@ -224,6 +226,10 @@ function ends(a: Box, b: Box) {
       display: none;
     }
   }
+  :global(.diagram__loops) {
+    margin-block-start: var(--space-1);
+    margin-inline-start: calc(-1 * var(--space-2));
+  }
   /* Packets: after the draw-in, a copper dot runs each edge in turn (0.9 s per hop, 7.2 s loop). */
   .diagram__packet {
     display: none;
@@ -240,6 +246,10 @@ function ends(a: Box, b: Box) {
     }
     .diagram[data-paused] .diagram__packet {
       animation-play-state: paused;
+    }
+    :global(html[data-loops="paused"]) .diagram .diagram__packet {
+      animation: none;
+      opacity: 0;
     }
   }
   @keyframes diagram-hop {

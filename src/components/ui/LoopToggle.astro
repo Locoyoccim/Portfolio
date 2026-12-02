@@ -1,0 +1,99 @@
+---
+/**
+ * Pause / resume for the animations that loop on their own (hero blueprint, architecture
+ * diagram, Experience track). WCAG 2.2.2: anything that moves for more than 5 s without being
+ * asked for needs a way to stop it. One choice for the whole site, kept in localStorage and
+ * applied before first paint as `html[data-loops="paused"]` (see BaseLayout).
+ */
+import { getLocale, useTranslations } from "../../i18n/utils";
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const t = useTranslations(getLocale(Astro.currentLocale));
+---
+
+<button
+  type="button"
+  class:list={["loop-toggle", className]}
+  data-loop-toggle
+  data-label-pause={t("motion.pause")}
+  data-label-play={t("motion.play")}
+>
+  <span class="loop-toggle__icon" aria-hidden="true"></span>
+  <span class="loop-toggle__label">{t("motion.pause")}</span>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const sync = () => {
+    const paused = root.dataset.loops === "paused";
+    for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-loop-toggle]")) {
+      const label = btn.querySelector(".loop-toggle__label");
+      if (label) label.textContent = (paused ? btn.dataset.labelPlay : btn.dataset.labelPause) ?? "";
+    }
+  };
+  sync();
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-loop-toggle]")) {
+    btn.addEventListener("click", () => {
+      const paused = root.dataset.loops !== "paused";
+      if (paused) root.dataset.loops = "paused";
+      else delete root.dataset.loops;
+      try {
+        if (paused) localStorage.setItem("loops", "paused");
+        else localStorage.removeItem("loops");
+      } catch {
+        /* private mode: the choice lasts for this page only */
+      }
+      sync();
+    });
+  }
+</script>
+
+<style>
+  .loop-toggle {
+    display: none;
+  }
+  /* Only where something actually loops. */
+  @media (prefers-reduced-motion: no-preference) {
+    .loop-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: var(--target-min);
+      padding: 0 var(--space-2);
+      border: 0;
+      background: none;
+      color: var(--color-text-muted);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      cursor: pointer;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+  }
+  .loop-toggle:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    color: var(--color-accent);
+  }
+  @media (hover: hover) {
+    .loop-toggle:hover {
+      color: var(--color-accent);
+    }
+  }
+  /* Pause: two bars. Play: a triangle. Drawn with borders so they follow currentColor. */
+  .loop-toggle__icon {
+    width: 8px;
+    height: 10px;
+    border-inline: 3px solid currentColor;
+  }
+  :global(html[data-loops="paused"]) .loop-toggle__icon {
+    width: 0;
+    height: 0;
+    border-block: 5px solid transparent;
+    border-inline: 8px solid currentColor;
+    border-inline-end: 0;
+  }
+</style>

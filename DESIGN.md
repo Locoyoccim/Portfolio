@@ -131,7 +131,8 @@ GSAP + ScrollTrigger, in `src/scripts/motion.ts`, loaded once from `BaseLayout`.
 
 - **Hero blueprint**: boxes rise and lines draw in on load; then faint dots flow along every line, a request packet loops Interface → Caddy → API → PostgreSQL and back over NOTIFY/SSE (8 s), and the print agent polls every 2 s. CSS only, paused off screen.
 - **Lines**: every structural 1px separator is marked `data-line` (top/bottom) and grows from the left the first time it is reached, in a short cascade per list. The border itself stays the no-JS / reduced-motion state.
-- **Constant flow, only where there is a path**: the hero blueprint, the case-study architecture diagram (one packet per edge in turn) and the Experience timeline (a dot travelling down the track). Nowhere else.
+- **Constant flow, only where there is a path**: the hero blueprint, the case-study architecture diagram (one packet per edge in turn) and the Experience timeline (a dot travelling down the track). Nowhere else. Each of the three carries a "Pausar animación" button (`LoopToggle`, WCAG 2.2.2); one choice pauses all of them site-wide and is remembered.
+- **Never dim text with opacity**: a state that is "not reached yet" (case-study steps) changes colour to muted text, which still passes contrast.
 - **Screenshot frames**: open bottom-up with `clip-path` the first time they enter, and the picture drifts ±1.5% inside its frame (scale 1.03, so the screenshot's edges and small text survive).
 - **Sequences**: dimension rules draw from the left, Capabilities and the owner band rise in order, the Experience timeline fills with scroll, case-study steps light up as they pass, and a 2px copper bar tracks reading progress.
 - **Feedback**: button press, form errors, success check, menu, TOC bar, theme crossfade, cross-page fade.

@@ -383,14 +383,13 @@ const [hero, ...shots] = p.media;
     color: var(--color-text-muted);
   }
   /* Steps light up in order as you read; without motion they are all lit. */
-  .step,
-  .step__n {
-    transition:
-      opacity var(--dur-base) var(--ease-out),
-      color var(--dur-base) var(--ease-out);
+  /* Unlit steps change colour, not opacity, so their text keeps full contrast (WCAG 1.4.3). */
+  .step__n,
+  .step h3 {
+    transition: color var(--dur-base) var(--ease-out);
   }
-  :global(.has-motion) .step:not(.is-lit) {
-    opacity: 0.4;
+  :global(.has-motion) .step:not(.is-lit) h3 {
+    color: var(--color-text-muted);
   }
   :global(.has-motion) .step:not(.is-lit) .step__n {
     color: var(--color-text-muted);

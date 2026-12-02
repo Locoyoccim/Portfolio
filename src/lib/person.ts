@@ -6,7 +6,7 @@ export const person = {
   email: "carlos_360@outlook.es",
   /** Public by the owner's decision (2 Dec 2026). */
   phone: { display: "374 107 7582", tel: "+523741077582" },
-  /** Same number on WhatsApp (assumed; the owner confirms). */
+  /** Same number on WhatsApp (confirmed by the owner, 2 Dec 2026). */
   whatsapp: "https://wa.me/523741077582",
   github: "https://github.com/Locoyoccim",
   linkedin: "https://www.linkedin.com/in/carlos-antonio-hernandez-robles-1990021a4/",
