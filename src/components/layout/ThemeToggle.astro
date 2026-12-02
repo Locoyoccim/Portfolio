@@ -42,11 +42,45 @@ const t = useTranslations(Astro.props.locale);
     border-radius: var(--radius-md);
     color: var(--color-text);
     cursor: pointer;
-    transition: background-color var(--dur-fast) var(--ease-out);
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+  /* Hover and focus: the frame turns copper and the icon turns a little, the moon tilts, the sun spins. */
+  .icon {
+    transition: transform 450ms var(--ease-out);
+  }
+  .theme-toggle:focus-visible {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .theme-toggle:focus-visible .icon-moon {
+    transform: rotate(-20deg);
+  }
+  .theme-toggle:focus-visible .icon-sun {
+    transform: rotate(45deg);
   }
   @media (hover: hover) {
     .theme-toggle:hover {
-      background: var(--color-surface-2);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+    .theme-toggle:hover .icon-moon {
+      transform: rotate(-20deg);
+    }
+    .theme-toggle:hover .icon-sun {
+      transform: rotate(45deg);
+    }
+  }
+  .theme-toggle:active {
+    transform: scale(0.96);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .icon {
+      transition: none;
+    }
+    .theme-toggle:is(:hover, :focus-visible) .icon {
+      transform: none;
     }
   }
   /* Show the icon of the theme the button switches to. */

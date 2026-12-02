@@ -34,7 +34,33 @@ const t = useTranslations(locale);
     font-size: var(--text-sm);
     font-weight: 600;
     text-decoration: none;
-    transition: background-color var(--dur-fast) var(--ease-out);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  /* Same drawn line as the main nav, under whichever label is showing. */
+  .lang-switch__long,
+  .lang-switch__short {
+    position: relative;
+  }
+  .lang-switch > span::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -0.4em;
+    left: 0;
+    height: 2px;
+    background: var(--color-accent-decor);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 350ms var(--ease-out);
+  }
+  .lang-switch:focus-visible > span::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lang-switch > span::after {
+      transition: none;
+    }
   }
   /* Under 24rem the full name pushes the header onto two rows; show the code and keep the name for screen readers. */
   .lang-switch__short {
@@ -55,7 +81,11 @@ const t = useTranslations(locale);
   }
   @media (hover: hover) {
     .lang-switch:hover {
-      background: var(--color-surface-2);
+      color: var(--color-accent);
+    }
+    .lang-switch:hover > span::after {
+      transform: scaleX(1);
+      transform-origin: left;
     }
   }
 </style>

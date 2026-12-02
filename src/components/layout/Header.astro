@@ -106,6 +106,20 @@ const t = useTranslations(locale);
     border-radius: var(--radius-md);
     color: var(--color-text);
     cursor: pointer;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+  .menu-button:focus-visible,
+  .menu-button[aria-expanded="true"] {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  @media (hover: hover) {
+    .menu-button:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
   }
   .menu-button :global(.menu-button__close),
   .menu-button[aria-expanded="true"] :global(.menu-button__open) {
