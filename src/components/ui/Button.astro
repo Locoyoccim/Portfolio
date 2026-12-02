@@ -100,30 +100,23 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
     transform-origin: right;
     transition: transform 450ms var(--ease-out);
   }
+  /* Both halves of the border are always full size; clip-path reveals them, so nothing re-lays out. */
   .button--secondary::before,
   .button--secondary::after {
     content: "";
     position: absolute;
-    width: 0;
-    height: 0;
+    inset: -1px;
     border: 0 solid var(--color-accent);
     border-radius: inherit;
     opacity: 0;
     pointer-events: none;
-    transition:
-      width 150ms var(--ease-out),
-      height 150ms var(--ease-out),
-      opacity 0s linear 150ms;
+    transition: opacity 150ms var(--ease-out);
   }
   .button--secondary::before {
-    top: -1px;
-    left: -1px;
     border-top-width: 1px;
     border-right-width: 1px;
   }
   .button--secondary::after {
-    right: -1px;
-    bottom: -1px;
     border-bottom-width: 1px;
     border-left-width: 1px;
   }
@@ -139,15 +132,16 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
     transform-origin: right;
     transition: transform 400ms var(--ease-out);
   }
+  /* The signal runs on a full-width track; clip-path shows a 4px window (the dot) moving along it. */
   .button--signal::after {
     content: "";
     position: absolute;
+    right: 12px;
     bottom: 4px;
     left: 12px;
-    width: 4px;
     height: 4px;
-    border-radius: 50%;
     background: var(--color-bg);
+    clip-path: inset(0 calc(100% - 4px) 0 0 round 2px);
     opacity: 0;
   }
 
@@ -160,19 +154,8 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
   }
   .button--secondary:not([disabled]):is(:hover, :focus-visible)::before,
   .button--secondary:not([disabled]):is(:hover, :focus-visible)::after {
-    width: calc(100% + 2px);
-    height: calc(100% + 2px);
     opacity: 1;
-    transition:
-      width 180ms var(--ease-out),
-      height 180ms var(--ease-out) 180ms,
-      opacity 0s;
-  }
-  .button--secondary:not([disabled]):is(:hover, :focus-visible)::after {
-    transition:
-      width 180ms var(--ease-out) 360ms,
-      height 180ms var(--ease-out) 540ms,
-      opacity 0s 360ms;
+    transition: none;
   }
   .button--quiet:not([disabled]):is(:hover, :focus-visible)::after {
     transform: scaleX(1);
@@ -182,6 +165,12 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
     transform: translateX(4px);
   }
   @media (prefers-reduced-motion: no-preference) {
+    .button--secondary:not([disabled]):is(:hover, :focus-visible)::before {
+      animation: button-draw-tr 360ms var(--ease-out) both;
+    }
+    .button--secondary:not([disabled]):is(:hover, :focus-visible)::after {
+      animation: button-draw-bl 360ms var(--ease-out) 360ms both;
+    }
     .button--signal:not([disabled]):hover::after {
       animation: button-signal 1.4s var(--ease-out) infinite;
     }
@@ -193,9 +182,33 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
       transition: none;
     }
   }
+  /* Top edge left to right, then right edge downward. */
+  @keyframes button-draw-tr {
+    0% {
+      clip-path: inset(0 100% calc(100% - 1px) 0);
+    }
+    50% {
+      clip-path: inset(0 0 calc(100% - 1px) 0);
+    }
+    100% {
+      clip-path: inset(0);
+    }
+  }
+  /* Bottom edge right to left, then left edge upward. */
+  @keyframes button-draw-bl {
+    0% {
+      clip-path: inset(calc(100% - 1px) 0 0 100%);
+    }
+    50% {
+      clip-path: inset(calc(100% - 1px) 0 0 0);
+    }
+    100% {
+      clip-path: inset(0);
+    }
+  }
   @keyframes button-signal {
     0% {
-      left: 12px;
+      clip-path: inset(0 calc(100% - 4px) 0 0 round 2px);
       opacity: 0;
     }
     15%,
@@ -203,7 +216,7 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
       opacity: 1;
     }
     100% {
-      left: calc(100% - 16px);
+      clip-path: inset(0 0 0 calc(100% - 4px) round 2px);
       opacity: 0;
     }
   }
