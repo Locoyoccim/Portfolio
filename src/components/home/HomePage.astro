@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import type { Locale } from "../../i18n/ui";
 import { absoluteLocaleUrl, useTranslations } from "../../i18n/utils";
-import { personJsonLd } from "../../lib/person";
+import { personJsonLd, websiteJsonLd } from "../../lib/person";
 import { products, webExperiences } from "../../content/projects";
 import Section from "../ui/Section.astro";
 import ProductFeature from "../project/ProductFeature.astro";
@@ -25,7 +25,7 @@ const page = { route: "home" } as const;
   page={page}
   title={t("home.title")}
   description={t("home.description")}
-  jsonLd={[personJsonLd(absoluteLocaleUrl(page, locale))]}
+  jsonLd={[personJsonLd(absoluteLocaleUrl(page, locale)), websiteJsonLd(absoluteLocaleUrl(page, locale), ["es", "en"])]}
 >
   <Hero locale={locale} />
   <Section id="productos" index="01" title={t("work.title")} lead={t("work.lead")}>

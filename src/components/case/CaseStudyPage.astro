@@ -48,7 +48,7 @@ const [hero, ...shots] = p.media;
   locale={locale}
   page={page}
   title={`${p.title}: ${t("case.titleSuffix")} · ${person.shortName}`}
-  description={p.tagline[locale]}
+  description={`${p.tagline[locale]} ${t("case.metaSuffix")}`}
   image={ogUrl}
   type="article"
   jsonLd={[
@@ -60,6 +60,15 @@ const [hero, ...shots] = p.media;
       url: absoluteLocaleUrl(page, locale),
       inLanguage: locale,
       creator: { "@type": "Person", name: person.name, url: absoluteLocaleUrl({ route: "home" }, locale) },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: t("nav.home"), item: absoluteLocaleUrl({ route: "home" }, locale) },
+        { "@type": "ListItem", position: 2, name: t("nav.projects"), item: absoluteLocaleUrl({ route: "projects" }, locale) },
+        { "@type": "ListItem", position: 3, name: p.title, item: absoluteLocaleUrl(page, locale) },
+      ],
     },
   ]}
 >

@@ -14,6 +14,18 @@ export const person = {
   formspreeId: "xpzveawr",
 };
 
+/** The site itself, with both languages; on the home page next to the Person. */
+export function websiteJsonLd(url: string, inLanguage: string[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: person.shortName,
+    url,
+    inLanguage,
+    author: { "@type": "Person", name: person.name },
+  };
+}
+
 export function personJsonLd(url: string) {
   return {
     "@context": "https://schema.org",
