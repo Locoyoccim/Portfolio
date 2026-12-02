@@ -1,8 +1,9 @@
 ---
 import type { Locale } from "../../i18n/ui";
 import { localePath, useTranslations } from "../../i18n/utils";
+import { getImage } from "astro:assets";
+import { person } from "../../lib/person";
 import Button from "../ui/Button.astro";
-import Figure from "../ui/Figure.astro";
 import { getProject } from "../../content/projects";
 
 interface Props {
@@ -10,30 +11,48 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const shot = getProject("nexomesa")!.media[0];
+const media = getProject("nexomesa")!.media;
+const wide = media[0];
+// On phones the dashboard text is unreadable at ~355px; the phone capture reads at that width.
+const phone = media.find((m) => m.src.height > m.src.width)!;
+const fmt = async (src: typeof wide.src, widths: number[], format: "avif" | "webp") => {
+  const imgs = await Promise.all(widths.filter((w) => w <= src.width).map((width) => getImage({ src, width, format })));
+  return imgs.map((i) => `${i.src} ${i.attributes.width}w`).join(", ");
+};
+const sources = {
+  phoneAvif: await fmt(phone.src, [320, 480, 720], "avif"),
+  phoneWebp: await fmt(phone.src, [320, 480, 720], "webp"),
+  wideAvif: await fmt(wide.src, [480, 768, 1200, wide.src.width], "avif"),
+  wideWebp: await fmt(wide.src, [480, 768, 1200, wide.src.width], "webp"),
+};
+const fallback = await getImage({ src: wide.src, width: 1200, format: "webp" });
 ---
 
 <section class="hero container" aria-labelledby="hero-title">
   <div class="hero__text">
-    <p class="hero__role">{t("role")}</p>
-    <h1 id="hero-title">Carlos Antonio Hernández Robles</h1>
+    <p class="hero__role">{person.shortName} · {t("role")}</p>
+    <h1 id="hero-title">{t("hero.title")}</h1>
     <p class="hero__lead">{t("hero.lead")}</p>
     <div class="hero__actions">
       <Button href={localePath({ route: "projects" }, locale)} iconAfter="arrowRight">{t("hero.ctaWork")}</Button>
       <Button href={localePath({ route: "contact" }, locale)} variant="secondary" icon="mail">
         {t("hero.ctaContact")}
       </Button>
+      <Button href={person.cv} variant="quiet" icon="resume" download>{t("hero.cv")}</Button>
     </div>
   </div>
-  <div class="hero__media">
-    <Figure
-      src={shot.src}
-      alt={shot.alt[locale]}
-      caption={`NexoMesa · ${t("projects.demoNote")}`}
-      sizes="(min-width: 64rem) 40rem, 100vw"
-      priority
-    />
-  </div>
+  <figure class="hero__media">
+    <div class="hero__frame">
+      <picture>
+        <source media="(width < 48rem)" type="image/avif" srcset={sources.phoneAvif} sizes="16rem" width={phone.src.width} height={phone.src.height} />
+        <source media="(width < 48rem)" type="image/webp" srcset={sources.phoneWebp} sizes="16rem" width={phone.src.width} height={phone.src.height} />
+        <source type="image/avif" srcset={sources.wideAvif} sizes="(min-width: 64rem) 40rem, 100vw" />
+        <source type="image/webp" srcset={sources.wideWebp} sizes="(min-width: 64rem) 40rem, 100vw" />
+        <img src={fallback.src} width={wide.src.width} height={wide.src.height} alt={wide.alt[locale]} loading="eager" fetchpriority="high" decoding="async" />
+      </picture>
+    </div>
+    <figcaption>NexoMesa · {t("projects.demoNote")}</figcaption>
+  </figure>
 </section>
 
 <style>
@@ -57,8 +76,31 @@ const shot = getProject("nexomesa")!.media[0];
     font-weight: 500;
   }
   h1 {
-    max-width: 14ch;
-    font-size: var(--text-3xl);
+    max-width: 20ch;
+    font-size: clamp(2rem, 1.5rem + 2.2vw, 3.5rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .hero__media {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+  }
+  .hero__frame {
+    width: min(100%, 16rem);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-2);
+  }
+  .hero__frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
   }
   .hero__lead {
     max-width: 52ch;
@@ -70,6 +112,14 @@ const shot = getProject("nexomesa")!.media[0];
     flex-wrap: wrap;
     gap: var(--space-3);
     margin-top: var(--space-2);
+  }
+  @media (width >= 48rem) {
+    .hero__media {
+      justify-items: stretch;
+    }
+    .hero__frame {
+      width: 100%;
+    }
   }
   @media (width >= 64rem) {
     .hero {

@@ -75,8 +75,8 @@ const projects: Project[] = [
     scope: [
       { es: "63 rutas y 211 componentes en el front", en: "63 routes and 211 components on the front end" },
       {
-        es: "~672 pruebas unitarias y 33 specs E2E con Playwright",
-        en: "~672 unit tests and 33 Playwright E2E specs",
+        es: "Más de 650 pruebas unitarias y 33 specs E2E con Playwright",
+        en: "More than 650 unit tests and 33 Playwright E2E specs",
       },
       {
         es: "CI con escaneo de secretos y E2E contra una base de datos real",

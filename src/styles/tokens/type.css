@@ -13,7 +13,7 @@
   --leading-body: 1.6;
   --leading-heading: 1.1;
   --tracking-heading: -0.025em;
-  --measure: 68ch;
+  --measure: 62ch;
 }
 
 /* Metric-adjusted fallbacks so the swap to the web font barely moves layout. */

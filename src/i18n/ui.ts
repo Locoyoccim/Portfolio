@@ -71,8 +71,10 @@ export const ui = {
     "form.success": "Mensaje recibido. Te respondo en cuanto lo lea.",
     "form.failure": "No pude enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo, o escríbeme directo al correo.",
     "form.errorSummary": "Revisa los campos marcados.",
+    "hero.title": "Software para la operación diaria de un negocio.",
     "hero.lead":
-      "Construyo productos completos, del modelo de datos a la interfaz, para la operación diaria de un negocio. Hoy: un punto de venta para restaurantes en producción y un sistema para un taller de extintores en desarrollo.",
+      "Antes de programar coordiné el servicio de hoteles y restaurantes por más de cinco años. Hoy construyo NexoMesa y PreveApp de punta a punta: interfaz, servidor y base de datos.",
+    "hero.cv": "CV (PDF)",
     "hero.ctaWork": "Ver proyectos",
     "hero.ctaContact": "Escríbeme",
     "cap.title": "Lo que hago",
@@ -116,6 +118,7 @@ export const ui = {
     "case.toc": "En esta página",
     "case.tradeoff": "Costo:",
     "case.next": "Siguiente caso",
+    "case.diagramScroll": "Desliza el diagrama hacia los lados para verlo completo →",
   },
   en: {
     "skip.main": "Skip to content",
@@ -179,8 +182,10 @@ export const ui = {
     "form.success": "Message received. I will reply as soon as I read it.",
     "form.failure": "I could not send your message. Check your connection and try again, or email me directly.",
     "form.errorSummary": "Check the highlighted fields.",
+    "hero.title": "Software for the daily operation of a business.",
     "hero.lead":
-      "I build complete products, from the data model to the interface, for a business's day-to-day operations. Today: a point of sale for restaurants in production and a system for a fire-extinguisher service shop in development.",
+      "Before writing code I coordinated service in hotels and restaurants for more than five years. Today I build NexoMesa and PreveApp end to end: interface, server and database.",
+    "hero.cv": "CV (PDF, Spanish)",
     "hero.ctaWork": "See projects",
     "hero.ctaContact": "Get in touch",
     "cap.title": "What I do",
@@ -224,6 +229,7 @@ export const ui = {
     "case.toc": "On this page",
     "case.tradeoff": "Cost:",
     "case.next": "Next case",
+    "case.diagramScroll": "Swipe the diagram sideways to see all of it →",
   },
 } as const satisfies Record<Locale, Record<string, string>>;
 
