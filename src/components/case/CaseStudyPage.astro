@@ -65,6 +65,7 @@ const [hero, ...shots] = p.media;
 >
   <article class="case" aria-labelledby="case-title">
     <header class="case__head container">
+      <div class="case__intro">
       <a class="case__back" href={projectsPath}>
         <Icon name="arrowRight" class="case__back-icon" />
         <span>{t("nav.projects")}</span>
@@ -72,6 +73,7 @@ const [hero, ...shots] = p.media;
       <p class="case__eyebrow">{t("case.titleSuffix")}</p>
       <h1 id="case-title">{p.title}</h1>
       <p class="case__tagline">{p.tagline[locale]}</p>
+      </div>
       <div class="case__meta">
         <ProjectMeta project={p} locale={locale} showPrivate />
       </div>
@@ -211,14 +213,19 @@ const [hero, ...shots] = p.media;
       )
     }
   </article>
-  <ContactCta locale={locale} />
+  <ContactCta locale={locale} context="case" />
 </BaseLayout>
 
 <style>
   .case__head {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-5);
     padding-block: var(--space-6) var(--space-7);
+  }
+  .case__intro {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
   }
   .case__back {
     display: inline-flex;
@@ -248,10 +255,25 @@ const [hero, ...shots] = p.media;
   }
   .case__meta {
     max-width: 44rem;
-    margin-top: var(--space-3);
   }
   .case__hero {
-    margin-top: var(--space-5);
+    margin-top: var(--space-3);
+  }
+  /* Wide screens: the title owns the left, the facts sit beside it like a spec sheet. */
+  @media (width >= 64rem) {
+    .case__head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+      column-gap: var(--space-8);
+      align-items: start;
+    }
+    .case__meta {
+      max-width: none;
+      /* Lines up with the title block, below the back link. */
+      margin-top: calc(var(--target-min) + var(--space-4));
+    }
+    .case__hero {
+      grid-column: 1 / -1;
+    }
   }
 
   .case__body {

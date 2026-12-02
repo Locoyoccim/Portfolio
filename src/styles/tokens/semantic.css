@@ -14,6 +14,7 @@
   --color-border: var(--concrete); /* decorative dividers */
   --color-border-control: var(--steel); /* 4.36: control boundaries need 3:1 */
   --color-focus: var(--copper-deep);
+  --color-danger: var(--brick); /* 6.56; 7.41 on surface */
   --color-selection: color-mix(in srgb, var(--copper-light) 45%, var(--porcelain));
 }
 
@@ -30,5 +31,6 @@
   --color-border: var(--gunmetal);
   --color-border-control: var(--titanium); /* steel on gunmetal is 2.79 and fails */
   --color-focus: var(--copper-light);
+  --color-danger: var(--brick-light); /* 7.15; 6.12 on surface */
   --color-selection: color-mix(in srgb, var(--copper) 45%, var(--graphite));
 }

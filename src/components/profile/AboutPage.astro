@@ -68,7 +68,7 @@ const stack = [...new Set(products.flatMap((p) => [...p.stack, ...(p.infra ?? []
     </ul>
   </Section>
 
-  <ContactCta locale={locale} />
+  <ContactCta locale={locale} context="about" />
 </PageLayout>
 
 <style>

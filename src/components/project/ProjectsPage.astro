@@ -39,7 +39,7 @@ const t = useTranslations(locale);
       {webExperiences.map((p) => <WebExperienceCard project={p} locale={locale} detailed />)}
     </div>
   </Section>
-  <ContactCta locale={locale} />
+  <ContactCta locale={locale} context="projects" />
 </PageLayout>
 
 <style>

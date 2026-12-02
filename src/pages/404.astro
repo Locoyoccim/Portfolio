@@ -1,17 +1,35 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import type { Locale } from "../i18n/ui";
 import { localePath, useTranslations } from "../i18n/utils";
+import { products } from "../content/projects";
 
 // Netlify serves one /404.html for every path, so this page is bilingual.
 const es = useTranslations("es");
 const en = useTranslations("en");
+const links = (locale: Locale) => [
+  ...products.map((p) => ({ href: localePath({ route: "projects", slug: p.slug }, locale), label: p.title })),
+  { href: localePath({ route: "projects" }, locale), label: useTranslations(locale)("nav.projects") },
+  { href: localePath({ route: "experience" }, locale), label: useTranslations(locale)("nav.experience") },
+];
 ---
 
 <BaseLayout locale="es" title={`404 · ${es("404.title")}`} description={es("404.body")}>
   <section class="not-found container" aria-labelledby="nf-title">
+    <p class="not-found__code" aria-hidden="true">404</p>
     <h1 id="nf-title">{es("404.title")}</h1>
-    <p>{es("404.body")} <a href={localePath({ route: "home" }, "es")}>{es("404.home")}</a></p>
-    <p lang="en">{en("404.body")} <a href={localePath({ route: "home" }, "en")}>{en("404.home")}</a></p>
+    <div class="not-found__cols">
+      <div>
+        <p>{es("404.body")} <a href={localePath({ route: "home" }, "es")}>{es("404.home")}</a></p>
+        <p class="not-found__try">{es("404.try")}</p>
+        <ul role="list">{links("es").map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+      <div lang="en">
+        <p>{en("404.body")} <a href={localePath({ route: "home" }, "en")}>{en("404.home")}</a></p>
+        <p class="not-found__try">{en("404.try")}</p>
+        <ul role="list">{links("en").map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+    </div>
   </section>
 </BaseLayout>
 
@@ -21,7 +39,44 @@ const en = useTranslations("en");
     gap: var(--space-4);
     padding-block: var(--space-9);
   }
+  .not-found__code {
+    color: var(--color-accent-decor);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
   h1 {
-    font-size: var(--text-2xl);
+    font-size: var(--text-3xl);
+  }
+  .not-found__cols {
+    display: grid;
+    gap: var(--space-7);
+    margin-top: var(--space-4);
+  }
+  .not-found__cols > div {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+  }
+  .not-found__try {
+    margin-top: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  ul {
+    display: grid;
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+  }
+  @media (width >= 48rem) {
+    .not-found__cols {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 </style>

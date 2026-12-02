@@ -17,4 +17,7 @@
   --slate-text: #50595d;
   --graphite-raised: #22272a;
   --white: #ffffff;
+  /* Form errors only: a desaturated brick, kept apart from copper so an error never reads as a link. */
+  --brick: #9b2f2a;
+  --brick-light: #ec8a80;
 }

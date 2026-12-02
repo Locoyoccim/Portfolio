@@ -54,7 +54,7 @@ const t = useTranslations(locale);
       <Button href={person.cv} variant="secondary" icon="resume" download>{t("about.cv")}</Button>
     </div>
   </div>
-  <ContactCta locale={locale} />
+  <ContactCta locale={locale} context="experience" />
 </PageLayout>
 
 <style>
