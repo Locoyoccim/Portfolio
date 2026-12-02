@@ -103,7 +103,7 @@ Ratios are against the background unless noted in `semantic.css`.
 
 ## 5. Components
 
-- **Hero**: name and role eyebrow, H1 about what he builds, lead with the hospitality background, three actions (projects, contact, CV PDF), and a real screenshot (phone shot under 48rem).
+- **Hero**: name and role eyebrow, H1 about what he builds, lead with the hospitality background, two actions (projects, contact), and a real screenshot (phone shot under 48rem).
 - **ProductFeature / WebExperienceCard**: screenshot, title, tagline, status and stack only. The full facts table lives on the Projects page and in the case study header.
 - **ProjectMeta**: a definition list (status, role, client, period, stack, infrastructure). Infrastructure (Docker, Caddy, Netlify) is kept apart from the application stack.
 - **OwnerBand**: full-width cement band on Home for restaurant owners, with a link to nexomesa.app and a WhatsApp button.

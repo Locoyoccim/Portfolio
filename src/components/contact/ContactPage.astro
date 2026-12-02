@@ -60,9 +60,6 @@ const strings = {
         </li>
       </ul>
       <p class="contact__where">{t("footer.location")}</p>
-      <p class="contact__cv">
-        <a href={person.cv} download><Icon name="resume" size="1.125em" />{t("about.cv")}</a>
-      </p>
     </section>
 
     <section class="contact__form" aria-labelledby="form-title">
@@ -88,17 +85,13 @@ const strings = {
     padding: 0;
     list-style: none;
   }
-  li a,
-  .contact__cv a {
+  li a {
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
     min-height: var(--target-min);
     font-size: var(--text-lg);
     overflow-wrap: anywhere;
-  }
-  .contact__cv {
-    margin-top: var(--space-4);
   }
   .contact__where {
     margin-top: var(--space-4);

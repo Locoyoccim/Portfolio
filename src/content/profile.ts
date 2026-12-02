@@ -4,7 +4,7 @@ type L10n = Record<Locale, string>;
 const s = (es: string, en: string): L10n => ({ es, en });
 
 /**
- * Personal content. Sources: the owner's CV (public/Hoja_de_Vida_Carlos.pdf), the v1 site text
+ * Personal content. Sources: the owner's CV (no longer published), the v1 site text
  * and the owner's answers of 2 Dec 2026. Nothing here goes beyond those three.
  */
 export interface Role {

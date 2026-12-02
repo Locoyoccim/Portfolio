@@ -2,10 +2,8 @@
 import PageLayout from "../../layouts/PageLayout.astro";
 import type { Locale } from "../../i18n/ui";
 import { localePath, useTranslations } from "../../i18n/utils";
-import { person } from "../../lib/person";
 import { formatPeriod, getProject } from "../../content/projects";
 import { roles } from "../../content/profile";
-import Button from "../ui/Button.astro";
 import ContactCta from "../home/ContactCta.astro";
 
 interface Props {
@@ -50,9 +48,6 @@ const t = useTranslations(locale);
         ))
       }
     </ol>
-    <div class="cv">
-      <Button href={person.cv} variant="secondary" icon="resume" download>{t("about.cv")}</Button>
-    </div>
   </div>
   <ContactCta locale={locale} context="experience" />
 </PageLayout>
@@ -109,9 +104,6 @@ const t = useTranslations(locale);
     display: inline-flex;
     align-items: center;
     min-height: var(--target-min);
-  }
-  .cv {
-    padding-block: var(--space-6) var(--space-4);
   }
   @media (width >= 48rem) {
     .role {

@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-02T07:20:27.099Z",
+        "reason": "Brand brief: Graphite & Titanium Copper Edition specifies Sora + Inter"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sora fallback",
+        "createdAt": "2026-12-02T07:20:27.116Z",
+        "reason": "Metric-adjusted local Arial fallback for Sora, not a separate typeface"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter fallback",
+        "createdAt": "2026-12-02T07:20:27.133Z",
+        "reason": "Metric-adjusted local Arial fallback for Inter, not a separate typeface"
+      }
+    ]
+  }
+}

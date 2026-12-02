@@ -36,7 +36,6 @@ const stack = [...new Set(products.flatMap((p) => [...p.stack, ...(p.infra ?? []
         </div>
       </dl>
       <div class="about__actions">
-        <Button href={person.cv} variant="secondary" icon="resume" download>{t("about.cv")}</Button>
         <Button href={localePath({ route: "experience" }, locale)} variant="quiet" iconAfter="arrowRight">{t("experience.title")}</Button>
       </div>
     </aside>

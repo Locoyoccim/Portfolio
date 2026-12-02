@@ -8,13 +8,13 @@ brand
 
 Three audiences, in this order of priority:
 
-1. **Recruiters and hiring managers** screening product or full-stack engineers, often on a phone with little time per candidate. They need to see, in the first screen, what Carlos builds, proof that it is real, and a CV.
+1. **Recruiters and hiring managers** screening product or full-stack engineers, often on a phone with little time per candidate. They need to see, in the first screen, what Carlos builds and proof that it is real.
 2. **Technical reviewers** (engineers, leads) who open a case study to judge decisions, architecture and testing.
 3. **Restaurant and café owners** who may want NexoMesa or custom software. They need plain language, a link to nexomesa.app and a direct channel (WhatsApp or phone).
 
 ## Product Purpose
 
-Carlos Hernández's portfolio, V2 (Astro, Spanish at `/`, English at `/en/`). It presents two products he built solo, NexoMesa (point of sale, inventory and recipe costing for restaurants) and PreveApp (operations system for a fire-extinguisher workshop), plus four websites in production. Success means a recruiter downloads the CV or writes, a reviewer reads a case study to the end, and an owner reaches nexomesa.app or WhatsApp.
+Carlos Hernández's portfolio, V2 (Astro, Spanish at `/`, English at `/en/`). It presents two products he built solo, NexoMesa (point of sale, inventory and recipe costing for restaurants) and PreveApp (operations system for a fire-extinguisher workshop), plus four websites in production. Success means a recruiter writes or calls, a reviewer reads a case study to the end, and an owner reaches nexomesa.app or WhatsApp.
 
 ## Brand Personality
 
@@ -27,7 +27,7 @@ Gradient text, glassmorphism, glows, identical skill-icon grids, hero metric blo
 ## Design Principles
 
 - Proof first: real screenshots, case studies and verifiable facts carry the page.
-- Fast credibility: role, products and CV in the first screen.
+- Fast credibility: role and products in the first screen.
 - One entry per audience: Home serves recruiters first, has its own band for owners, and links reviewers to case studies.
 - Honesty as a rule: no invented features, metrics, users, results or responsibilities. Private code and demo data are stated.
 
