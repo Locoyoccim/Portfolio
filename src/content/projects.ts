@@ -92,10 +92,10 @@ const projects: Project[] = [
     infra: ["Docker", "Caddy"],
     code: { visibility: "private" },
     scope: [
-      { es: "63 rutas y 211 componentes en el front", en: "63 routes and 211 components on the front end" },
+      { es: "48 rutas y cerca de 290 componentes en el front", en: "48 routes and about 290 components on the front end" },
       {
-        es: "Más de 650 pruebas unitarias y 33 specs E2E con Playwright",
-        en: "More than 650 unit tests and 33 Playwright E2E specs",
+        es: "Más de 1100 pruebas unitarias en el front, más de 1600 en el back y 34 specs E2E con Playwright",
+        en: "More than 1,100 front-end unit tests, more than 1,600 back-end tests and 34 Playwright E2E specs",
       },
       {
         es: "CI con escaneo de secretos y E2E contra una base de datos real",
@@ -215,8 +215,8 @@ const projects: Project[] = [
     scope: [
       { es: "208 endpoints y 58 modelos de datos", en: "208 endpoints and 58 data models" },
       {
-        es: "71 archivos de prueba en la API, 117 pruebas unitarias en la web y 20 specs E2E",
-        en: "71 API test files, 117 web unit tests and 20 E2E specs",
+        es: "71 archivos de prueba en la API, más de 1100 pruebas unitarias en la web y 20 specs E2E",
+        en: "71 API test files, more than 1,100 web unit tests and 20 E2E specs",
       },
     ],
     features: [

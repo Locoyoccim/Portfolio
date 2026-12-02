@@ -32,9 +32,11 @@ import LoopToggle from "../ui/LoopToggle.astro";
             <div class="role__body">
               <h2 id={`role-${i}`}>{r.title[locale]}</h2>
               <p class="role__org">{r.org[locale]}</p>
-              <ul class="role__points">
-                {r.points.map((pt) => <li>{pt[locale]}</li>)}
-              </ul>
+              {r.points.length > 0 && (
+                <ul class="role__points">
+                  {r.points.map((pt) => <li>{pt[locale]}</li>)}
+                </ul>
+              )}
               {r.projects && (
                 <ul class="role__links" role="list" aria-label={t("experience.projects")}>
                   {r.projects.map((slug) => (

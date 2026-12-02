@@ -18,7 +18,7 @@ export interface Role {
 
 export const roles: Role[] = [
   {
-    title: s("Desarrollador de producto", "Product developer"),
+    title: s("Product Engineer", "Product Engineer"),
     org: s("Independiente", "Independent"),
     period: { start: "2025-02" },
     points: [
@@ -32,6 +32,14 @@ export const roles: Role[] = [
       ),
     ],
     projects: ["nexomesa", "preveapp"],
+  },
+  {
+    // Owner's answer (2 Dec 2026): between the hospitality job and software he started an
+    // adventure tourism business. Dates are that gap; name and exact months still to confirm.
+    title: s("Fundador", "Founder"),
+    org: s("Negocio propio de turismo de aventura", "Own adventure tourism business"),
+    period: { start: "2022-10", end: "2025-02" },
+    points: [],
   },
   {
     title: s("Coordinador de banquetes y restaurante", "Banquet and restaurant coordinator"),
@@ -86,8 +94,8 @@ export const story: L10n[] = [
     "I build software for businesses that run every day: the interface, the server and the database. Today that means two products, NexoMesa and PreveApp, and four websites in production.",
   ),
   s(
-    "Antes de programar trabajé en hostelería: recepción de hotel y, después, coordinación de banquetes y restaurantes. Ahí aprendí a sostener un servicio en marcha, con gente y plazos reales de por medio, también cuando algo falla.",
-    "Before writing code I worked in hospitality: hotel front desk, then banquet and restaurant coordination. That is where I learned to keep a service running with real people and real deadlines, including when something breaks.",
+    "Antes de programar trabajé en hostelería: recepción de hotel y, después, coordinación de banquetes y restaurantes. Luego emprendí un negocio de turismo de aventura. Ahí aprendí a sostener un servicio en marcha, con gente y plazos reales de por medio, también cuando algo falla.",
+    "Before writing code I worked in hospitality: hotel front desk, then banquet and restaurant coordination. After that I started an adventure tourism business. That is where I learned to keep a service running with real people and real deadlines, including when something breaks.",
   ),
   s(
     "Hoy construyo para ese mismo tipo de negocio: restaurantes, cafeterías y un taller de servicio.",

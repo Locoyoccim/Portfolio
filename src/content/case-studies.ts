@@ -122,8 +122,8 @@ const nexomesa: CaseStudy = {
     {
       title: s("Cada cambio, por pull request", "Every change through a pull request"),
       body: s(
-        "Ramas por tipo de cambio y commits que citan el hallazgo que resuelven. Cerca de 290 PR fusionados entre front y back, más specs y planes escritos para las funciones grandes, como pedidos a domicilio y finanzas.",
-        "Branches by change type and commits that cite the finding they resolve. About 290 merged PRs across front and back, plus written specs and plans for large features such as delivery orders and finance.",
+        "Ramas por tipo de cambio y commits que citan el hallazgo que resuelven. Cerca de 330 PR fusionados entre front y back, más specs y planes escritos para las funciones grandes, como pedidos a domicilio y finanzas.",
+        "Branches by change type and commits that cite the finding they resolve. About 330 merged PRs across front and back, plus written specs and plans for large features such as delivery orders and finance.",
       ),
     },
     {
@@ -202,8 +202,8 @@ const nexomesa: CaseStudy = {
         "Real time: each change emits pg_notify when its transaction commits; the API listens and fans it out over SSE only to the matching business. Only ids travel, not data: the client re-fetches state. If the channel drops, periodic polling takes over.",
       ),
       s(
-        "Multiempresa en la aplicación: empresa_id en cada consulta y un guardia en cada ruta. No uso RLS por ahora; el ADR deja escritas las condiciones para adoptarla, y lo compensan 122 casos de ataque entre empresas y una auditoría estática del SQL.",
-        "Multi-tenancy in the application: business id on every query and a guard on every route. No RLS for now; the ADR writes down when to adopt it, and 122 cross-business attack tests plus a static SQL audit cover the gap.",
+        "Multiempresa en la aplicación: empresa_id en cada consulta y un guardia en cada ruta. No uso RLS por ahora; el ADR deja escritas las condiciones para adoptarla, y lo compensan más de 140 casos de ataque entre empresas y una auditoría estática del SQL.",
+        "Multi-tenancy in the application: business id on every query and a guard on every route. No RLS for now; the ADR writes down when to adopt it, and more than 140 cross-business attack tests plus a static SQL audit cover the gap.",
       ),
       s(
         "Dos roles de base de datos: gh_app solo lee y escribe datos; gh_migrador es dueño del esquema. La API se niega a arrancar en producción si la conexión es de superusuario.",
@@ -252,8 +252,8 @@ const nexomesa: CaseStudy = {
     {
       title: s("Un agente de impresión local", "A local print agent"),
       body: s(
-        "El navegador no habla ESC/POS. Un servicio de Windows en la PC de caja consulta al sistema, imprime por red o USB y abre el cajón. Las tabletas no tienen que conectarse a ninguna impresora, y como la conexión siempre sale del agente, no hay que abrir puertos ni tocar el router.",
-        "Browsers cannot speak ESC/POS. A Windows service on the register PC polls the system, prints over LAN or USB and opens the cash drawer. Tablets never connect to a printer, and since the connection always starts at the agent, no ports or router changes are needed.",
+        "El navegador no habla ESC/POS. Un servicio de Windows en la PC de caja consulta al sistema, imprime por red o USB y manda la señal para abrir el cajón (aún sin probar con un cajón real). Las tabletas no tienen que conectarse a ninguna impresora, y como la conexión siempre sale del agente, no hay que abrir puertos ni tocar el router.",
+        "Browsers cannot speak ESC/POS. A Windows service on the register PC polls the system, prints over LAN or USB and sends the open-drawer pulse (not yet tested with a real drawer). Tablets never connect to a printer, and since the connection always starts at the agent, no ports or router changes are needed.",
       ),
       tradeoff: s(
         "Un programa instalado que mantener; se actualiza solo y verifica el hash antes.",
@@ -313,7 +313,7 @@ const nexomesa: CaseStudy = {
 
 // Sources: preveapp-api/docs (FINAL_IMPLEMENTATION_HANDOFF_V1.0.md, DECISIONS_OPEN_*.md, DOCUMENTS_API.md,
 // ALERTS_AND_JOBS.md, CONCURRENCY_B3, SECURITY_B1), src/orders/order-transitions.ts, src/auth/login-throttle.service.ts,
-// src/sharing/*, both repos' CI workflows and git history. "Owner" in those docs means the shop's owner (the client).
+// src/sharing/*, both repos' CI workflows and git history. "Owner" in those docs means the shop's owner, the author's business partner (owner's answer, 2 Dec 2026).
 const preveapp: CaseStudy = {
   slug: "preveapp",
   overview: [
@@ -354,8 +354,8 @@ const preveapp: CaseStudy = {
     {
       title: s("Decisiones abiertas con el taller", "Open decisions with the shop"),
       body: s(
-        "La especificación dejó tres decisiones abiertas; al implementar aparecieron diecisiete más. Cada una quedó en un documento con el hueco, la propuesta y la respuesta del dueño del taller.",
-        "The specification left three open decisions; implementation surfaced seventeen more. Each one went into a document with the gap, the proposal and the shop owner's answer.",
+        "La especificación dejó tres decisiones abiertas; al implementar aparecieron diecisiete más. Cada una quedó en un documento con el hueco, la propuesta y la respuesta de mi socio, el dueño del taller.",
+        "The specification left three open decisions; implementation surfaced seventeen more. Each one went into a document with the gap, the proposal and the answer from my partner, the shop's owner.",
       ),
     },
     {
@@ -499,8 +499,8 @@ const preveapp: CaseStudy = {
     {
       title: s("Quitar lo que no se usa", "Remove what goes unused"),
       body: s(
-        "La especificación pedía recetas versionadas; en la práctica pasé a edición directa y dejé el versionado solo en la lista de precios. El cargador de catálogo por CSV también salió: el dueño prefirió capturar los precios en la app.",
-        "The specification asked for versioned recipes; in practice I moved to direct editing and kept versioning only for the price list. The CSV catalog importer went too: the owner preferred entering prices in the app.",
+        "La especificación pedía recetas versionadas; en la práctica pasé a edición directa y dejé el versionado solo en la lista de precios. El cargador de catálogo por CSV también salió: mi socio, el dueño, prefirió capturar los precios en la app.",
+        "The specification asked for versioned recipes; in practice I moved to direct editing and kept versioning only for the price list. The CSV catalog importer went too: my partner, the owner, preferred entering prices in the app.",
       ),
     },
     {
