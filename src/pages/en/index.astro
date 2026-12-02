@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/home/Hero.astro";
+import { absoluteLocaleUrl, useTranslations } from "../../i18n/utils";
+import { personJsonLd } from "../../lib/person";
+
+const locale = "en";
+const t = useTranslations(locale);
+const page = { route: "home" } as const;
+---
+
+<BaseLayout
+  locale={locale}
+  page={page}
+  title={t("home.title")}
+  description={t("home.description")}
+  jsonLd={[personJsonLd(absoluteLocaleUrl(page, locale))]}
+>
+  <Hero locale={locale} />
+</BaseLayout>

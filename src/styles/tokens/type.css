@@ -1,0 +1,33 @@
+:root {
+  --font-display: "Sora Variable", "Sora Fallback", system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter Fallback", system-ui, sans-serif;
+
+  /* Fluid scale, 360px → 1440px viewport. */
+  --text-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.19vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+  --text-xl: clamp(1.375rem, 1.21rem + 0.74vw, 1.875rem);
+  --text-2xl: clamp(1.75rem, 1.42rem + 1.48vw, 2.75rem);
+  --text-3xl: clamp(2.25rem, 1.58rem + 2.96vw, 4rem);
+
+  --leading-body: 1.6;
+  --leading-heading: 1.1;
+  --tracking-heading: -0.025em;
+  --measure: 68ch;
+}
+
+/* Metric-adjusted fallbacks so the swap to the web font barely moves layout. */
+@font-face {
+  font-family: "Sora Fallback";
+  src: local("Arial");
+  size-adjust: 112%;
+  ascent-override: 90%;
+  descent-override: 24%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+}

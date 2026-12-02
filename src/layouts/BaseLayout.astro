@@ -1,0 +1,74 @@
+---
+import "@fontsource-variable/sora";
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import soraLatin from "@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url";
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import Seo from "../components/seo/Seo.astro";
+import Header from "../components/layout/Header.astro";
+import { localeTag, type Locale } from "../i18n/ui";
+import { useTranslations, type PageRef } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** The page's address in the route map; omit only for the 404 page. */
+  page?: PageRef;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { locale, title, description, page, jsonLd } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<!doctype html>
+<html lang={localeTag[locale].lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Runs before first paint: stored choice, else the OS preference. -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const mq = window.matchMedia("(prefers-color-scheme: dark)");
+        const read = () => {
+          try {
+            const v = localStorage.getItem("theme");
+            return v === "light" || v === "dark" ? v : null;
+          } catch {
+            return null;
+          }
+        };
+        const apply = (theme) => {
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+        };
+        apply(read() ?? (mq.matches ? "dark" : "light"));
+        mq.addEventListener("change", (e) => {
+          if (!read()) apply(e.matches ? "dark" : "light");
+        });
+      })();
+    </script>
+    <meta name="theme-color" content="#f3f1eb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href={soraLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Seo title={title} description={description} locale={locale} page={page} jsonLd={jsonLd} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t("skip.main")}</a>
+    <Header locale={locale} page={page ?? { route: "home" }} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>

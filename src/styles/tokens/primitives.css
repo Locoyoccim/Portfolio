@@ -1,0 +1,20 @@
+/* Brand primitives: Graphite & Titanium Copper Edition.
+   Never referenced by components; components use the semantic layer. */
+:root {
+  --graphite: #17191b;
+  --gunmetal: #292e31;
+  --steel: #687277;
+  --titanium: #b8c0c2;
+  --concrete: #c9c7c0;
+  --cement: #e5e2db;
+  --porcelain: #f3f1eb;
+  --copper: #b8734f;
+  --copper-light: #d19a78;
+  --copper-deep: #875039;
+
+  /* Derived values that are not brand colors but were needed to pass WCAG AA
+     (ratios computed in the V2 audit, section 7.2). */
+  --slate-text: #50595d;
+  --graphite-raised: #22272a;
+  --white: #ffffff;
+}

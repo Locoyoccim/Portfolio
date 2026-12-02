@@ -1,0 +1,43 @@
+---
+import { localeTag, type Locale } from "../../i18n/ui";
+import { localePath, otherLocale, useTranslations, type PageRef } from "../../i18n/utils";
+
+interface Props {
+  locale: Locale;
+  page: PageRef;
+}
+const { locale, page } = Astro.props;
+const target = otherLocale(locale);
+const t = useTranslations(locale);
+---
+
+<a
+  class="lang-switch"
+  href={localePath(page, target)}
+  hreflang={localeTag[target].hreflang}
+  lang={localeTag[target].lang}
+>
+  {t("lang.switch")}
+</a>
+
+<style>
+  .lang-switch {
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--target-min);
+    min-height: var(--target-min);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .lang-switch:hover {
+      background: var(--color-surface-2);
+    }
+  }
+</style>

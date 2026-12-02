@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { localePath, useTranslations } from "../i18n/utils";
+
+// Netlify serves one /404.html for every path, so this page is bilingual.
+const es = useTranslations("es");
+const en = useTranslations("en");
+---
+
+<BaseLayout locale="es" title={`404 · ${es("404.title")}`} description={es("404.body")}>
+  <section class="not-found container" aria-labelledby="nf-title">
+    <h1 id="nf-title">{es("404.title")}</h1>
+    <p>{es("404.body")} <a href={localePath({ route: "home" }, "es")}>{es("404.home")}</a></p>
+    <p lang="en">{en("404.body")} <a href={localePath({ route: "home" }, "en")}>{en("404.home")}</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-9);
+  }
+  h1 {
+    font-size: var(--text-2xl);
+  }
+</style>

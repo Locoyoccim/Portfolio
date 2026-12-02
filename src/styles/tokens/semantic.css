@@ -1,0 +1,34 @@
+/* Semantic layer. Light is the default; [data-theme] is set before first paint
+   by the inline script in BaseLayout. Ratios are against --color-bg unless noted. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: var(--porcelain);
+  --color-surface: var(--white);
+  --color-surface-2: var(--cement);
+  --color-text: var(--graphite); /* 15.61 */
+  --color-text-muted: var(--slate-text); /* 6.35; 5.54 on surface-2 */
+  --color-accent: var(--copper-deep); /* 5.74; 5.02 on surface-2 */
+  --color-on-accent: var(--white); /* 6.49 on accent */
+  --color-accent-decor: var(--copper); /* 3.32: non-text or large text only */
+  --color-border: var(--concrete); /* decorative dividers */
+  --color-border-control: var(--steel); /* 4.36: control boundaries need 3:1 */
+  --color-focus: var(--copper-deep);
+  --color-selection: color-mix(in srgb, var(--copper-light) 45%, var(--porcelain));
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: var(--graphite);
+  --color-surface: var(--graphite-raised);
+  --color-surface-2: var(--gunmetal);
+  --color-text: var(--porcelain); /* 15.61 */
+  --color-text-muted: var(--titanium); /* 9.53; 7.43 on surface-2 */
+  --color-accent: var(--copper-light); /* 7.22; 5.63 on surface-2 */
+  --color-on-accent: var(--graphite); /* 7.22 on accent */
+  --color-accent-decor: var(--copper); /* 4.70 */
+  --color-border: var(--gunmetal);
+  --color-border-control: var(--titanium); /* steel on gunmetal is 2.79 and fails */
+  --color-focus: var(--copper-light);
+  --color-selection: color-mix(in srgb, var(--copper) 45%, var(--graphite));
+}
