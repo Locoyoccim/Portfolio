@@ -1,0 +1,76 @@
+---
+import type { Locale } from "../../i18n/ui";
+import { useTranslations } from "../../i18n/utils";
+import { person } from "../../lib/person";
+import Button from "../ui/Button.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const wa = `${person.whatsapp}?text=${encodeURIComponent(t("owner.waText"))}`;
+---
+
+<section class="owner" aria-labelledby="owner-title">
+  <div class="owner__inner container">
+    <div class="owner__text">
+      <p class="owner__eyebrow">{t("owner.eyebrow")}</p>
+      <h2 id="owner-title">{t("owner.title")}</h2>
+      <p>{t("owner.body")}</p>
+    </div>
+    <div class="owner__actions">
+      <Button href="https://nexomesa.app" iconAfter="arrowRight" target="_blank" rel="noopener">
+        {t("owner.cta")}<span class="visually-hidden"> {t("web.newTab")}</span>
+      </Button>
+      <Button href={wa} variant="secondary" icon="whatsapp" target="_blank" rel="noopener">
+        {t("owner.whatsapp")}<span class="visually-hidden"> {t("web.newTab")}</span>
+      </Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .owner {
+    margin-block: var(--space-8);
+    border-block: 1px solid var(--color-border);
+    background: var(--color-surface-2);
+  }
+  .owner__inner {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-8);
+  }
+  .owner__text {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--measure);
+  }
+  .owner__eyebrow {
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  h2 {
+    font-size: var(--text-2xl);
+  }
+  .owner__text > p:last-child {
+    font-size: var(--text-lg);
+  }
+  .owner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-content: center;
+  }
+  @media (width >= 64rem) {
+    .owner__inner {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      align-items: center;
+    }
+    .owner__actions {
+      justify-content: flex-end;
+    }
+  }
+</style>

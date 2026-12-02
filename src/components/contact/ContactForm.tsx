@@ -5,6 +5,9 @@ import "./contact-form.css";
 
 export interface ContactFormStrings {
   email: string;
+  phone: string;
+  business: string;
+  optional: string;
   message: string;
   messagePlaceholder: string;
   submit: string;
@@ -54,6 +57,8 @@ export default function ContactForm({ formId, strings: s, labelledBy }: Props) {
   const uid = useId();
   const ids = {
     email: `${uid}-email`,
+    phone: `${uid}-phone`,
+    business: `${uid}-business`,
     message: `${uid}-message`,
     emailError: `${uid}-email-error`,
     messageError: `${uid}-message-error`,
@@ -149,6 +154,21 @@ export default function ContactForm({ formId, strings: s, labelledBy }: Props) {
                 {errors.email}
               </p>
             )}
+          </div>
+
+          <div className="cf-row">
+            <div className="cf-field">
+              <label htmlFor={ids.phone}>
+                {s.phone} <span className="cf-required">({s.optional})</span>
+              </label>
+              <input id={ids.phone} type="tel" name="phone" autoComplete="tel" inputMode="tel" />
+            </div>
+            <div className="cf-field">
+              <label htmlFor={ids.business}>
+                {s.business} <span className="cf-required">({s.optional})</span>
+              </label>
+              <input id={ids.business} type="text" name="business" autoComplete="organization" />
+            </div>
           </div>
 
           <div className="cf-field" data-invalid={errors.message ? "" : undefined}>

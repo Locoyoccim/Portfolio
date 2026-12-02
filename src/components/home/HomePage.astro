@@ -10,6 +10,7 @@ import WebExperienceCard from "../project/WebExperienceCard.astro";
 import Hero from "./Hero.astro";
 import Capabilities from "./Capabilities.astro";
 import ContactCta from "./ContactCta.astro";
+import OwnerBand from "./OwnerBand.astro";
 
 interface Props {
   locale: Locale;
@@ -32,6 +33,7 @@ const page = { route: "home" } as const;
       {products.map((p, i) => <ProductFeature project={p} locale={locale} flip={i % 2 === 1} shot={p.slug === "nexomesa" ? 1 : 0} />)}
     </div>
   </Section>
+  <OwnerBand locale={locale} />
   <Capabilities locale={locale} />
   <Section id="sitios" title={t("web.title")} lead={t("web.lead")}>
     <div class="web-grid">

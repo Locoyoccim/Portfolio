@@ -125,3 +125,14 @@
     color: var(--color-bg);
   }
 }
+
+/* Optional phone and business sit side by side once there is room. */
+.cf-row {
+  display: grid;
+  gap: var(--space-5);
+}
+@media (width >= 40rem) {
+  .cf-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

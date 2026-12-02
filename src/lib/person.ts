@@ -6,6 +6,8 @@ export const person = {
   email: "carlos_360@outlook.es",
   /** Public by the owner's decision (2 Dec 2026). */
   phone: { display: "374 107 7582", tel: "+523741077582" },
+  /** Same number on WhatsApp (assumed; the owner confirms). */
+  whatsapp: "https://wa.me/523741077582",
   /** Owner's CV, kept as is; its content predates v2. */
   cv: "/Hoja_de_Vida_Carlos.pdf",
   github: "https://github.com/Locoyoccim",

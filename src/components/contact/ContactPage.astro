@@ -13,6 +13,9 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const strings = {
   email: t("form.email"),
+  phone: t("form.phone"),
+  business: t("form.business"),
+  optional: t("form.optional"),
   message: t("form.message"),
   messagePlaceholder: t("form.messagePlaceholder"),
   submit: t("form.submit"),
@@ -43,6 +46,11 @@ const strings = {
         </li>
         <li>
           <a href={`tel:${person.phone.tel}`}><Icon name="phone" size="1.125em" />{person.phone.display}</a>
+        </li>
+        <li>
+          <a href={person.whatsapp} target="_blank" rel="noopener"
+            ><Icon name="whatsapp" size="1.125em" />{t("contact.whatsapp")}<span class="visually-hidden"> {t("web.newTab")}</span></a
+          >
         </li>
         <li>
           <a href={person.linkedin} rel="me"><Icon name="linkedin" size="1.125em" />LinkedIn</a>
