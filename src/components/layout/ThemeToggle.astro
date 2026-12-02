@@ -48,7 +48,7 @@ const t = useTranslations(Astro.props.locale);
   }
   /* Hover and focus: the frame turns copper and the icon turns a little, the moon tilts, the sun spins. */
   .icon {
-    transition: transform 450ms var(--ease-out);
+    transition: transform var(--dur-slow) var(--ease-out);
   }
   .theme-toggle:focus-visible {
     border-color: var(--color-accent);
@@ -112,6 +112,9 @@ const t = useTranslations(Astro.props.locale);
       const apply = () => {
         root.dataset.theme = next;
         root.style.colorScheme = next;
+        // Same colours as the head script in BaseLayout (porcelain / graphite).
+        for (const m of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'))
+          m.content = next === "dark" ? "#17191b" : "#f3f1eb";
       };
       // Crossfade the whole page instead of snapping; plain swap without support or with reduced motion.
       if (document.startViewTransition && matchMedia("(prefers-reduced-motion: no-preference)").matches) {

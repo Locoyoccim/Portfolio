@@ -54,7 +54,7 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
     transition:
       background-color var(--dur-fast) var(--ease-out),
       border-color var(--dur-fast) var(--ease-out),
-      color 300ms var(--ease-out),
+      color var(--dur-slow) var(--ease-out),
       transform var(--dur-fast) var(--ease-out);
   }
   .button:not([disabled]):active {
@@ -81,7 +81,7 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
     opacity: 0.6;
   }
   .button :global(.button__after) {
-    transition: transform 350ms var(--ease-out);
+    transition: transform var(--dur-slow) var(--ease-out);
   }
 
   /*
@@ -98,7 +98,7 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
     background: var(--color-text);
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 450ms var(--ease-out);
+    transition: transform var(--dur-slow) var(--ease-out);
   }
   /* Both halves of the border are always full size; clip-path reveals them, so nothing re-lays out. */
   .button--secondary::before,
@@ -110,7 +110,7 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
     border-radius: inherit;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 150ms var(--ease-out);
+    transition: opacity var(--dur-fast) var(--ease-out);
   }
   .button--secondary::before {
     border-top-width: 1px;
@@ -130,7 +130,7 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
     background: currentColor;
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 400ms var(--ease-out);
+    transition: transform var(--dur-slow) var(--ease-out);
   }
   /* The signal runs on a full-width track; clip-path shows a 4px window (the dot) moving along it. */
   .button--signal::after {

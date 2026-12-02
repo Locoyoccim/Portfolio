@@ -107,7 +107,7 @@ Ratios are against the background unless noted in `semantic.css`. In dark, the d
 - Container max 75rem, fluid gutter. Breakpoints at 30, 40, 48 and 64rem.
 - Flat surfaces: elevation is a 1px border plus a surface step, never a shadow.
 - Radius is small (2/4/6px). Large blocks that span the viewport (the owner band, the footer) have no radius.
-- Sticky header is 4rem; anchors use a global `scroll-margin-top` that clears it.
+- Sticky header is 4rem; anchors use a global `scroll-margin-top` that clears it. Its bottom line uses `--color-border-on-surface-2` so it still shows in dark. The browser bar (`theme-color`) follows the chosen theme.
 
 ## 5. Components
 
@@ -136,6 +136,7 @@ GSAP + ScrollTrigger, in `src/scripts/motion-gsap.ts`. `BaseLayout` loads only a
 - **Screenshot frames**: open bottom-up with `clip-path` the first time they enter, and the picture drifts ±1.5% inside its frame (scale 1.03, so the screenshot's edges and small text survive).
 - **Sequences**: dimension rules draw from the left, Capabilities and the owner band rise in order, the Experience timeline fills with scroll, case-study steps light up as they pass, and a 2px copper bar tracks reading progress.
 - **Feedback**: button press, form errors, success check, menu, TOC bar, theme crossfade, cross-page fade.
+- **Durations** come from `motion.css` tokens (`--dur-fast` 120, `--dur-base` 220, `--dur-slow` 400, `--dur-slower` 600 ms), which drop to 0 under reduced motion; only staged draw-ins (diagram, lines) keep their own timings.
 - **Rules**: only transform, opacity and clip-path; no pinning or scroll-jacking; everything is visible without JS and static under `prefers-reduced-motion` (via `gsap.matchMedia`). CSS "before" states live under `.has-motion`.
 
 ## 7. Do's and Don'ts

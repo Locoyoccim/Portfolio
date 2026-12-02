@@ -51,7 +51,7 @@ const t = useTranslations(locale);
     background: var(--color-accent-decor);
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 350ms var(--ease-out);
+    transition: transform var(--dur-slow) var(--ease-out);
   }
   .lang-switch:focus-visible > span::after {
     transform: scaleX(1);

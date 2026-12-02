@@ -474,9 +474,8 @@ export const products = projects.filter((p) => p.kind === "product").sort(byOrde
 export const webExperiences = projects.filter((p) => p.kind === "web-experience").sort(byOrder);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
-export function formatPeriod(period: Project["period"], locale: Locale, present: string): string | undefined {
-  if (!period) return undefined;
+/** "2025-02" → "feb 2025" / "Feb 2025". Rendered as <time> by components/ui/Period.astro. */
+export function formatMonth(iso: string, locale: Locale): string {
   const fmt = new Intl.DateTimeFormat(locale === "es" ? "es-MX" : "en-US", { month: "short", year: "numeric" });
-  const d = (iso: string) => fmt.format(new Date(`${iso}-15T12:00:00Z`));
-  return `${d(period.start)} – ${period.end ? d(period.end) : present}`;
+  return fmt.format(new Date(`${iso}-15T12:00:00Z`));
 }

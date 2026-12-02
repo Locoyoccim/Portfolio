@@ -2,7 +2,8 @@
 import PageLayout from "../../layouts/PageLayout.astro";
 import type { Locale } from "../../i18n/ui";
 import { localePath, useTranslations } from "../../i18n/utils";
-import { formatPeriod, getProject } from "../../content/projects";
+import { getProject } from "../../content/projects";
+import Period from "../ui/Period.astro";
 import { roles } from "../../content/profile";
 import ContactCta from "../home/ContactCta.astro";
 
@@ -27,7 +28,7 @@ import LoopToggle from "../ui/LoopToggle.astro";
         roles.map((r, i) => (
           <li data-line="bottom" class="role">
             <span class="role__dot" aria-hidden="true" />
-            <p class="role__period">{formatPeriod(r.period, locale, t("meta.present"))}</p>
+            <p class="role__period"><Period period={r.period} locale={locale} /></p>
             <div class="role__body">
               <h2 id={`role-${i}`}>{r.title[locale]}</h2>
               <p class="role__org">{r.org[locale]}</p>

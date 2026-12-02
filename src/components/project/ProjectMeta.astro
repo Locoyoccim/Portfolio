@@ -1,7 +1,8 @@
 ---
 import type { Locale } from "../../i18n/ui";
 import { useTranslations } from "../../i18n/utils";
-import { formatPeriod, type Project } from "../../content/projects";
+import type { Project } from "../../content/projects";
+import Period from "../ui/Period.astro";
 import StatusBadge from "../ui/StatusBadge.astro";
 import Tag from "../ui/Tag.astro";
 
@@ -15,7 +16,6 @@ interface Props {
 }
 const { project: p, locale, full = true, showPrivate = false } = Astro.props;
 const t = useTranslations(locale);
-const period = formatPeriod(p.period, locale, t("meta.present"));
 ---
 
 <dl data-line="top" class:list={["meta", { "meta--compact": !full }]}>
@@ -43,10 +43,10 @@ const period = formatPeriod(p.period, locale, t("meta.present"));
     )
   }
   {
-    full && period && (
+    full && p.period && (
       <div data-line="bottom" class="meta__row">
         <dt>{t("meta.period")}</dt>
-        <dd>{period}</dd>
+        <dd><Period period={p.period} locale={locale} /></dd>
       </div>
     )
   }

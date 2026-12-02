@@ -30,7 +30,10 @@ const t = useTranslations(locale);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Runs before first paint: stored choice, else the OS preference. -->
+    <meta name="theme-color" content="#f3f1eb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)" />
+    <!-- Runs before first paint: stored choice, else the OS preference. The browser bar
+         (theme-color) follows the chosen theme, not only the OS one. -->
     <script is:inline>
       (() => {
         const root = document.documentElement;
@@ -46,6 +49,8 @@ const t = useTranslations(locale);
         const apply = (theme) => {
           root.dataset.theme = theme;
           root.style.colorScheme = theme;
+          for (const m of document.querySelectorAll('meta[name="theme-color"]'))
+            m.content = theme === "dark" ? "#17191b" : "#f3f1eb";
         };
         apply(read() ?? (mq.matches ? "dark" : "light"));
         try {
@@ -56,8 +61,6 @@ const t = useTranslations(locale);
         });
       })();
     </script>
-    <meta name="theme-color" content="#f3f1eb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)" />
     <link rel="preload" href={soraLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

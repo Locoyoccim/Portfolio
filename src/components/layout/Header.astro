@@ -58,7 +58,9 @@ const t = useTranslations(locale);
     top: 0;
     z-index: 10;
     background: var(--color-bg);
-    border-bottom: 1px solid var(--color-border);
+    /* The sticky header sits over content, so it needs a line that shows in dark too
+       (the default divider is 1.28:1 on graphite). */
+    border-bottom: 1px solid var(--color-border-on-surface-2);
   }
   /* With large text the tools wrap under the name instead of pushing the page sideways (WCAG 1.4.4 / 1.4.10). */
   .site-header__bar {
@@ -160,8 +162,10 @@ const t = useTranslations(locale);
     border-top: 1px solid var(--color-border);
     padding-block: var(--space-3) var(--space-5);
   }
+  /* The links keep their padded hit area, pulled out so the labels line up with the name above. */
   .mobile-menu :global(.mobile-menu__nav ul) {
     flex-direction: column;
+    margin-inline: calc(-1 * var(--space-3));
   }
   .mobile-menu :global(.mobile-menu__nav a) {
     width: 100%;

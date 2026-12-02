@@ -253,7 +253,7 @@ const group = s("Red privada · Docker", "Private network · Docker");
   .bp__band-label {
     fill: var(--color-accent);
     font-family: var(--font-display);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -271,6 +271,8 @@ const group = s("Red privada · Docker", "Private network · Docker");
     font-size: 15px;
     font-weight: 600;
   }
+  /* Stays at 11 units: the boxes are sized to "Node.js · Express · NestJS" and
+     "React · TypeScript" at this size; 12 runs them into the box edge. */
   .bp__sub {
     fill: var(--color-text-muted);
     font-family: var(--font-mono);
