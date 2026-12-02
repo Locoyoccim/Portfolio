@@ -20,7 +20,7 @@ const related = p.relatedProduct ? getProject(p.relatedProduct) : undefined;
 ---
 
 <article class="web" id={detailed ? p.slug : undefined} aria-labelledby={`web-${p.slug}`}>
-  <Figure src={shot.src} alt={shot.alt[locale]} sizes="(min-width: 48rem) 36rem, 100vw" />
+  <Figure action={p.live ? "link" : "none"} href={p.live?.url} external src={shot.src} alt={shot.alt[locale]} sizes="(min-width: 48rem) 36rem, 100vw" />
   <div class="web__body">
     <Heading id={`web-${p.slug}`} class="web__title">{p.title}</Heading>
     <p class="web__tagline">{p.tagline[locale]}</p>

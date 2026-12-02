@@ -7,6 +7,7 @@ import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal
 import Seo from "../components/seo/Seo.astro";
 import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
+import Lightbox from "../components/ui/Lightbox.astro";
 import { localeTag, type Locale } from "../i18n/ui";
 import { useTranslations, type PageRef } from "../i18n/utils";
 
@@ -76,6 +77,7 @@ const t = useTranslations(locale);
       <slot />
     </main>
     <Footer locale={locale} page={page ?? { route: "home" }} />
+    <Lightbox />
     <script>
       import "../scripts/motion";
     </script>

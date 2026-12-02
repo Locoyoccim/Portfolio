@@ -88,7 +88,7 @@ const [hero, ...shots] = p.media;
         <ProjectMeta project={p} locale={locale} showPrivate />
       </div>
       <div class="case__hero">
-        <Figure src={hero.src} narrow={hero.narrow} alt={hero.alt[locale]} caption={t("projects.demoNote")} sizes="(min-width: 75rem) 75rem, 100vw" priority />
+        <Figure group={p.slug} src={hero.src} narrow={hero.narrow} alt={hero.alt[locale]} caption={t("projects.demoNote")} sizes="(min-width: 75rem) 75rem, 100vw" priority />
       </div>
     </header>
 
@@ -181,6 +181,7 @@ const [hero, ...shots] = p.media;
                 return (
                   <div class:list={["shot", { "shot--phone": phone }]}>
                     <Figure
+                      group={p.slug}
                       src={m.crop ?? m.src}
                       alt={m.alt[locale]}
                       sizes={phone ? "(min-width: 64rem) 11rem, (min-width: 48rem) 20vw, (min-width: 30rem) 22rem, 100vw" : "(min-width: 64rem) 28rem, 100vw"}

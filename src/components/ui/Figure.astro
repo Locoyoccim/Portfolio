@@ -15,8 +15,28 @@ interface Props {
    * painted 360px wide leaves its UI text at 3-5px; the phone capture reads at its own size.
    */
   narrow?: ImageMetadata;
+  /**
+   * "zoom" (default): the frame opens the full capture in the page's viewer (Lightbox), and the
+   * viewer steps through every figure with the same `group`. "link": the picture is a second,
+   * hidden way into `href` (cards, where the title and button already link). "none": a plain picture.
+   */
+  action?: "zoom" | "link" | "none";
+  group?: string;
+  href?: string;
+  external?: boolean;
 }
-const { src, alt, caption, sizes = "(min-width: 75rem) 75rem, 100vw", priority = false, narrow } = Astro.props;
+const {
+  src,
+  alt,
+  caption,
+  sizes = "(min-width: 75rem) 75rem, 100vw",
+  priority = false,
+  narrow,
+  action = "zoom",
+  group = "",
+  href,
+  external = false,
+} = Astro.props;
 const t = useTranslations(getLocale(Astro.currentLocale));
 
 /*
@@ -43,14 +63,38 @@ const main = await build(src);
 const small = narrow ? await build(narrow) : [];
 const fallback = main[1]; // webp
 // Full-size file for "open the whole screenshot": the largest webp, so it can be zoomed at will.
-const full = (await getImage({ src, width: src.width, format: "webp", quality: 80 })).src;
+const fullOf = async (img: ImageMetadata) => (await getImage({ src: img, width: img.width, format: "webp", quality: 80 })).src;
+const full = action === "zoom" ? await fullOf(src) : "";
+const fullNarrow = action === "zoom" && narrow ? await fullOf(narrow) : undefined;
+const Wrapper = action === "none" || (action === "link" && !href) ? "div" : "a";
+const wrapperAttrs: Record<string, string | number | undefined> =
+  action === "zoom"
+    ? {
+        class: "figure__open",
+        href: full,
+        "data-lightbox": group,
+        "data-full-narrow": fullNarrow,
+        "data-w": src.width,
+        "data-h": src.height,
+        "data-nw": narrow?.width,
+        "data-nh": narrow?.height,
+      }
+    : Wrapper === "a"
+      ? {
+          class: "figure__link",
+          href,
+          tabindex: -1,
+          "aria-hidden": "true",
+          ...(external ? { target: "_blank", rel: "noopener" } : {}),
+        }
+      : { class: "figure__plain" };
 ---
 
 <figure class="figure">
   <div class="figure__stage">
   <span class="figure__marks" aria-hidden="true"></span>
   <div class="figure__frame" data-parallax data-reveal={priority ? undefined : ""}>
-    <a class="figure__open" href={full} target="_blank" rel="noopener">
+    <Wrapper {...wrapperAttrs}>
       <picture>
         {
           small.map((img, i) => (
@@ -75,8 +119,16 @@ const full = (await getImage({ src, width: src.width, format: "webp", quality: 8
           decoding="async"
         />
       </picture>
-      <span class="figure__open-label"><span class="visually-hidden">{t("figure.open")}</span><span aria-hidden="true">{t("figure.openShort")}</span><span class="visually-hidden"> {t("web.newTab")}</span></span>
-    </a>  </div>
+      {
+        action === "zoom" && (
+          <span class="figure__open-label">
+            <span class="visually-hidden">{t("figure.open")}</span>
+            <span aria-hidden="true">{t("figure.openShort")}</span>
+          </span>
+        )
+      }
+    </Wrapper>
+  </div>
   </div>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
@@ -152,10 +204,14 @@ const full = (await getImage({ src, width: src.width, format: "webp", quality: 8
     height: auto;
   }
   /* The whole frame opens the full-size capture, for zooming into UI text on a small screen. */
-  .figure__open {
+  .figure__open,
+  .figure__link,
+  .figure__plain {
     position: relative;
     display: block;
     color: inherit;
+  }
+  .figure__open {
     cursor: zoom-in;
   }
   .figure__open:focus-visible {

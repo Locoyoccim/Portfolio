@@ -76,7 +76,7 @@ const [lead, ...rest] = p.media;
   <section class="gallery" aria-labelledby={`${p.slug}-gallery`}>
     <h3 id={`${p.slug}-gallery`} class="visually-hidden">{t("projects.gallery")}: {p.title}</h3>
     <div class="gallery__lead">
-      <Figure src={lead.src} narrow={lead.narrow} alt={lead.alt[locale]} caption={t("projects.demoNote")} sizes="(min-width: 75rem) 75rem, 100vw" />
+      <Figure group={p.slug} src={lead.src} narrow={lead.narrow} alt={lead.alt[locale]} caption={t("projects.demoNote")} sizes="(min-width: 75rem) 75rem, 100vw" />
     </div>
     {
       rest.map((m) => {
@@ -84,6 +84,7 @@ const [lead, ...rest] = p.media;
         return (
           <div class:list={["gallery__item", { "gallery__item--phone": phone }]}>
             <Figure
+              group={p.slug}
               src={m.crop ?? m.src}
               alt={m.alt[locale]}
               sizes={phone ? "(min-width: 64rem) 12rem, (min-width: 30rem) 22rem, 100vw" : "(min-width: 64rem) 30rem, 100vw"}

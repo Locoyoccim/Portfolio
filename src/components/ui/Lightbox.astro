@@ -1,0 +1,382 @@
+---
+/**
+ * Screenshot viewer. A Figure with action="zoom" links to its full-size capture; with JS that
+ * click opens this dialog instead of leaving the page, and the arrows (buttons, keys or a swipe)
+ * step through every figure in the same group. Without JS the link still opens the file.
+ * Always graphite, whatever the theme, so the screenshot is the brightest thing on screen.
+ */
+import { getLocale, useTranslations } from "../../i18n/utils";
+
+const t = useTranslations(getLocale(Astro.currentLocale));
+---
+
+<dialog
+  class="lightbox"
+  aria-label={t("lightbox.label")}
+  data-lightbox-dialog
+  data-label-zoom-in={t("lightbox.zoomIn")}
+  data-label-zoom-out={t("lightbox.zoomOut")}
+  data-label-of={t("lightbox.of")}
+>
+  <div class="lightbox__bar">
+    <p class="lightbox__count" aria-live="polite" data-lb-count></p>
+    <button type="button" class="lightbox__btn" data-lb-zoom aria-pressed="false">
+      <span class="lightbox__zoom-icon" aria-hidden="true"></span>
+      <span data-lb-zoom-label>{t("lightbox.zoomIn")}</span>
+    </button>
+    <button type="button" class="lightbox__btn" data-lb-close>
+      <span class="lightbox__x" aria-hidden="true"></span>
+      <span>{t("lightbox.close")}</span>
+    </button>
+  </div>
+  <div class="lightbox__stage" data-lb-stage>
+    <img class="lightbox__img" data-lb-img alt="" decoding="async" />
+  </div>
+  <div class="lightbox__foot">
+    <button type="button" class="lightbox__btn lightbox__nav" data-lb-prev aria-label={t("lightbox.prev")}>
+      <span class="lightbox__chev lightbox__chev--prev" aria-hidden="true"></span>
+    </button>
+    <p class="lightbox__caption" data-lb-caption></p>
+    <button type="button" class="lightbox__btn lightbox__nav" data-lb-next aria-label={t("lightbox.next")}>
+      <span class="lightbox__chev" aria-hidden="true"></span>
+    </button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-lightbox-dialog]");
+  const triggers = () => [...document.querySelectorAll<HTMLAnchorElement>("a[data-lightbox]")];
+
+  if (dialog && triggers().length && typeof dialog.showModal === "function") {
+    const $ = <T extends Element>(sel: string) => dialog.querySelector<T>(sel)!;
+    const img = $<HTMLImageElement>("[data-lb-img]");
+    const stage = $<HTMLDivElement>("[data-lb-stage]");
+    const count = $<HTMLParagraphElement>("[data-lb-count]");
+    const caption = $<HTMLParagraphElement>("[data-lb-caption]");
+    const prev = $<HTMLButtonElement>("[data-lb-prev]");
+    const next = $<HTMLButtonElement>("[data-lb-next]");
+    const zoom = $<HTMLButtonElement>("[data-lb-zoom]");
+    const zoomLabel = $<HTMLSpanElement>("[data-lb-zoom-label]");
+    const narrowMq = matchMedia("(width < 48rem)"); // same breakpoint Figure uses for `narrow`
+
+    let list: HTMLAnchorElement[] = [];
+    let index = 0;
+    let opener: HTMLAnchorElement | null = null;
+    // Pixel size of the capture on screen now (img.width would report the painted size).
+    let capW = 0;
+    let capH = 0;
+
+    /** The capture the figure itself shows at this width: the phone one under 48rem when there is one. */
+    const source = (a: HTMLAnchorElement) => {
+      const d = a.dataset;
+      if (narrowMq.matches && d.fullNarrow) return { src: d.fullNarrow, w: Number(d.nw), h: Number(d.nh) };
+      return { src: a.getAttribute("href")!, w: Number(d.w), h: Number(d.h) };
+    };
+    const altOf = (a: HTMLAnchorElement) => a.querySelector("img")?.alt ?? "";
+
+    const setZoom = (on: boolean) => {
+      dialog.toggleAttribute("data-zoomed", on);
+      zoom.setAttribute("aria-pressed", String(on));
+      zoomLabel.textContent = (on ? dialog.dataset.labelZoomOut : dialog.dataset.labelZoomIn) ?? "";
+      if (on) {
+        // Captures are 2x: real size is half their pixel width.
+        img.style.width = `${capW / 2}px`;
+      } else {
+        img.style.width = "";
+        stage.scrollTo(0, 0);
+      }
+    };
+
+    const show = (i: number) => {
+      index = Math.max(0, Math.min(list.length - 1, i));
+      const a = list[index];
+      const { src, w, h } = source(a);
+      setZoom(false);
+      img.removeAttribute("src"); // never show the previous capture under the new alt text
+      img.width = capW = w;
+      img.height = capH = h;
+      img.alt = altOf(a);
+      img.src = src;
+      if (img.complete) syncZoomable();
+      caption.textContent = img.alt;
+      const many = list.length > 1;
+      dialog.toggleAttribute("data-single", !many);
+      count.textContent = many ? `${index + 1} ${dialog.dataset.labelOf} ${list.length}` : "";
+      prev.disabled = index === 0;
+      next.disabled = index === list.length - 1;
+      // Warm the neighbours so the arrows feel instant.
+      for (const n of [list[index - 1], list[index + 1]]) if (n) new Image().src = source(n).src;
+    };
+
+    // "Real size" only where it shows more than the fitted picture (not on phone captures).
+    const syncZoomable = () => {
+      if (dialog.hasAttribute("data-zoomed")) return;
+      // object-fit: contain, so the painted width is limited by the box's width or its height.
+      const box = img.getBoundingClientRect();
+      const painted = Math.min(box.width, (box.height * capW) / capH);
+      const hide = !(capW / 2 > painted * 1.15);
+      // Hiding the focused button would drop focus to the page behind the dialog.
+      if (hide && document.activeElement === zoom) $<HTMLButtonElement>("[data-lb-close]").focus();
+      zoom.hidden = hide;
+    };
+    img.addEventListener("load", syncZoomable);
+    addEventListener("resize", syncZoomable);
+
+    const open = (a: HTMLAnchorElement) => {
+      const group = a.dataset.lightbox;
+      list = group ? triggers().filter((x) => x.dataset.lightbox === group) : [a];
+      opener = a;
+      show(list.indexOf(a));
+      dialog.showModal();
+    };
+
+    document.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>("a[data-lightbox]");
+      if (!a) return;
+      e.preventDefault();
+      open(a);
+    });
+
+    prev.addEventListener("click", () => show(index - 1));
+    next.addEventListener("click", () => show(index + 1));
+    zoom.addEventListener("click", () => setZoom(!dialog.hasAttribute("data-zoomed")));
+    img.addEventListener("click", () => {
+      if (!zoom.hidden) setZoom(!dialog.hasAttribute("data-zoomed"));
+    });
+    $("[data-lb-close]").addEventListener("click", () => dialog.close());
+    // A click on the dark area around the picture closes, like Esc.
+    stage.addEventListener("click", (e) => {
+      if (e.target === stage) dialog.close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!dialog.open || dialog.hasAttribute("data-zoomed")) return; // zoomed, the arrows scroll
+      if (e.key === "ArrowLeft") show(index - 1);
+      else if (e.key === "ArrowRight") show(index + 1);
+    });
+    dialog.addEventListener("close", () => {
+      setZoom(false);
+      opener?.focus({ preventScroll: true });
+    });
+
+    // Swipe between captures with one finger; ignored while zoomed, where a drag pans.
+    let x0 = 0;
+    let y0 = 0;
+    let tracking = false;
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" || dialog.hasAttribute("data-zoomed") || !e.isPrimary) return;
+      tracking = true;
+      x0 = e.clientX;
+      y0 = e.clientY;
+    });
+    stage.addEventListener("pointercancel", () => (tracking = false));
+    stage.addEventListener("pointerup", (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.clientX - x0;
+      const dy = e.clientY - y0;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      show(index + (dx < 0 ? 1 : -1));
+    });
+  }
+</script>
+
+<style>
+  .lightbox {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--graphite);
+    color: var(--porcelain);
+    --lb-border: var(--steel);
+    --lb-focus: var(--copper-light);
+  }
+  .lightbox[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    animation: lightbox-in var(--dur-base) var(--ease-out);
+  }
+  .lightbox::backdrop {
+    background: var(--graphite);
+  }
+  @keyframes lightbox-in {
+    from {
+      opacity: 0;
+    }
+  }
+  :global(html:has(.lightbox[open])) {
+    overflow: hidden;
+  }
+
+  .lightbox__bar,
+  .lightbox__foot {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+  .lightbox__bar {
+    border-bottom: 1px solid var(--gunmetal);
+  }
+  .lightbox__foot {
+    border-top: 1px solid var(--gunmetal);
+  }
+  .lightbox__count {
+    margin-right: auto;
+    color: var(--titanium);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  .lightbox__caption {
+    flex: 1;
+    max-width: 62ch;
+    margin-inline: auto;
+    color: var(--titanium);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .lightbox__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: var(--target-min);
+    min-height: var(--target-min);
+    padding: 0 var(--space-3);
+    border: 1px solid var(--lb-border);
+    border-radius: var(--radius-sm);
+    background: none;
+    color: inherit;
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+  .lightbox__btn:focus-visible {
+    outline: 2px solid var(--lb-focus);
+    outline-offset: 2px;
+    border-color: var(--lb-focus);
+    color: var(--lb-focus);
+  }
+  @media (hover: hover) {
+    .lightbox__btn:hover:not(:disabled) {
+      border-color: var(--lb-focus);
+      color: var(--lb-focus);
+    }
+  }
+  .lightbox__btn[hidden] {
+    display: none;
+  }
+  .lightbox__btn:disabled {
+    border-color: var(--gunmetal);
+    color: var(--steel);
+    cursor: default;
+  }
+  .lightbox__nav {
+    padding: 0;
+  }
+  /* Under 30rem the labels go; the icons and their accessible names stay. */
+  @media (width < 30rem) {
+    .lightbox__bar .lightbox__btn > span:not([aria-hidden]) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .lightbox__bar .lightbox__btn {
+      padding: 0;
+    }
+  }
+  [data-single] .lightbox__nav {
+    visibility: hidden;
+  }
+
+  /* Icons drawn with borders, so they follow currentColor. */
+  .lightbox__x {
+    position: relative;
+    width: 12px;
+    height: 12px;
+  }
+  .lightbox__x::before,
+  .lightbox__x::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: -1px;
+    width: 14px;
+    border-top: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .lightbox__x::after {
+    transform: rotate(-45deg);
+  }
+  .lightbox__chev {
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: translateX(-2px) rotate(45deg);
+  }
+  .lightbox__chev--prev {
+    transform: translateX(2px) rotate(-135deg);
+  }
+  /* Magnifier: a ring and a handle; zoomed, the handle hides. */
+  .lightbox__zoom-icon {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+  }
+  .lightbox__zoom-icon::after {
+    content: "";
+    position: absolute;
+    right: -5px;
+    bottom: -4px;
+    width: 6px;
+    border-top: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .lightbox__stage {
+    display: grid;
+    /* A definite 1x1 track, so the picture's max-height: 100% has something to resolve against. */
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    overflow: hidden;
+    padding: var(--space-3);
+    touch-action: pan-y pinch-zoom;
+  }
+  .lightbox__img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+    cursor: zoom-in;
+  }
+  [data-zoomed] .lightbox__stage {
+    display: block;
+    overflow: auto;
+    touch-action: auto;
+  }
+  [data-zoomed] .lightbox__img {
+    max-width: none;
+    max-height: none;
+    height: auto;
+    margin-inline: auto;
+    cursor: zoom-out;
+  }
+</style>
