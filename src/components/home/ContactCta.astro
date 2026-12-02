@@ -28,7 +28,30 @@ const t = useTranslations(locale);
   .cta {
     padding-block: var(--space-8);
   }
+  /* Registration marks on the corners, as on the hero blueprint. */
+  .cta__inner::before,
+  .cta__inner::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 0 solid var(--color-accent-decor);
+    pointer-events: none;
+  }
+  .cta__inner::before {
+    top: -6px;
+    left: -6px;
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+  .cta__inner::after {
+    right: -6px;
+    bottom: -6px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+  }
   .cta__inner {
+    position: relative;
     display: grid;
     gap: var(--space-4);
     padding: var(--space-7) var(--space-6);

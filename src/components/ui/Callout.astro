@@ -11,7 +11,30 @@ const { title } = Astro.props;
 </aside>
 
 <style>
+  /* Registration marks on the corners, as on the hero blueprint. */
+  .callout::before,
+  .callout::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 0 solid var(--color-accent-decor);
+    pointer-events: none;
+  }
+  .callout::before {
+    top: -6px;
+    left: -6px;
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+  .callout::after {
+    right: -6px;
+    bottom: -6px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+  }
   .callout {
+    position: relative;
     display: grid;
     gap: var(--space-2);
     padding: var(--space-5);

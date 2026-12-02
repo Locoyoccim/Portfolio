@@ -11,7 +11,7 @@ interface Props {
   locale: Locale;
   /** Alternates the image side on wide screens. */
   flip?: boolean;
-  /** Which screenshot to show; the Home hero already uses the first one of NexoMesa. */
+  /** Which screenshot to show. */
   shot?: number;
 }
 const { project: p, locale, flip = false, shot: shotIndex = 0 } = Astro.props;

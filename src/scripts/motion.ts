@@ -12,6 +12,7 @@
  *   [data-reveal]           frame that opens bottom-up the first time it enters
  *   [data-parallax]         frame whose <picture> drifts inside it (window parallax)
  *   [data-rule]             dimension rule that draws from the left
+ *   [data-line]             element whose 1px border(s) grow from the left when reached (see motion.css)
  *   [data-stagger]          list whose children rise in sequence
  *   [data-timeline]         list whose children get .is-lit; a sibling [data-timeline-fill] tracks progress
  *   [data-steps]            list whose children get .is-lit as they pass
@@ -80,6 +81,17 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
     });
   }
 
+  // Borders reached together (a list's separators) draw in a short cascade.
+  ScrollTrigger.batch(all("[data-line]"), {
+    start: "top 92%",
+    once: true,
+    onEnter: (batch) =>
+      batch.forEach((el, i) => {
+        (el as HTMLElement).style.setProperty("--line-delay", `${Math.min(i, 8) * 90}ms`);
+        el.classList.add("is-drawn");
+      }),
+  });
+
   for (const list of all("[data-stagger]")) {
     gsap.from(list.children, {
       y: 24,
@@ -140,6 +152,7 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   return () => {
     root.classList.remove("has-motion");
     for (const el of all(".is-lit")) el.classList.remove("is-lit");
+    for (const el of all(".is-drawn")) el.classList.remove("is-drawn");
   };
 });
 

@@ -44,3 +44,45 @@
     animation-timing-function: var(--ease-out);
   }
 }
+
+/*
+ * Lines that draw themselves when they reach the viewport.
+ * Mark an element with data-line="top", "bottom" or "top bottom"; its own 1px border stays the
+ * source of truth (visible without JS and under reduced motion). With motion, motion.ts adds
+ * .has-motion to <html>; the border is hidden and redrawn as a background that grows from the
+ * left when the element gets .is-drawn. !important is needed because component styles are scoped
+ * (higher specificity) and some set the background shorthand.
+ */
+@property --line-k {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+.has-motion [data-line] {
+  --line-c: var(--line-color, var(--color-border));
+  background-repeat: no-repeat !important;
+  background-origin: border-box !important;
+  transition: --line-k 900ms var(--ease-out) var(--line-delay, 0ms);
+}
+.has-motion [data-line]:not(.is-drawn) {
+  --line-k: 0%;
+}
+.has-motion [data-line="top"] {
+  border-top-color: transparent !important;
+  background-image: linear-gradient(var(--line-c), var(--line-c)) !important;
+  background-size: var(--line-k) 1px !important;
+  background-position: 0 0 !important;
+}
+.has-motion [data-line="bottom"] {
+  border-bottom-color: transparent !important;
+  background-image: linear-gradient(var(--line-c), var(--line-c)) !important;
+  background-size: var(--line-k) 1px !important;
+  background-position: 0 100% !important;
+}
+.has-motion [data-line="top bottom"] {
+  border-top-color: transparent !important;
+  border-bottom-color: transparent !important;
+  background-image: linear-gradient(var(--line-c), var(--line-c)), linear-gradient(var(--line-c), var(--line-c)) !important;
+  background-size: var(--line-k) 1px, var(--line-k) 1px !important;
+  background-position: 0 0, 0 100% !important;
+}

@@ -28,14 +28,14 @@ const page = { route: "home" } as const;
   jsonLd={[personJsonLd(absoluteLocaleUrl(page, locale))]}
 >
   <Hero locale={locale} />
-  <Section id="productos" title={t("work.title")} lead={t("work.lead")}>
+  <Section id="productos" index="01" title={t("work.title")} lead={t("work.lead")}>
     <div class="stack">
-      {products.map((p, i) => <ProductFeature project={p} locale={locale} flip={i % 2 === 1} shot={p.slug === "nexomesa" ? 1 : 0} />)}
+      {products.map((p, i) => <ProductFeature project={p} locale={locale} flip={i % 2 === 1} />)}
     </div>
   </Section>
   <OwnerBand locale={locale} />
   <Capabilities locale={locale} />
-  <Section id="sitios" title={t("web.title")} lead={t("web.lead")}>
+  <Section id="sitios" index="03" title={t("web.title")} lead={t("web.lead")}>
     <div class="web-grid">
       {webExperiences.map((p) => <WebExperienceCard project={p} locale={locale} />)}
     </div>

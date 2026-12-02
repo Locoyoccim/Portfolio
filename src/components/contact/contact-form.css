@@ -99,6 +99,9 @@
 }
 /* Same look as ui/Button primary; the island cannot use the Astro component. */
 .cf-submit {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -113,17 +116,37 @@
   font-weight: 600;
   cursor: pointer;
   transition:
-    background-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
+    color 300ms var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+/* Graphite fills in from the left on hover and keyboard focus, like ui/Button primary. */
+.cf-submit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-text);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 450ms var(--ease-out);
+}
+.cf-submit:not([disabled]):is(:hover, :focus-visible) {
+  color: var(--color-bg);
+}
+.cf-submit:not([disabled]):is(:hover, :focus-visible)::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.cf-submit:not([disabled]):active {
+  transform: scale(0.98);
 }
 .cf-submit[disabled] {
   cursor: progress;
   opacity: 0.7;
 }
-@media (hover: hover) {
-  .cf-submit:not([disabled]):hover {
-    background: var(--color-text);
-    color: var(--color-bg);
+@media (prefers-reduced-motion: reduce) {
+  .cf-submit::before {
+    transition: none;
   }
 }
 

@@ -62,6 +62,7 @@ function ends(fromKey: string, toKey: string) {
               marker-end={`url(#${id}-arrow)`}
               marker-start={e.both ? `url(#${id}-arrow)` : undefined}
             />
+            <line {...p} pathLength="100" class="diagram__packet" />
             {e.label && (
               <text x={mx + (e.dx ?? 0)} y={my + (e.dy ?? -8)} text-anchor="middle" class="diagram__edge-label">
                 {e.label[locale]}
@@ -166,6 +167,39 @@ function ends(fromKey: string, toKey: string) {
       display: none;
     }
   }
+  /* Packets: after the draw-in, a copper dot runs each edge in turn (0.9 s per hop, 7.2 s loop). */
+  .diagram__packet {
+    display: none;
+    stroke: var(--color-accent);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 0 100;
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .diagram[data-draw="done"] .diagram__packet {
+      display: block;
+      animation: diagram-hop 7.2s cubic-bezier(0.45, 0, 0.25, 1) calc(1.4s + var(--i) * 0.9s) infinite;
+    }
+    .diagram[data-paused] .diagram__packet {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes diagram-hop {
+    0% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    11% {
+      stroke-dashoffset: -100;
+      opacity: 1;
+    }
+    12.5%,
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
   /* Draw-in: only when JS marks the figure (no JS means a static diagram) and motion is welcome. */
   @media (prefers-reduced-motion: no-preference) {
     .diagram[data-draw] .diagram__box,
@@ -227,9 +261,14 @@ function ends(fromKey: string, toKey: string) {
       },
       { threshold: 0.3 },
     );
+    // Packets loop forever; pause them while the diagram is off screen.
+    const vis = new IntersectionObserver((entries) => {
+      for (const e of entries) e.target.toggleAttribute("data-paused", !e.isIntersecting);
+    });
     for (const fig of document.querySelectorAll<HTMLElement>(".diagram")) {
       fig.dataset.draw = "pending";
       io.observe(fig);
+      vis.observe(fig);
     }
   }
 </script>

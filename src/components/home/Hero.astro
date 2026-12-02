@@ -14,11 +14,11 @@ const t = useTranslations(locale);
 
 <section class="hero container" aria-labelledby="hero-title" data-hero>
   <div class="hero__text">
-    <p class="hero__role">{person.shortName} · {t("role")}</p>
+    <p data-line="bottom" class="hero__role">{person.shortName} · {t("role")}</p>
     <h1 id="hero-title">{t("hero.title")}</h1>
     <p class="hero__lead">{t("hero.lead")}</p>
     <div class="hero__actions">
-      <Button href={localePath({ route: "projects" }, locale)} iconAfter="arrowRight">{t("hero.ctaWork")}</Button>
+      <Button href={localePath({ route: "projects" }, locale)} iconAfter="arrowRight" signal>{t("hero.ctaWork")}</Button>
       <Button href={localePath({ route: "contact" }, locale)} variant="secondary" icon="mail">
         {t("hero.ctaContact")}
       </Button>
@@ -60,6 +60,7 @@ const t = useTranslations(locale);
     max-width: max-content;
     padding-bottom: var(--space-3);
     border-bottom: 1px solid var(--color-accent-decor);
+    --line-color: var(--color-accent-decor);
     color: var(--color-text-muted);
     font-family: var(--font-display);
     font-size: var(--text-base);

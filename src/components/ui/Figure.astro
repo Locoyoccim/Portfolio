@@ -14,6 +14,8 @@ const { src, alt, caption, sizes = "(min-width: 75rem) 75rem, 100vw", priority =
 ---
 
 <figure class="figure">
+  <div class="figure__stage">
+  <span class="figure__marks" aria-hidden="true"></span>
   <div class="figure__frame" data-parallax data-reveal={priority ? undefined : ""}>
     <Picture
       src={src}
@@ -25,6 +27,7 @@ const { src, alt, caption, sizes = "(min-width: 75rem) 75rem, 100vw", priority =
       fetchpriority={priority ? "high" : "auto"}
     />
   </div>
+  </div>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
@@ -32,6 +35,55 @@ const { src, alt, caption, sizes = "(min-width: 75rem) 75rem, 100vw", priority =
   .figure {
     display: grid;
     gap: var(--space-3);
+  }
+  .figure__stage {
+    position: relative;
+  }
+  /*
+   * Registration marks: copper corners just outside the frame, the blueprint's measuring language.
+   * Inside an interactive card (product feature, website card) they close into a full frame on
+   * hover or keyboard focus.
+   */
+  .figure__marks {
+    position: absolute;
+    inset: -6px;
+    pointer-events: none;
+  }
+  .figure__marks::before,
+  .figure__marks::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 0 solid var(--color-accent-decor);
+    transition:
+      width 450ms var(--ease-out),
+      height 450ms var(--ease-out),
+      border-color var(--dur-base) var(--ease-out);
+  }
+  .figure__marks::before {
+    top: 0;
+    left: 0;
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+  .figure__marks::after {
+    right: 0;
+    bottom: 0;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+  }
+  :global(:is(.feature, .web):is(:hover, :focus-within)) .figure__marks::before,
+  :global(:is(.feature, .web):is(:hover, :focus-within)) .figure__marks::after {
+    width: 100%;
+    height: 100%;
+    border-color: var(--color-accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .figure__marks::before,
+    .figure__marks::after {
+      transition: none;
+    }
   }
   .figure__frame {
     overflow: hidden;

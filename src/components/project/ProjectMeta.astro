@@ -18,8 +18,8 @@ const t = useTranslations(locale);
 const period = formatPeriod(p.period, locale, t("meta.present"));
 ---
 
-<dl class:list={["meta", { "meta--compact": !full }]}>
-  <div class="meta__row">
+<dl data-line="top" class:list={["meta", { "meta--compact": !full }]}>
+  <div data-line="bottom" class="meta__row">
     <dt>{t("meta.status")}</dt>
     <dd class="meta__badges">
       <StatusBadge status={p.stage} locale={locale} />
@@ -28,7 +28,7 @@ const period = formatPeriod(p.period, locale, t("meta.present"));
   </div>
   {
     full && (
-      <div class="meta__row">
+      <div data-line="bottom" class="meta__row">
         <dt>{t("meta.role")}</dt>
         <dd>{p.role[locale]}</dd>
       </div>
@@ -36,7 +36,7 @@ const period = formatPeriod(p.period, locale, t("meta.present"));
   }
   {
     full && p.client?.public && (
-      <div class="meta__row">
+      <div data-line="bottom" class="meta__row">
         <dt>{t("meta.client")}</dt>
         <dd>{p.client.name}</dd>
       </div>
@@ -44,13 +44,13 @@ const period = formatPeriod(p.period, locale, t("meta.present"));
   }
   {
     full && period && (
-      <div class="meta__row">
+      <div data-line="bottom" class="meta__row">
         <dt>{t("meta.period")}</dt>
         <dd>{period}</dd>
       </div>
     )
   }
-  <div class="meta__row">
+  <div data-line="bottom" class="meta__row">
     <dt>{t("meta.stack")}</dt>
     <dd>
       <ul class="meta__tags" role="list">
@@ -66,7 +66,7 @@ const period = formatPeriod(p.period, locale, t("meta.present"));
   </div>
   {
     full && p.infra && (
-      <div class="meta__row">
+      <div data-line="bottom" class="meta__row">
         <dt>{t("meta.infra")}</dt>
         <dd>
           <ul class="meta__tags" role="list">

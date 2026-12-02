@@ -51,11 +51,11 @@ const items = [
 ];
 ---
 
-<Section id="capacidades" title={t("cap.title")} lead={t("cap.lead")}>
-  <ol class="caps" data-stagger>
+<Section id="capacidades" index="02" title={t("cap.title")} lead={t("cap.lead")}>
+  <ol data-line="top" class="caps" data-stagger>
     {
       items.map((item, i) => (
-        <li class="cap">
+        <li data-line="bottom" class="cap">
           <span class="cap__index" aria-hidden="true">
             {String(i + 1).padStart(2, "0")}
           </span>

@@ -99,17 +99,17 @@ const [hero, ...shots] = p.media;
 
       <div class="case__content">
         <section id="resumen" aria-labelledby="resumen-h" class="block">
-          <h2 id="resumen-h">{t("case.overview")}</h2>
+          <h2 data-line="top" id="resumen-h">{t("case.overview")}</h2>
           {c.overview.map((para) => <p class="prose">{para[locale]}</p>)}
         </section>
 
         <section id="contexto" aria-labelledby="contexto-h" class="block">
-          <h2 id="contexto-h">{t("case.context")}</h2>
+          <h2 data-line="top" id="contexto-h">{t("case.context")}</h2>
           {c.context.map((para) => <p class="prose">{para[locale]}</p>)}
         </section>
 
         <section id="rol" aria-labelledby="rol-h" class="block">
-          <h2 id="rol-h">{t("case.role")}</h2>
+          <h2 data-line="top" id="rol-h">{t("case.role")}</h2>
           <ul class="ticks" role="list">
             {
               c.role.map((r) => (
@@ -123,11 +123,11 @@ const [hero, ...shots] = p.media;
         </section>
 
         <section id="proceso" aria-labelledby="proceso-h" class="block">
-          <h2 id="proceso-h">{t("case.process")}</h2>
-          <ol class="steps" role="list" data-steps>
+          <h2 data-line="top" id="proceso-h">{t("case.process")}</h2>
+          <ol data-line="top" class="steps" role="list" data-steps>
             {
               c.process.map((step, i) => (
-                <li class="step">
+                <li data-line="bottom" class="step">
                   <span class="step__n" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -140,7 +140,7 @@ const [hero, ...shots] = p.media;
         </section>
 
         <section id="arquitectura" aria-labelledby="arquitectura-h" class="block">
-          <h2 id="arquitectura-h">{t("case.architecture")}</h2>
+          <h2 data-line="top" id="arquitectura-h">{t("case.architecture")}</h2>
           <ArchitectureDiagram diagram={c.architecture.diagram} locale={locale} title={c.architecture.title[locale]} />
           <ul class="notes">
             {c.architecture.notes.map((n) => <li>{n[locale]}</li>)}
@@ -148,7 +148,7 @@ const [hero, ...shots] = p.media;
         </section>
 
         <section id="solucion" aria-labelledby="solucion-h" class="block">
-          <h2 id="solucion-h">{t("case.solution")}</h2>
+          <h2 data-line="top" id="solucion-h">{t("case.solution")}</h2>
           {c.solutionIntro && <p class="prose">{c.solutionIntro[locale]}</p>}
           <div class="decisions">
             {
@@ -179,7 +179,7 @@ const [hero, ...shots] = p.media;
         {
           hasResults && (
             <section id="resultados" aria-labelledby="resultados-h" class="block">
-              <h2 id="resultados-h">{t("case.results")}</h2>
+              <h2 data-line="top" id="resultados-h">{t("case.results")}</h2>
               <ul class="notes">
                 {p.results!.map((r) => <li>{r.text[locale]}</li>)}
               </ul>
@@ -188,7 +188,7 @@ const [hero, ...shots] = p.media;
         }
 
         <section id="aprendizajes" aria-labelledby="aprendizajes-h" class="block">
-          <h2 id="aprendizajes-h">{t("case.learnings")}</h2>
+          <h2 data-line="top" id="aprendizajes-h">{t("case.learnings")}</h2>
           {
             c.learnings.map((l) => (
               <div class="learning">

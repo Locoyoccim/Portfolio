@@ -18,7 +18,7 @@ const planned = p.features.filter((f) => f.status === "planned");
 const [lead, ...rest] = p.media;
 ---
 
-<article id={p.slug} class="product container" aria-labelledby={`${p.slug}-title`}>
+<article data-line="top" id={p.slug} class="product container" aria-labelledby={`${p.slug}-title`}>
   <header class="product__head">
     <h2 id={`${p.slug}-title`}>{p.title}</h2>
     <span class="product__rule" aria-hidden="true"></span>

@@ -5,15 +5,20 @@ interface Props {
   lead?: string;
   /** Heading level; pages that start with an H1 use h2 sections. */
   as?: "h2" | "h3";
+  /** Position on the page ("01"), shown as the dimension label at the end of the rule. */
+  index?: string;
   class?: string;
 }
-const { id, title, lead, as: Heading = "h2", class: className } = Astro.props;
+const { id, title, lead, as: Heading = "h2", index, class: className } = Astro.props;
 ---
 
 <section id={id} class:list={["section container", className]} aria-labelledby={`${id}-title`}>
   <header class="section__head">
     <Heading id={`${id}-title`} class="section__title">{title}</Heading>
-    <span class="section__rule" aria-hidden="true" data-rule></span>
+    <div class="section__dim" aria-hidden="true">
+      <span class="section__rule" data-rule></span>
+      {index && <span class="section__index">{index}</span>}
+    </div>
     {lead && <p class="section__lead">{lead}</p>}
   </header>
   <slot />
@@ -31,9 +36,20 @@ const { id, title, lead, as: Heading = "h2", class: className } = Astro.props;
   .section__title {
     font-size: var(--text-2xl);
   }
-  /* Dimension mark: a thin copper rule with end ticks, the measuring motif. */
+  /* Dimension line across the column, with end ticks and the section's index as its label. */
+  .section__dim {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .section__index {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
   .section__rule {
-    width: 4rem;
+    flex: 1;
     height: 0.5rem;
     border-inline: 1px solid var(--color-accent-decor);
     background: linear-gradient(var(--color-accent-decor), var(--color-accent-decor)) center / 100% 1px

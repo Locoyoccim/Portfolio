@@ -9,19 +9,21 @@ type Props = {
   variant?: Variant;
   icon?: IconName;
   iconAfter?: IconName;
+  /** Main call to action only: a dot runs along the bottom edge on hover, like the hero's packets. */
+  signal?: boolean;
   class?: string;
 } & (
   | ({ href: string } & Omit<HTMLAttributes<"a">, "href">)
   | ({ href?: undefined } & HTMLAttributes<"button">)
 );
 
-const { variant = "primary", icon, iconAfter, class: className, href, ...rest } = Astro.props;
+const { variant = "primary", icon, iconAfter, signal = false, class: className, href, ...rest } = Astro.props;
 const Tag = href ? "a" : "button";
 const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?? "button");
 ---
 
 <Tag
-  class:list={["button", `button--${variant}`, className]}
+  class:list={["button", `button--${variant}`, { "button--signal": signal }, className]}
   href={href}
   {...rest}
   type={buttonType}
@@ -33,6 +35,8 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
 
 <style>
   .button {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -50,13 +54,14 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
     transition:
       background-color var(--dur-fast) var(--ease-out),
       border-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out),
+      color 300ms var(--ease-out),
       transform var(--dur-fast) var(--ease-out);
   }
   .button:not([disabled]):active {
     transform: scale(0.98);
   }
   .button--primary {
+    overflow: hidden;
     background: var(--color-accent);
     color: var(--color-on-accent);
   }
@@ -75,20 +80,131 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
     cursor: not-allowed;
     opacity: 0.6;
   }
-  @media (hover: hover) {
-    .button--primary:not([disabled]):hover {
-      background: var(--color-text);
-      color: var(--color-bg);
-    }
-    .button--secondary:not([disabled]):hover,
-    .button--quiet:not([disabled]):hover {
-      background: var(--color-surface-2);
-    }
-    .button:hover :global(.button__after) {
-      transform: translateX(2px);
+  .button :global(.button__after) {
+    transition: transform 350ms var(--ease-out);
+  }
+
+  /*
+   * Hover and keyboard focus share one language, taken from the hero blueprint:
+   * primary fills with graphite from the left, secondary gets its border drawn clockwise
+   * in copper, quiet grows an underline. Without hover or with reduced motion the end
+   * state is applied at once.
+   */
+  .button--primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-text);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 450ms var(--ease-out);
+  }
+  .button--secondary::before,
+  .button--secondary::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    border: 0 solid var(--color-accent);
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      width 150ms var(--ease-out),
+      height 150ms var(--ease-out),
+      opacity 0s linear 150ms;
+  }
+  .button--secondary::before {
+    top: -1px;
+    left: -1px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+  }
+  .button--secondary::after {
+    right: -1px;
+    bottom: -1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+  }
+  .button--quiet::after {
+    content: "";
+    position: absolute;
+    right: var(--space-3);
+    bottom: 0.55rem;
+    left: var(--space-3);
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 400ms var(--ease-out);
+  }
+  .button--signal::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 12px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-bg);
+    opacity: 0;
+  }
+
+  .button--primary:not([disabled]):is(:hover, :focus-visible) {
+    color: var(--color-bg);
+  }
+  .button--primary:not([disabled]):is(:hover, :focus-visible)::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .button--secondary:not([disabled]):is(:hover, :focus-visible)::before,
+  .button--secondary:not([disabled]):is(:hover, :focus-visible)::after {
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    opacity: 1;
+    transition:
+      width 180ms var(--ease-out),
+      height 180ms var(--ease-out) 180ms,
+      opacity 0s;
+  }
+  .button--secondary:not([disabled]):is(:hover, :focus-visible)::after {
+    transition:
+      width 180ms var(--ease-out) 360ms,
+      height 180ms var(--ease-out) 540ms,
+      opacity 0s 360ms;
+  }
+  .button--quiet:not([disabled]):is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .button:not([disabled]):is(:hover, :focus-visible) :global(.button__after) {
+    transform: translateX(4px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .button--signal:not([disabled]):hover::after {
+      animation: button-signal 1.4s var(--ease-out) infinite;
     }
   }
-  .button :global(.button__after) {
-    transition: transform var(--dur-fast) var(--ease-out);
+  @media (prefers-reduced-motion: reduce) {
+    .button::before,
+    .button::after,
+    .button :global(.button__after) {
+      transition: none;
+    }
+  }
+  @keyframes button-signal {
+    0% {
+      left: 12px;
+      opacity: 0;
+    }
+    15%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      left: calc(100% - 16px);
+      opacity: 0;
+    }
   }
 </style>

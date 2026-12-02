@@ -21,10 +21,10 @@ const t = useTranslations(locale);
   description={t("experience.description")}
 >
   <div class="container">
-    <ol class="roles" role="list" data-timeline>
+    <ol data-line="top" class="roles" role="list" data-timeline>
       {
         roles.map((r, i) => (
-          <li class="role">
+          <li data-line="bottom" class="role">
             <span class="role__dot" aria-hidden="true" />
             <p class="role__period">{formatPeriod(r.period, locale, t("meta.present"))}</p>
             <div class="role__body">
@@ -49,7 +49,7 @@ const t = useTranslations(locale);
         ))
       }
     </ol>
-    <span class="roles__track" aria-hidden="true"><span class="roles__fill" data-timeline-fill></span></span>
+    <span class="roles__track" aria-hidden="true"><span class="roles__fill" data-timeline-fill></span><span class="roles__pulse"></span></span>
   </div>
   <ContactCta locale={locale} context="experience" />
 </PageLayout>
@@ -77,9 +77,9 @@ const t = useTranslations(locale);
   }
   .role__period {
     color: var(--color-accent);
-    font-family: var(--font-display);
+    font-family: var(--font-mono);
     font-size: var(--text-sm);
-    font-weight: 600;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
   }
   .role__body {
@@ -135,6 +135,24 @@ const t = useTranslations(locale);
     :global(.has-motion) .roles__fill {
       transform: scaleY(0);
     }
+    /* A dot keeps travelling down the track: the career read as one path, top to bottom. */
+    .roles__pulse {
+      position: absolute;
+      inset: 0 auto auto -2px;
+      display: none;
+      width: 5px;
+      height: 100%;
+    }
+    .roles__pulse::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--color-accent);
+    }
     .role__dot {
       position: absolute;
       top: calc(var(--space-6) + 0.7em);
@@ -149,6 +167,26 @@ const t = useTranslations(locale);
     }
     :global(.has-motion) .role:not(.is-lit) .role__dot {
       background: var(--color-bg);
+    }
+  }
+  @media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
+    .roles__pulse {
+      display: block;
+      animation: roles-pulse 6s cubic-bezier(0.45, 0, 0.25, 1) 1s infinite;
+    }
+  }
+  @keyframes roles-pulse {
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    8%,
+    88% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100%);
+      opacity: 0;
     }
   }
   @media (width >= 48rem) {

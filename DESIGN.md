@@ -44,6 +44,10 @@ typography:
     fontFamily: "Inter Variable, sans-serif"
     fontSize: "clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem)"
     fontWeight: 400
+  mono:
+    fontFamily: "ui-monospace, monospace"
+    fontSize: "0.8125rem"
+    fontWeight: 500
 spacing:
   scale: ["0.25rem", "0.5rem", "0.75rem", "1rem", "1.5rem", "2rem", "3rem", "4rem", "clamp(4rem, 2.67rem + 5.93vw, 8rem)"]
   container: "75rem"
@@ -91,6 +95,7 @@ Ratios are against the background unless noted in `semantic.css`.
 
 - **Sora** (display): headings, eyebrows, nav, buttons. Tight tracking (-0.025em), line height 1.1.
 - **Inter** (body): paragraphs, tables, form text. Line height 1.6, measure 62ch.
+- **System monospace** (`--font-mono`, no download): blueprint labels and metadata only — stack tags, dates on Experience, section indexes, protocol labels in diagrams. Never for prose or headings.
 - Fluid scale from 360px to 1440px viewports: `--text-sm` to `--text-3xl`.
 - The hero H1 has its own clamp (2rem → 3.5rem) and max 20ch, so it stays within three lines.
 
@@ -103,7 +108,9 @@ Ratios are against the background unless noted in `semantic.css`.
 
 ## 5. Components
 
-- **Hero**: name and role eyebrow, H1 about what he builds, lead with the hospitality background, two actions (projects, contact), and a real screenshot (phone shot under 48rem).
+- **Hero**: name and role eyebrow, H1 about what he builds, lead with the hospitality background, two actions (projects, contact), and the system blueprint (`SystemBlueprint.astro`): the real architecture pieces of both products, with a vertical layout under 48rem.
+- **Blueprint language** (site-wide, from the hero): section heads carry a full-width dimension line with end ticks and a mono index (01, 02…); screenshot frames, the contact card and callouts carry copper registration marks on two corners; in interactive cards the marks close into a full copper frame on hover or focus.
+- **Buttons**: primary fills with graphite from the left; secondary gets its border drawn clockwise in copper; quiet grows an underline from the left. The main hero CTA (`signal`) also runs a dot along its bottom edge on hover. Keyboard focus shows the same state as hover.
 - **ProductFeature / WebExperienceCard**: screenshot, title, tagline, status and stack only. The full facts table lives on the Projects page and in the case study header.
 - **ProjectMeta**: a definition list (status, role, client, period, stack, infrastructure). Infrastructure (Docker, Caddy, Netlify) is kept apart from the application stack.
 - **OwnerBand**: full-width cement band on Home for restaurant owners, with a link to nexomesa.app and a WhatsApp button.
@@ -114,9 +121,11 @@ Ratios are against the background unless noted in `semantic.css`.
 
 ## 6. Motion
 
-GSAP + ScrollTrigger, in `src/scripts/motion.ts`, loaded once from `BaseLayout`. Components opt in with data attributes (`data-depth`, `data-reveal`, `data-parallax`, `data-rule`, `data-stagger`, `data-timeline`, `data-steps`, `data-progress`).
+GSAP + ScrollTrigger, in `src/scripts/motion.ts`, loaded once from `BaseLayout`. Components opt in with data attributes (`data-depth`, `data-reveal`, `data-parallax`, `data-rule`, `data-line`, `data-stagger`, `data-timeline`, `data-steps`, `data-progress`).
 
-- **Hero depth**: the NexoMesa dashboard and phone shot drift up at different speeds (40px and 120px over the hero). From 48rem only; the H1 and hero image are never hidden.
+- **Hero blueprint**: boxes rise and lines draw in on load; then faint dots flow along every line, a request packet loops Interface → Caddy → API → PostgreSQL and back over NOTIFY/SSE (8 s), and the print agent polls every 2 s. CSS only, paused off screen.
+- **Lines**: every structural 1px separator is marked `data-line` (top/bottom) and grows from the left the first time it is reached, in a short cascade per list. The border itself stays the no-JS / reduced-motion state.
+- **Constant flow, only where there is a path**: the hero blueprint, the case-study architecture diagram (one packet per edge in turn) and the Experience timeline (a dot travelling down the track). Nowhere else.
 - **Screenshot frames**: open bottom-up with `clip-path` the first time they enter, and the picture drifts ±3% inside its frame.
 - **Sequences**: dimension rules draw from the left, Capabilities and the owner band rise in order, the Experience timeline fills with scroll, case-study steps light up as they pass, and a 2px copper bar tracks reading progress.
 - **Feedback**: button press, form errors, success check, menu, TOC bar, theme crossfade, cross-page fade.
