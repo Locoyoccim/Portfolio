@@ -501,6 +501,17 @@ const [hero, ...shots] = p.media;
       width: 2px;
       background: var(--color-accent-decor);
       content: "";
+      transform-origin: top;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (width >= 64rem) {
+    .toc a[aria-current]::before {
+      animation: toc-bar var(--dur-base) var(--ease-out);
+    }
+  }
+  @keyframes toc-bar {
+    from {
+      transform: scaleY(0);
     }
   }
 </style>

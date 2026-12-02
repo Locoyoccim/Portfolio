@@ -137,3 +137,14 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Messages arrive instead of popping in. */
+@media (prefers-reduced-motion: no-preference) {
+  .cf-error {
+    animation: rise var(--dur-base) var(--ease-out);
+  }
+  .cf-summary,
+  .cf-status:not(:empty) {
+    animation: fade-in var(--dur-base) var(--ease-out);
+  }
+}

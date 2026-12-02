@@ -56,6 +56,19 @@ const fallback = await getImage({ src: wide.src, width: 1200, format: "webp" });
 </section>
 
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__role,
+    .hero__lead,
+    .hero__actions {
+      animation: rise 600ms var(--ease-out) both;
+    }
+    .hero__lead {
+      animation-delay: 120ms;
+    }
+    .hero__actions {
+      animation-delay: 240ms;
+    }
+  }
   .hero {
     display: grid;
     gap: var(--space-7);

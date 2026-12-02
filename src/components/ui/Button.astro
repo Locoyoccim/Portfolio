@@ -50,7 +50,11 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
     transition:
       background-color var(--dur-fast) var(--ease-out),
       border-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out);
+      color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+  .button:not([disabled]):active {
+    transform: scale(0.98);
   }
   .button--primary {
     background: var(--color-accent);
