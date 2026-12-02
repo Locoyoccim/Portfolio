@@ -1,0 +1,185 @@
+---
+import type { Locale } from "../../i18n/ui";
+import { useTranslations } from "../../i18n/utils";
+import type { Project } from "../../content/projects";
+import Figure from "../ui/Figure.astro";
+import Icon from "../ui/Icon.astro";
+import ProjectMeta from "./ProjectMeta.astro";
+
+interface Props {
+  project: Project;
+  locale: Locale;
+}
+const { project: p, locale } = Astro.props;
+const t = useTranslations(locale);
+const done = p.features.filter((f) => f.status === "verified");
+const planned = p.features.filter((f) => f.status === "planned");
+const [lead, ...rest] = p.media;
+---
+
+<article id={p.slug} class="product container" aria-labelledby={`${p.slug}-title`}>
+  <header class="product__head">
+    <h2 id={`${p.slug}-title`}>{p.title}</h2>
+    <span class="product__rule" aria-hidden="true"></span>
+    <p class="product__tagline">{p.tagline[locale]}</p>
+  </header>
+
+  <div class="product__grid">
+    <div class="product__text">
+      <section aria-labelledby={`${p.slug}-problem`}>
+        <h3 id={`${p.slug}-problem`}>{t("projects.problem")}</h3>
+        <p>{p.problem[locale]}</p>
+      </section>
+      <section aria-labelledby={`${p.slug}-features`}>
+        <h3 id={`${p.slug}-features`}>{t("projects.features")}</h3>
+        <ul class="checklist" role="list">
+          {
+            done.map((f) => (
+              <li>
+                <Icon name="check" />
+                <span>{f.text[locale]}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+      {
+        planned.length > 0 && (
+          <section aria-labelledby={`${p.slug}-planned`}>
+            <h3 id={`${p.slug}-planned`}>{t("projects.planned")}</h3>
+            <ul class="plain">
+              {planned.map((f) => <li>{f.text[locale]}</li>)}
+            </ul>
+          </section>
+        )
+      }
+      {
+        p.scope && (
+          <section aria-labelledby={`${p.slug}-scope`}>
+            <h3 id={`${p.slug}-scope`}>{t("projects.scope")}</h3>
+            <ul class="plain">
+              {p.scope.map((s) => <li>{s[locale]}</li>)}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+    <aside class="product__meta">
+      <ProjectMeta project={p} locale={locale} />
+    </aside>
+  </div>
+
+  <section class="gallery" aria-labelledby={`${p.slug}-gallery`}>
+    <h3 id={`${p.slug}-gallery`} class="visually-hidden">{t("projects.gallery")}</h3>
+    <div class="gallery__lead">
+      <Figure src={lead.src} alt={lead.alt[locale]} caption={t("projects.demoNote")} sizes="(min-width: 75rem) 75rem, 100vw" />
+    </div>
+    {
+      rest.map((m) => (
+        <div class:list={["gallery__item", { "gallery__item--phone": m.src.height > m.src.width }]}>
+          <Figure src={m.src} alt={m.alt[locale]} sizes="(min-width: 64rem) 30rem, 100vw" />
+        </div>
+      ))
+    }
+  </section>
+</article>
+
+<style>
+  .product {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-8);
+    border-top: 1px solid var(--color-border);
+    scroll-margin-top: var(--space-6);
+  }
+  .product__head {
+    display: grid;
+    gap: var(--space-4);
+  }
+  h2 {
+    font-size: var(--text-2xl);
+  }
+  .product__rule {
+    width: 4rem;
+    height: 0.5rem;
+    border-inline: 1px solid var(--color-accent-decor);
+    background: linear-gradient(var(--color-accent-decor), var(--color-accent-decor)) center / 100% 1px
+      no-repeat;
+  }
+  .product__tagline {
+    max-width: var(--measure);
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+  .product__grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .product__text {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .product__text section {
+    display: grid;
+    gap: var(--space-3);
+  }
+  h3 {
+    font-size: var(--text-lg);
+  }
+  .product__text p {
+    max-width: var(--measure);
+  }
+  .checklist {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+  .checklist li {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: var(--space-3);
+    max-width: var(--measure);
+  }
+  .checklist :global(svg) {
+    margin-top: 0.3em;
+    color: var(--color-accent);
+  }
+  .plain {
+    display: grid;
+    gap: var(--space-2);
+    padding-inline-start: 1.25rem;
+    color: var(--color-text-muted);
+  }
+  .plain li::marker {
+    color: var(--color-accent-decor);
+  }
+  .gallery {
+    display: grid;
+    gap: var(--space-5);
+  }
+  @media (width >= 64rem) {
+    .product__grid {
+      grid-template-columns: 7fr 4fr;
+      gap: var(--space-8);
+    }
+    .product__meta {
+      position: sticky;
+      top: var(--space-6);
+      align-self: start;
+    }
+    .gallery {
+      grid-template-columns: repeat(12, 1fr);
+      align-items: start;
+    }
+    .gallery__lead {
+      grid-column: 1 / -1;
+    }
+    .gallery__item {
+      grid-column: span 5;
+    }
+    .gallery__item--phone {
+      grid-column: span 2;
+    }
+  }
+</style>

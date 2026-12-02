@@ -1,0 +1,75 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import type { Locale } from "../../i18n/ui";
+import { useTranslations } from "../../i18n/utils";
+import { products, webExperiences } from "../../content/projects";
+import Section from "../ui/Section.astro";
+import ProductDetail from "./ProductDetail.astro";
+import WebExperienceCard from "./WebExperienceCard.astro";
+import ContactCta from "../home/ContactCta.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<PageLayout
+  locale={locale}
+  page={{ route: "projects" }}
+  heading={t("projects.title")}
+  lead={t("projects.lead")}
+  description={t("projects.description")}
+>
+  <nav class="toc container" aria-label={t("projects.title")}>
+    <ul role="list">
+      {
+        [...products, ...webExperiences].map((p) => (
+          <li>
+            <a href={`#${p.slug}`}>{p.title}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  {products.map((p) => <ProductDetail project={p} locale={locale} />)}
+  <Section id="sitios" title={t("web.title")} lead={t("web.lead")} class="web-section">
+    <div class="web-grid">
+      {webExperiences.map((p) => <WebExperienceCard project={p} locale={locale} detailed />)}
+    </div>
+  </Section>
+  <ContactCta locale={locale} />
+</PageLayout>
+
+<style>
+  .toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+  .toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+  :global(.web-section) {
+    border-top: 1px solid var(--color-border);
+  }
+  .web-grid {
+    display: grid;
+    gap: var(--space-8) var(--space-7);
+  }
+  .web-grid :global(article) {
+    scroll-margin-top: var(--space-6);
+  }
+  @media (width >= 48rem) {
+    .web-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

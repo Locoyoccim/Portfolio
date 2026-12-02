@@ -1,0 +1,94 @@
+---
+import type { Locale } from "../../i18n/ui";
+import { localePath, useTranslations } from "../../i18n/utils";
+import { getProject, type Project } from "../../content/projects";
+import Figure from "../ui/Figure.astro";
+import Icon from "../ui/Icon.astro";
+import ProjectMeta from "./ProjectMeta.astro";
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  as?: "h3" | "h4";
+  /** Shows the longer description (projects page). */
+  detailed?: boolean;
+}
+const { project: p, locale, as: Heading = "h3", detailed = false } = Astro.props;
+const t = useTranslations(locale);
+const shot = p.media[0];
+const related = p.relatedProduct ? getProject(p.relatedProduct) : undefined;
+---
+
+<article class="web" id={detailed ? p.slug : undefined} aria-labelledby={`web-${p.slug}`}>
+  <Figure src={shot.src} alt={shot.alt[locale]} sizes="(min-width: 48rem) 36rem, 100vw" />
+  <div class="web__body">
+    <Heading id={`web-${p.slug}`} class="web__title">{p.title}</Heading>
+    <p class="web__tagline">{p.tagline[locale]}</p>
+    {detailed && <p class="web__desc">{p.problem[locale]}</p>}
+    <ProjectMeta project={p} locale={locale} full={false} />
+    <ul class="web__links" role="list">
+      {
+        p.live && (
+          <li>
+            <a href={p.live.url} target="_blank" rel="noopener">
+              <Icon name="link" />
+              <span>
+                {t("web.visit")} {p.live.label}
+                <span class="visually-hidden">{t("web.newTab")}</span>
+              </span>
+            </a>
+          </li>
+        )
+      }
+      {
+        related && (
+          <li>
+            <a href={`${localePath({ route: "projects" }, locale)}#${related.slug}`}>
+              <Icon name="arrowRight" />
+              <span>
+                {t("web.related")}: {related.title}
+              </span>
+            </a>
+          </li>
+        )
+      }
+    </ul>
+  </div>
+</article>
+
+<style>
+  .web {
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+    container-type: inline-size;
+  }
+  .web__body {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .web__title {
+    font-size: var(--text-xl);
+  }
+  .web__tagline {
+    color: var(--color-text-muted);
+  }
+  .web__desc {
+    max-width: var(--measure);
+  }
+  .web__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+  .web__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--target-min);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+</style>

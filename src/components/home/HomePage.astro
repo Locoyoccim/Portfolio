@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import type { Locale } from "../../i18n/ui";
+import { absoluteLocaleUrl, useTranslations } from "../../i18n/utils";
+import { personJsonLd } from "../../lib/person";
+import { products, webExperiences } from "../../content/projects";
+import Section from "../ui/Section.astro";
+import ProductFeature from "../project/ProductFeature.astro";
+import WebExperienceCard from "../project/WebExperienceCard.astro";
+import Hero from "./Hero.astro";
+import Capabilities from "./Capabilities.astro";
+import ContactCta from "./ContactCta.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const page = { route: "home" } as const;
+---
+
+<BaseLayout
+  locale={locale}
+  page={page}
+  title={t("home.title")}
+  description={t("home.description")}
+  jsonLd={[personJsonLd(absoluteLocaleUrl(page, locale))]}
+>
+  <Hero locale={locale} />
+  <Section id="productos" title={t("work.title")} lead={t("work.lead")}>
+    <div class="stack">
+      {products.map((p, i) => <ProductFeature project={p} locale={locale} flip={i % 2 === 1} shot={p.slug === "nexomesa" ? 1 : 0} />)}
+    </div>
+  </Section>
+  <Capabilities locale={locale} />
+  <Section id="sitios" title={t("web.title")} lead={t("web.lead")}>
+    <div class="web-grid">
+      {webExperiences.map((p) => <WebExperienceCard project={p} locale={locale} />)}
+    </div>
+  </Section>
+  <ContactCta locale={locale} />
+</BaseLayout>
+
+<style>
+  .stack {
+    display: grid;
+    gap: var(--space-9);
+  }
+  .web-grid {
+    display: grid;
+    gap: var(--space-8) var(--space-7);
+  }
+  @media (width >= 48rem) {
+    .web-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

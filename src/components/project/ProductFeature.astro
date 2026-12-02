@@ -1,0 +1,72 @@
+---
+import type { Locale } from "../../i18n/ui";
+import { localePath, useTranslations } from "../../i18n/utils";
+import type { Project } from "../../content/projects";
+import Button from "../ui/Button.astro";
+import Figure from "../ui/Figure.astro";
+import ProjectMeta from "./ProjectMeta.astro";
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  /** Alternates the image side on wide screens. */
+  flip?: boolean;
+  /** Which screenshot to show; the Home hero already uses the first one of NexoMesa. */
+  shot?: number;
+}
+const { project: p, locale, flip = false, shot: shotIndex = 0 } = Astro.props;
+const t = useTranslations(locale);
+const shot = p.media[shotIndex] ?? p.media[0];
+const href = `${localePath({ route: "projects" }, locale)}#${p.slug}`;
+---
+
+<article class:list={["feature", { "feature--flip": flip }]} aria-labelledby={`feature-${p.slug}`}>
+  <div class="feature__media">
+    <Figure src={shot.src} alt={shot.alt[locale]} sizes="(min-width: 64rem) 42rem, 100vw" />
+  </div>
+  <div class="feature__body">
+    <h3 id={`feature-${p.slug}`} class="feature__title">{p.title}</h3>
+    <p class="feature__tagline">{p.tagline[locale]}</p>
+    <ProjectMeta project={p} locale={locale} />
+    <Button href={href} variant="secondary" iconAfter="arrowRight" aria-label={`${t("work.details")}: ${p.title}`}>
+      {t("work.details")}
+    </Button>
+  </div>
+</article>
+
+<style>
+  .feature {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .feature__body {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-5);
+  }
+  .feature__body > :global(.meta) {
+    justify-self: stretch;
+  }
+  .feature__title {
+    font-size: var(--text-2xl);
+  }
+  .feature__tagline {
+    max-width: 44ch;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+  @media (width >= 64rem) {
+    .feature {
+      grid-template-columns: 7fr 5fr;
+      align-items: start;
+      gap: var(--space-8);
+    }
+    .feature--flip {
+      grid-template-columns: 5fr 7fr;
+    }
+    .feature--flip .feature__media {
+      order: 2;
+    }
+  }
+</style>

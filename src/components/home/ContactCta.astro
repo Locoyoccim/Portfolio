@@ -1,0 +1,60 @@
+---
+import type { Locale } from "../../i18n/ui";
+import { localePath, useTranslations } from "../../i18n/utils";
+import { person } from "../../lib/person";
+import Button from "../ui/Button.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="cta container" aria-labelledby="cta-title">
+  <div class="cta__inner">
+    <h2 id="cta-title">{t("cta.title")}</h2>
+    <p class="cta__lead">{t("cta.lead")}</p>
+    <div class="cta__actions">
+      <Button href={localePath({ route: "contact" }, locale)} iconAfter="arrowRight">{t("cta.button")}</Button>
+      <a class="cta__mail" href={`mailto:${person.email}`}>{person.email}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding-block: var(--space-8);
+  }
+  .cta__inner {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-7) var(--space-6);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-accent-decor);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  h2 {
+    font-size: var(--text-2xl);
+  }
+  .cta__lead {
+    max-width: 52ch;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-2);
+  }
+  .cta__mail {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+    overflow-wrap: anywhere;
+    font-weight: 500;
+  }
+</style>
