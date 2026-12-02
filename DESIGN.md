@@ -88,8 +88,9 @@ Light theme is the default (porcelain); dark is graphite. `[data-theme]` is set 
 | Accent decor (non-text) | copper | copper |
 | Danger (form errors) | brick (6.56:1) | brick-light (7.15:1) |
 | Control borders | steel (≥3:1) | titanium |
+| Dividers inside a surface-2 band | concrete | steel 50% over gunmetal (1.67:1) |
 
-Ratios are against the background unless noted in `semantic.css`.
+Ratios are against the background unless noted in `semantic.css`. In dark, the default border (gunmetal) equals surface 2, so the footer, the owner band and callouts set `--color-border` to `--color-border-on-surface-2`; any new surface-2 block must do the same.
 
 ## 3. Typography
 
