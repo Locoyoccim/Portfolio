@@ -1,484 +1,258 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-05T05:02:21Z",
-  "title": "Design System: Panel de Vuelo Nocturno",
+  "generatedAt": "2026-12-02T00:00:00Z",
+  "title": "Design System: Graphite & Titanium Copper Edition",
   "extensions": {
     "colorMeta": {
-      "panel": {
+      "porcelain": {
         "role": "neutral",
-        "displayName": "Panel",
-        "canonical": "#0b0d0f",
-        "purpose": "The page ground: the matte surface every instrument mounts to.",
-        "tonalRamp": [
-          "#020303",
-          "#040506",
-          "#070809",
-          "#090a0c",
-          "#0b0d0f",
-          "#484a4b",
-          "#858687",
-          "#c2c3c3"
-        ]
+        "displayName": "Porcelain",
+        "canonical": "#f3f1eb",
+        "purpose": "Light theme background."
       },
-      "panel-raised": {
+      "white": {
         "role": "neutral",
-        "displayName": "Panel Raised",
-        "canonical": "#14171a",
-        "purpose": "Any card, bay, or band lifted off the panel.",
-        "tonalRamp": [
-          "#040505",
-          "#08090a",
-          "#0c0e10",
-          "#101215",
-          "#14171a",
-          "#4f5153",
-          "#8a8b8d",
-          "#c4c5c6"
-        ]
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "purpose": "Light theme surface: cards, inputs, CTA card."
       },
-      "panel-lit": {
+      "cement": {
         "role": "neutral",
-        "displayName": "Panel Lit",
-        "canonical": "#16191d",
-        "purpose": "Top of a gradient where panel light falls: cluster ground, instrument face center.",
-        "tonalRamp": [
-          "#040506",
-          "#090a0c",
-          "#0d0f11",
-          "#121417",
-          "#16191d",
-          "#505356",
-          "#8b8c8e",
-          "#c5c6c7"
-        ]
+        "displayName": "Cement",
+        "canonical": "#e5e2db",
+        "purpose": "Light surface 2: owner band, footer."
       },
-      "face": {
+      "concrete": {
         "role": "neutral",
-        "displayName": "Instrument Face",
-        "canonical": "#0f1114",
-        "purpose": "Anti-reflective inside of an instrument, and input field grounds.",
-        "tonalRamp": [
-          "#030304",
-          "#060708",
-          "#090a0c",
-          "#0c0e10",
-          "#0f1114",
-          "#4b4d4f",
-          "#87888a",
-          "#c3c4c4"
-        ]
+        "displayName": "Concrete",
+        "canonical": "#c9c7c0",
+        "purpose": "Light decorative dividers."
       },
-      "plate": {
+      "steel": {
         "role": "neutral",
-        "displayName": "Plate",
-        "canonical": "#2a2d31",
-        "purpose": "Every hairline border in the system.",
-        "tonalRamp": [
-          "#08090a",
-          "#111214",
-          "#191b1d",
-          "#222427",
-          "#2a2d31",
-          "#5f6265",
-          "#959698",
-          "#cacbcc"
-        ]
+        "displayName": "Steel",
+        "canonical": "#687277",
+        "purpose": "Light control borders (3:1)."
       },
-      "bezel": {
+      "slate-text": {
         "role": "neutral",
-        "displayName": "Bezel",
-        "canonical": "#1b1f23",
-        "purpose": "Instrument bezel ring hardware only.",
-        "tonalRamp": [
-          "#050607",
-          "#0b0c0e",
-          "#101315",
-          "#16191c",
-          "#1b1f23",
-          "#54575a",
-          "#8d8f91",
-          "#c6c7c8"
-        ]
+        "displayName": "Slate Text",
+        "canonical": "#50595d",
+        "purpose": "Light muted text (6.35:1)."
       },
-      "screw-head": {
+      "graphite": {
         "role": "neutral",
-        "displayName": "Screw Head",
-        "canonical": "#3c4147",
-        "purpose": "Highlight stop of the mounting screw gradient.",
-        "tonalRamp": [
-          "#0c0d0e",
-          "#181a1c",
-          "#24272b",
-          "#303439",
-          "#3c4147",
-          "#6d7175",
-          "#9ea0a3",
-          "#ced0d1"
-        ]
+        "displayName": "Graphite",
+        "canonical": "#17191b",
+        "purpose": "Light text; dark theme background."
       },
-      "lum": {
+      "graphite-raised": {
         "role": "neutral",
-        "displayName": "Luminous White",
-        "canonical": "#f2f5f5",
-        "purpose": "Headings, values, primary text. 17.8:1 on panel.",
-        "tonalRamp": [
-          "#303131",
-          "#616262",
-          "#919393",
-          "#c2c4c4",
-          "#f2f5f5",
-          "#f5f8f8",
-          "#f9fafa",
-          "#fcfdfd"
-        ]
+        "displayName": "Graphite Raised",
+        "canonical": "#22272a",
+        "purpose": "Dark theme surface."
       },
-      "lum-dim": {
+      "gunmetal": {
         "role": "neutral",
-        "displayName": "Dim",
-        "canonical": "#9aa3a7",
-        "purpose": "Body prose and placard labels. 7.6:1 on panel, 7.0:1 on raised.",
-        "tonalRamp": [
-          "#1f2121",
-          "#3e4143",
-          "#5c6264",
-          "#7b8286",
-          "#9aa3a7",
-          "#b3babd",
-          "#cdd1d3",
-          "#e6e8e9"
-        ]
+        "displayName": "Gunmetal",
+        "canonical": "#292e31",
+        "purpose": "Dark surface 2 and dividers."
       },
-      "lum-faint": {
+      "titanium": {
         "role": "neutral",
-        "displayName": "Faint",
-        "canonical": "#7a8488",
-        "purpose": "Input placeholders only. 4.9:1 on face, deliberately at the floor.",
-        "tonalRamp": [
-          "#181a1b",
-          "#313536",
-          "#494f52",
-          "#626a6d",
-          "#7a8488",
-          "#9ba3a6",
-          "#bdc2c4",
-          "#dee0e1"
-        ]
+        "displayName": "Titanium",
+        "canonical": "#b8c0c2",
+        "purpose": "Dark muted text and control borders."
       },
-      "radium": {
-        "role": "primary",
-        "displayName": "Radium Green",
-        "canonical": "#7cff9e",
-        "purpose": "Live state, interactive affordance, focus ring. 15.4:1 on panel.",
-        "tonalRamp": [
-          "#193320",
-          "#32663f",
-          "#4a995f",
-          "#63cc7e",
-          "#7cff9e",
-          "#9dffb6",
-          "#beffcf",
-          "#deffe7"
-        ]
-      },
-      "radium-dim": {
-        "role": "primary",
-        "displayName": "Radium Dim",
-        "canonical": "#3d7f52",
-        "purpose": "Resting borders on green controls. 4.0:1, above the 3:1 non-text bar.",
-        "tonalRamp": [
-          "#0c1910",
-          "#183321",
-          "#254c31",
-          "#316642",
-          "#3d7f52",
-          "#6e9f7d",
-          "#9ebfa9",
-          "#cfdfd4"
-        ]
-      },
-      "caution": {
+      "copper-deep": {
         "role": "accent",
-        "displayName": "Caution Amber",
-        "canonical": "#ffb000",
-        "purpose": "Honest caveats and recoverable errors. 10.6:1 on panel.",
-        "tonalRamp": [
-          "#332300",
-          "#664600",
-          "#996a00",
-          "#cc8d00",
-          "#ffb000",
-          "#ffc440",
-          "#ffd880",
-          "#ffebbf"
-        ]
+        "displayName": "Copper Deep",
+        "canonical": "#875039",
+        "purpose": "Light accent: links, primary button, focus, current nav."
       },
-      "warning": {
+      "copper-light": {
+        "role": "accent",
+        "displayName": "Copper Light",
+        "canonical": "#d19a78",
+        "purpose": "Dark accent: links, primary button, focus."
+      },
+      "copper": {
+        "role": "accent",
+        "displayName": "Copper",
+        "canonical": "#b8734f",
+        "purpose": "Non-text accent in both themes: rules, diagram edges, 404 code."
+      },
+      "brick": {
         "role": "danger",
-        "displayName": "Warning Red",
-        "canonical": "#ff3b30",
-        "purpose": "Reserved for hard failure. Currently unused by design.",
-        "tonalRamp": [
-          "#330c0a",
-          "#661813",
-          "#99231d",
-          "#cc2f26",
-          "#ff3b30",
-          "#ff6c64",
-          "#ff9d98",
-          "#ffcecb"
-        ]
+        "displayName": "Brick",
+        "canonical": "#9b2f2a",
+        "purpose": "Light form errors only (6.56:1)."
+      },
+      "brick-light": {
+        "role": "danger",
+        "displayName": "Brick Light",
+        "canonical": "#ec8a80",
+        "purpose": "Dark form errors only (7.15:1)."
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Display / Hero Name",
-        "purpose": "The name in the hero. Appears once. Saira Condensed 700, clamp(3.25rem, 1.9rem + 6.2vw, 7rem), uppercase."
+        "displayName": "Display",
+        "purpose": "Page H1. Sora 700, --text-3xl, tracking -0.025em. Hero H1 uses clamp(2rem, 1.5rem + 2.2vw, 3.5rem), max 20ch."
       },
       "headline": {
-        "displayName": "Section Headline",
-        "purpose": "Section titles (Proyectos, Bitácora). Saira Condensed 700, clamp(2rem, 1.4rem + 2.6vw, 3.25rem)."
+        "displayName": "Headline",
+        "purpose": "Section H2. Sora 700, --text-2xl."
       },
       "title": {
-        "displayName": "Entry Title",
-        "purpose": "Project names and log roles. Saira Condensed 700, clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem)."
-      },
-      "mark": {
-        "displayName": "Wordmark",
-        "purpose": "The CAHR wordmark and hero social glyphs. 1.35rem at 0.26em tracking."
+        "displayName": "Title",
+        "purpose": "Card and step titles. Sora 600, --text-xl."
       },
       "body": {
-        "displayName": "Body / Readout",
-        "purpose": "All prose and every value. JetBrains Mono 0.9375rem at 1.65, capped 46–70ch by context."
+        "displayName": "Body",
+        "purpose": "Inter 400, --text-base, line height 1.6, measure 62ch."
       },
-      "input": {
-        "displayName": "Form Input",
-        "purpose": "Form fields only, held at 1rem because iOS Safari force-zooms a focused field under 16px."
-      },
-      "placard": {
-        "displayName": "Placard",
-        "purpose": "Labels, buttons, nav, form labels. Saira Condensed 500, 0.8125rem at 0.16em, uppercase."
-      },
-      "micro": {
-        "displayName": "Micro Placard",
-        "purpose": "Instrument placards, status lamps, project codes. 0.6875rem at 0.2em."
+      "small": {
+        "displayName": "Small",
+        "purpose": "Meta tables, eyebrows, hints. --text-sm."
       }
     },
     "spacingMeta": {
-      "2xs": {
-        "displayName": "2XS",
-        "purpose": "Chip gaps and the placard-to-reading gap inside an instrument."
+      "scale": [
+        "0.25rem",
+        "0.5rem",
+        "0.75rem",
+        "1rem",
+        "1.5rem",
+        "2rem",
+        "3rem",
+        "4rem",
+        "clamp(4rem, 2.67rem + 5.93vw, 8rem)"
+      ],
+      "container": "75rem",
+      "measure": "62ch",
+      "radius": {
+        "sm": "2px",
+        "md": "4px",
+        "lg": "6px"
       },
-      "xs": {
-        "displayName": "XS",
-        "purpose": "Icon row gaps and tight stacks."
-      },
-      "sm": {
-        "displayName": "SM",
-        "purpose": "Related-element spacing inside a panel."
-      },
-      "md": {
-        "displayName": "MD",
-        "purpose": "Panel padding and grid gaps between cards."
-      },
-      "lg": {
-        "displayName": "LG",
-        "purpose": "Bay padding, cluster padding, gaps between project bays."
-      },
-      "xl": {
-        "displayName": "XL",
-        "purpose": "Hero vertical rhythm on smaller viewports."
-      },
-      "2xl": {
-        "displayName": "2XL",
-        "purpose": "Between major sections, and hero column gap on desktop."
-      },
-      "gutter": {
-        "displayName": "Gutter",
-        "purpose": "Fluid page edge gutter, clamp(1rem, 0.3rem + 3.2vw, 3.5rem)."
-      }
+      "targetMin": "2.75rem"
     },
-    "shadows": [
-      {
-        "name": "cluster-lift",
-        "value": "0 24px 60px -30px rgba(0,0,0,0.9)",
-        "purpose": "Raises the six-pack sub-panel off the page ground."
-      },
-      {
-        "name": "cluster-inset",
-        "value": "inset 0 1px 0 rgba(242,245,245,0.06)",
-        "purpose": "The light catching the cluster's top edge."
-      },
-      {
-        "name": "bezel-lift",
-        "value": "0 6px 16px -6px rgba(0,0,0,0.9)",
-        "purpose": "Seats each instrument bezel on the panel."
-      },
-      {
-        "name": "lamp-glow",
-        "value": "0 0 8px color-mix(in srgb, var(--radium) 85%, transparent)",
-        "purpose": "The only permitted glow: a lit lamp or an engaged switch dot, where the glow is the meaning."
-      }
-    ],
+    "shadows": [],
     "motion": [
       {
-        "name": "ease-instrument",
+        "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Every transition. Damped exponential ease-out; a needle never snaps."
+        "purpose": "All transitions."
       },
       {
-        "name": "dur-state",
+        "name": "dur-fast",
+        "value": "120ms",
+        "purpose": "Hover and control state changes."
+      },
+      {
+        "name": "dur-base",
         "value": "220ms",
-        "purpose": "Hover, focus, and control state changes."
-      },
-      {
-        "name": "dur-sweep",
-        "value": "900ms",
-        "purpose": "The mobile drawer sweep and the project screenshot clearing on hover."
+        "purpose": "Larger state changes. Both drop to 0ms under prefers-reduced-motion."
       }
     ],
     "breakpoints": [
       {
-        "name": "hero-stack",
-        "value": "1000px"
+        "name": "sm",
+        "value": "30rem"
       },
       {
-        "name": "bay-stack",
-        "value": "900px"
+        "name": "form-row",
+        "value": "40rem"
       },
       {
-        "name": "nav-drawer",
-        "value": "860px"
+        "name": "md",
+        "value": "48rem"
       },
       {
-        "name": "log-stack",
-        "value": "620px"
-      },
-      {
-        "name": "readout-stack",
-        "value": "560px"
-      },
-      {
-        "name": "cluster-2col",
-        "value": "420px"
+        "name": "lg",
+        "value": "64rem"
       }
     ]
   },
   "components": [
     {
-      "name": "Instrument",
-      "kind": "display",
-      "refersTo": "instrument",
-      "description": "Square mount with four screw heads, a conic-gradient bezel ring, a radial-gradient face holding absolutely-positioned SVG art, an engraved placard plate, and one mono reading beneath. Always 1:1.",
-      "html": "<figure class=\"instrument\"><div class=\"instrument_mount\">…<div class=\"instrument_bezel\"><div class=\"instrument_face\"><svg class=\"face_art\"/></div></div></div><figcaption class=\"instrument_placard\"><span class=\"placard-plate\">Actitud</span><span class=\"instrument_reading\">FULL-STACK</span></figcaption></figure>"
+      "name": "Hero",
+      "kind": "section",
+      "description": "Name and role eyebrow, H1 about what he builds, hospitality lead, three actions (projects, contact, CV PDF) and a real screenshot; phone shot under 48rem."
     },
     {
-      "name": "Six-Pack",
-      "kind": "layout",
-      "refersTo": "six-pack",
-      "description": "The instrument cluster: 3 columns on its own gradient sub-panel, 2 columns under 420px.",
-      "html": "<div class=\"six_pack\" role=\"group\" aria-label=\"Panel de seis instrumentos\">…</div>"
-    },
-    {
-      "name": "Button Primary",
-      "kind": "action",
-      "refersTo": "btn-primary",
-      "description": "Outlined switch in radium on a dim green border; fills to 12% green and lights its dot when engaged.",
-      "html": "<a class=\"btn btn--primary\"><span class=\"btn_dot\"></span>Ver proyectos</a>"
-    },
-    {
-      "name": "Button Secondary",
-      "kind": "action",
-      "refersTo": "btn-secondary",
-      "description": "White on plate border, inverting to a solid white fill on hover.",
-      "html": "<a class=\"btn btn--secondary\">Descargar CV</a>"
-    },
-    {
-      "name": "Status Lamp",
-      "kind": "status",
-      "refersTo": "lamp",
-      "description": "Bordered plate with a 7px radium dot and glow. Only for verifiable live state.",
-      "html": "<p class=\"lamp\"><span class=\"lamp_light\"></span>En línea</p>"
-    },
-    {
-      "name": "Bay",
+      "name": "ProductFeature",
       "kind": "card",
-      "refersTo": "panel-card",
-      "description": "Two-column project panel: screenshot behind a darkening filter that clears on hover, readouts opposite. Alternates sides via `reverse`.",
-      "html": "<article class=\"bay reverse\"><div class=\"bay_view\">…</div><div class=\"bay_details\">…</div></article>"
+      "description": "Screenshot, title, tagline, status badge and stack tags, link to the case study. No full facts table on Home."
     },
     {
-      "name": "Readout",
+      "name": "ProjectMeta",
       "kind": "data",
-      "refersTo": "panel-card",
-      "description": "Definition list with placard label left, mono value right, hairline between rows. Stacks under 560px.",
-      "html": "<dl class=\"readout\"><div><dt>Front-end</dt><dd>React · TypeScript</dd></div></dl>"
+      "description": "Definition list: status, role, client, period, stack, infrastructure. The private-code badge shows only in the case study header."
     },
     {
-      "name": "Log Entry",
-      "kind": "list",
-      "refersTo": "panel-card",
-      "description": "Code column and body column separated by hairlines. Deliberately not a card.",
-      "html": "<article class=\"log_entry\"><p class=\"log_code placard\">BIT-01</p><div class=\"log_body\">…</div></article>"
+      "name": "OwnerBand",
+      "kind": "section",
+      "description": "Full-width cement band for restaurant owners with links to nexomesa.app and WhatsApp."
     },
     {
-      "name": "Input",
+      "name": "CaseStudyHeader",
+      "kind": "section",
+      "description": "Two columns from 64rem: title block left, facts table right, hero screenshot full width below."
+    },
+    {
+      "name": "ContactCta",
+      "kind": "card",
+      "description": "Bordered surface card with a per-page question; primary button to Contact and the email address."
+    },
+    {
+      "name": "ContactForm",
       "kind": "form",
-      "refersTo": "input",
-      "description": "Face ground, plate border, radium border on focus, no glow. Held at 1rem.",
-      "html": "<input id=\"email\" type=\"email\" name=\"email\" required />"
+      "description": "Email and message required, phone and business optional; inline brick errors with icon; live region for success."
+    },
+    {
+      "name": "NotFound",
+      "kind": "page",
+      "description": "Bilingual 404 with links to both case studies, Projects and Experience; no CTA."
     }
   ],
   "narrative": {
-    "northStar": "The Night Panel — a small aircraft's instrument cluster at night, where nothing is visible outside the glass and trust comes entirely from six readings that agree with each other.",
-    "overview": "A matte black panel with luminous markings, mounted instruments, and engraved placards. The register is sober rather than spectacular: everything that glows on this panel glows because it means something. Radium green marks live, true, or interactive state; amber marks things that are true but incomplete. The system's argument about its owner is the panel's own quality — legible, calm, internally consistent.",
+    "northStar": "A quiet engineering spec sheet where real product screenshots carry the proof.",
+    "overview": "Porcelain and graphite themes, Sora and Inter, copper as the only accent. Flat surfaces with 1px borders; no shadows, gradients or glass.",
     "keyCharacteristics": [
-      "Matte panel ground lit from above, with instruments physically mounted on it (bezels, screw heads, engraved placards)",
-      "One luminous green for live state and interaction, one amber for honest caveats; everything else is grayscale marking",
-      "Two faces only: a condensed grotesk that engraves, a monospace that reports",
-      "Every instrument carries exactly one reading, and every reading is a fact verifiable elsewhere",
-      "Depth comes from hardware language — bezel rings, inset highlights, screw heads — never from blur or glass"
+      "One warm accent",
+      "Real screenshots with demo data",
+      "Facts tables with thin rules",
+      "Three audiences, each with its own entry"
     ],
     "rules": [
       {
-        "name": "The One Reading Rule",
-        "body": "An instrument reports one truth and no more. If a panel needs to say two things, it gets two instruments. This is what keeps a six-pack scannable at a glance instead of becoming a dashboard."
+        "name": "One accent",
+        "body": "Copper means you can act here. It is never decoration on a container."
       },
       {
-        "name": "The No Invented Metric Rule",
-        "body": "Nothing displays a number the product cannot verify. Readings are states and orientations, never fabricated counts, percentages, or scores. A gauge with an invented value is the hero-metric template wearing a bezel."
+        "name": "Errors are not copper",
+        "body": "Form errors use the brick danger color with an icon and words."
       },
       {
-        "name": "The Lit-Means-Live Rule",
-        "body": "Radium green appears only where something is genuinely live, true, or interactive. A green element that is decorative breaks the panel's only promise."
+        "name": "Say it once",
+        "body": "Private code and demo data are stated once per page, not on every card."
       },
       {
-        "name": "The Amber-Is-Honesty Rule",
-        "body": "Amber marks things that are true but incomplete. It never marks danger, and it is never softened into a second brand accent."
-      },
-      {
-        "name": "The Two-Voice Rule",
-        "body": "Saira Condensed engraves, JetBrains Mono reports. A label is never mono; a value is never condensed."
-      },
-      {
-        "name": "The Hardware-Not-Halo Rule",
-        "body": "Reach for a bezel, a hairline, or an inset highlight before a shadow. A colored glow is permitted only on a lit lamp or engaged switch dot, where the glow is the meaning."
+        "name": "Proof over ornament",
+        "body": "No claim without evidence in the code or content files."
       }
     ],
     "dos": [
-      "Give each new instrument exactly one verifiable reading.",
-      "Build depth from bezels, hairlines, and screws.",
-      "Use amber when the honest answer is \"not yet\".",
-      "Keep all prose in mono — it is the panel's reading voice, not a code affectation.",
-      "Derive translucent fills with color-mix() from --radium or --caution so the hue has one source."
+      "Use demo or seed data in screenshots",
+      "Check both themes at 390px and 1440px",
+      "Keep infrastructure apart from the application stack"
     ],
     "donts": [
-      "Don't display a number the product cannot verify — no counts of commits, years, or projects delivered.",
-      "Don't light something green that is not live or interactive.",
-      "Don't add a third typeface, or set body copy in the condensed face.",
-      "Don't add glass, blur, or gradient text; the only gradients are the light falling on the panel.",
-      "Don't introduce a second accent hue — emphasis comes from luminance and size.",
-      "Don't let an instrument grow past a 1:1 bezel or lose its placard.",
-      "Don't animate by snapping; motion is damped and a needle never jumps."
+      "Second accent hue, gradients, glows, glass",
+      "Copper top border on a rounded card",
+      "Invented metrics, users, clients or response times"
     ]
   }
 }

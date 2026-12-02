@@ -328,7 +328,7 @@ const projects: Project[] = [
     kind: "web-experience",
     relatedProduct: "nexomesa",
     order: 2,
-    title: "NexoMesa · sitio",
+    title: "nexomesa.app",
     tagline: {
       es: "El sitio de marketing de NexoMesa.",
       en: "NexoMesa's marketing site.",

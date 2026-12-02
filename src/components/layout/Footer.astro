@@ -3,9 +3,7 @@ import type { Locale } from "../../i18n/ui";
 import { useTranslations, type PageRef } from "../../i18n/utils";
 import { person } from "../../lib/person";
 import Icon from "../ui/Icon.astro";
-import LanguageSwitcher from "./LanguageSwitcher.astro";
 import MainNav from "./MainNav.astro";
-import ThemeToggle from "./ThemeToggle.astro";
 
 interface Props {
   locale: Locale;
@@ -34,10 +32,6 @@ const year = new Date().getFullYear();
 
     <div class="site-footer__bottom">
       <p class="site-footer__meta">© {year} {person.shortName}</p>
-      <div class="site-footer__tools" role="group" aria-label={t("footer.preferences")}>
-        <LanguageSwitcher locale={locale} page={page} />
-        <ThemeToggle locale={locale} />
-      </div>
     </div>
   </div>
 </footer>
@@ -90,10 +84,6 @@ const year = new Date().getFullYear();
     gap: var(--space-4);
     padding-top: var(--space-5);
     border-top: 1px solid var(--color-border);
-  }
-  .site-footer__tools {
-    display: flex;
-    gap: var(--space-2);
   }
   @media (width >= 48rem) {
     .site-footer__grid {

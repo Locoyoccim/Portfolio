@@ -5,22 +5,32 @@
 brand
 
 ## Users
-Recruiters and hiring managers screening frontend/full-stack candidates, often quickly (mobile or desktop, limited time per candidate). They're scanning for proof of skill, relevant tech stack, and professionalism before deciding whether to reach out or download the resume.
+
+Three audiences, in this order of priority:
+
+1. **Recruiters and hiring managers** screening product or full-stack engineers, often on a phone with little time per candidate. They need to see, in the first screen, what Carlos builds, proof that it is real, and a CV.
+2. **Technical reviewers** (engineers, leads) who open a case study to judge decisions, architecture and testing.
+3. **Restaurant and café owners** who may want NexoMesa or custom software. They need plain language, a link to nexomesa.app and a direct channel (WhatsApp or phone).
 
 ## Product Purpose
-Carlos Antonio Hernández Robles's personal developer portfolio. Showcases projects (React/TypeScript frontend, Python/Django backend), technical skills, and professional experience to convert a recruiter's visit into a callback, resume download, or direct contact. Success = a recruiter leaves confident this candidate is competent and hireable, and has an easy path to contact him.
+
+Carlos Hernández's portfolio, V2 (Astro, Spanish at `/`, English at `/en/`). It presents two products he built solo, NexoMesa (point of sale, inventory and recipe costing for restaurants) and PreveApp (operations system for a fire-extinguisher workshop), plus four websites in production. Success means a recruiter downloads the CV or writes, a reviewer reads a case study to the end, and an owner reaches nexomesa.app or WhatsApp.
 
 ## Brand Personality
-Confident, polished, modern tech-minimal — precise and quietly confident rather than flashy. Should read as "this person builds clean, considered software," not "this person is still learning to code." Motion and interactive touches (drag, scramble-text) are welcome but should feel purposeful, not decorative filler.
+
+Product Engineer with five years running hotel and restaurant service before writing software. Calm, precise, honest. The site should feel like a well-made tool, not a showcase of effects.
 
 ## Anti-references
-No specific anti-references given. Avoid generic AI-slop portfolio tropes: gradient text, glassmorphism cards, identical skill-icon card grids, hero-metric stat blocks. Avoid anything that reads as unfinished or template-default (unstyled defaults, inconsistent spacing).
+
+Gradient text, glassmorphism, glows, identical skill-icon grids, hero metric blocks, stock photos of people, invented testimonials or numbers.
 
 ## Design Principles
-- Confident restraint: let real project work and clear typography carry the impression, not decoration.
-- Fast credibility: a recruiter should grasp skill level and stack within seconds of landing.
-- Purposeful motion: interactive/animated touches (drag, scramble text, star field) should reinforce technical craft, not distract from content.
-- Clear path to action: contact info, resume, and project links must be immediately discoverable, not buried.
+
+- Proof first: real screenshots, case studies and verifiable facts carry the page.
+- Fast credibility: role, products and CV in the first screen.
+- One entry per audience: Home serves recruiters first, has its own band for owners, and links reviewers to case studies.
+- Honesty as a rule: no invented features, metrics, users, results or responsibilities. Private code and demo data are stated.
 
 ## Accessibility & Inclusion
-Standard WCAG AA baseline. No additional constraints specified.
+
+WCAG 2.2 AA in both themes. 44px targets, visible focus, keyboard-complete navigation, `prefers-reduced-motion` respected, works without JavaScript (the contact form falls back to a plain POST).

@@ -97,7 +97,7 @@ const nexomesa: CaseStudy = {
     {
       title: s("Revisar antes de salir", "Review before launch"),
       body: s(
-        "El 5 de octubre hice una revisión que confirmó o descartó cada hallazgo y los ordenó en fases 0 a 6. Cada decisión de fondo quedó en un ADR con contexto, decisión, costes y un disparador para revisarla.",
+        "El 5 de octubre hice una revisión que confirmó o descartó cada hallazgo y los ordenó en fases 0 a 6. Cada decisión de fondo quedó en un ADR con contexto, decisión, costos y un disparador para revisarla.",
         "On 5 October I ran a review that confirmed or dismissed each finding and ordered the work into phases 0 to 6. Every significant decision went into an ADR with context, decision, costs and a trigger for revisiting it.",
       ),
     },
