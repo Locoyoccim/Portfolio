@@ -17,7 +17,7 @@ interface Props {
 const { project: p, locale, flip = false, shot: shotIndex = 0 } = Astro.props;
 const t = useTranslations(locale);
 const shot = p.media[shotIndex] ?? p.media[0];
-const href = `${localePath({ route: "projects" }, locale)}#${p.slug}`;
+const href = localePath({ route: "projects", slug: p.slug }, locale);
 ---
 
 <article class:list={["feature", { "feature--flip": flip }]} aria-labelledby={`feature-${p.slug}`}>
@@ -28,8 +28,8 @@ const href = `${localePath({ route: "projects" }, locale)}#${p.slug}`;
     <h3 id={`feature-${p.slug}`} class="feature__title">{p.title}</h3>
     <p class="feature__tagline">{p.tagline[locale]}</p>
     <ProjectMeta project={p} locale={locale} />
-    <Button href={href} variant="secondary" iconAfter="arrowRight" aria-label={`${t("work.details")}: ${p.title}`}>
-      {t("work.details")}
+    <Button href={href} variant="secondary" iconAfter="arrowRight" aria-label={`${t("projects.case")}: ${p.title}`}>
+      {t("projects.case")}
     </Button>
   </div>
 </article>

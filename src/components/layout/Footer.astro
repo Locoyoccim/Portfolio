@@ -30,7 +30,7 @@ const year = new Date().getFullYear();
       </ul>
     </div>
 
-    <MainNav class="site-footer__nav" locale={locale} current={page.route} label={t("nav.footerLabel")} />
+    <MainNav class="site-footer__nav" locale={locale} current={page.route} inside={Boolean(page.slug)} label={t("nav.footerLabel")} />
 
     <div class="site-footer__bottom">
       <p class="site-footer__meta">© {year} {person.shortName}</p>

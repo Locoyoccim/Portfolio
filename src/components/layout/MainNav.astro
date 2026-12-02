@@ -5,11 +5,13 @@ import { localePath, navRoutes, useTranslations, type RouteKey } from "../../i18
 interface Props {
   locale: Locale;
   current: RouteKey;
+  /** The page is inside that section (a case study under Projects), not the section itself. */
+  inside?: boolean;
   id?: string;
   label: string;
   class?: string;
 }
-const { locale, current, id, label, class: className } = Astro.props;
+const { locale, current, inside = false, id, label, class: className } = Astro.props;
 const t = useTranslations(locale);
 ---
 
@@ -18,7 +20,7 @@ const t = useTranslations(locale);
     {
       navRoutes.map((route) => (
         <li>
-          <a href={localePath({ route }, locale)} aria-current={route === current ? "page" : undefined}>
+          <a href={localePath({ route }, locale)} aria-current={route === current ? (inside ? "true" : "page") : undefined}>
             {t(`nav.${route}`)}
           </a>
         </li>
@@ -47,7 +49,7 @@ const t = useTranslations(locale);
     text-decoration: none;
     transition: background-color var(--dur-fast) var(--ease-out);
   }
-  a[aria-current="page"] {
+  a[aria-current] {
     color: var(--color-accent);
     text-decoration: underline;
     text-decoration-color: var(--color-accent-decor);

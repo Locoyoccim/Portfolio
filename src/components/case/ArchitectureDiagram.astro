@@ -1,0 +1,165 @@
+---
+import type { Locale } from "../../i18n/ui";
+import type { Diagram } from "../../content/case-studies";
+
+interface Props {
+  diagram: Diagram;
+  locale: Locale;
+  /** Accessible name; the prose next to the diagram carries the full description. */
+  title: string;
+}
+const { diagram: d, locale, title } = Astro.props;
+const id = `dg-${d.id}`;
+const node = (key: string) => d.nodes.find((n) => n.id === key)!;
+
+// Edge endpoints: centre of the facing sides of two boxes.
+function ends(fromKey: string, toKey: string) {
+  const a = node(fromKey);
+  const b = node(toKey);
+  const ac = { x: a.x + a.w / 2, y: a.y + a.h / 2 };
+  const bc = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
+  const horizontal = Math.abs(bc.x - ac.x) > Math.abs(bc.y - ac.y);
+  if (horizontal) {
+    const dir = Math.sign(bc.x - ac.x);
+    return { x1: ac.x + (dir * a.w) / 2, y1: ac.y, x2: bc.x - (dir * b.w) / 2, y2: bc.y };
+  }
+  const dir = Math.sign(bc.y - ac.y);
+  return { x1: ac.x, y1: ac.y + (dir * a.h) / 2, x2: bc.x, y2: bc.y - (dir * b.h) / 2 };
+}
+---
+
+<figure class="diagram">
+  <svg viewBox={`0 0 ${d.width} ${d.height}`} role="img" aria-labelledby={`${id}-t`}>
+    <title id={`${id}-t`}>{title}</title>
+    <defs>
+      <marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 10 5 0 10z" class="diagram__head"></path>
+      </marker>
+    </defs>
+    {
+      d.groups?.map((g) => (
+        <g>
+          <rect x={g.x} y={g.y} width={g.w} height={g.h} rx="6" class="diagram__group" />
+          <text x={g.x + 12} y={g.y + 20} class="diagram__group-label">
+            {g.label[locale]}
+          </text>
+        </g>
+      ))
+    }
+    {
+      d.edges.map((e) => {
+        const p = ends(e.from, e.to);
+        const mx = (p.x1 + p.x2) / 2;
+        const my = (p.y1 + p.y2) / 2;
+        return (
+          <g>
+            <line
+              {...p}
+              class:list={["diagram__edge", { "diagram__edge--dashed": e.dashed }]}
+              marker-end={`url(#${id}-arrow)`}
+              marker-start={e.both ? `url(#${id}-arrow)` : undefined}
+            />
+            {e.label && (
+              <text x={mx + (e.dx ?? 0)} y={my + (e.dy ?? -8)} text-anchor="middle" class="diagram__edge-label">
+                {e.label[locale]}
+              </text>
+            )}
+          </g>
+        );
+      })
+    }
+    {
+      d.nodes.map((n) => (
+        <g>
+          <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="4" class:list={["diagram__node", { "diagram__node--key": n.key }]} />
+          <text x={n.x + n.w / 2} y={n.y + (n.sub ? n.h / 2 - 3 : n.h / 2 + 5)} text-anchor="middle" class="diagram__label">
+            {n.label[locale]}
+          </text>
+          {n.sub && (
+            <text x={n.x + n.w / 2} y={n.y + n.h / 2 + 15} text-anchor="middle" class="diagram__sub">
+              {n.sub[locale]}
+            </text>
+          )}
+        </g>
+      ))
+    }
+  </svg>
+</figure>
+
+<style>
+  .diagram {
+    padding: var(--space-5);
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  svg {
+    width: 100%;
+    min-width: 40rem;
+    height: auto;
+  }
+  .diagram__node {
+    fill: var(--color-bg);
+    stroke: var(--color-border-control);
+    stroke-width: 1;
+  }
+  .diagram__node--key {
+    stroke: var(--color-accent);
+    stroke-width: 1.5;
+  }
+  .diagram__group {
+    fill: none;
+    stroke: var(--color-border-control);
+    stroke-dasharray: 4 4;
+  }
+  .diagram__group-label {
+    fill: var(--color-text-muted);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .diagram__label {
+    fill: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .diagram__sub {
+    fill: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 11.5px;
+  }
+  .diagram__edge {
+    stroke: var(--color-accent-decor);
+    stroke-width: 1.5;
+  }
+  .diagram__edge--dashed {
+    stroke-dasharray: 5 4;
+  }
+  .diagram__head {
+    fill: var(--color-accent-decor);
+  }
+  .diagram__edge-label {
+    paint-order: stroke;
+    stroke: var(--color-surface);
+    stroke-width: 4px;
+    fill: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 11.5px;
+  }
+  @media (forced-colors: active) {
+    .diagram__node,
+    .diagram__group,
+    .diagram__edge {
+      stroke: CanvasText;
+    }
+    .diagram__head,
+    .diagram__label,
+    .diagram__sub,
+    .diagram__edge-label,
+    .diagram__group-label {
+      fill: CanvasText;
+    }
+  }
+</style>

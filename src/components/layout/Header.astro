@@ -19,7 +19,7 @@ const t = useTranslations(locale);
   <div class="container site-header__bar">
     <a class="brand" href={localePath({ route: "home" }, locale)}>{person.shortName}</a>
 
-    <MainNav class="site-header__nav" locale={locale} current={page.route} label={t("nav.label")} />
+    <MainNav class="site-header__nav" locale={locale} current={page.route} inside={Boolean(page.slug)} label={t("nav.label")} />
 
     <div class="site-header__tools">
       <LanguageSwitcher locale={locale} page={page} />
@@ -42,7 +42,7 @@ const t = useTranslations(locale);
 
   <div id="mobile-menu" class="mobile-menu" hidden data-menu-panel>
     <div class="container">
-      <MainNav locale={locale} current={page.route} label={t("menu.label")} class="mobile-menu__nav" />
+      <MainNav locale={locale} current={page.route} inside={Boolean(page.slug)} label={t("menu.label")} class="mobile-menu__nav" />
     </div>
   </div>
 </header>

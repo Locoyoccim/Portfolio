@@ -17,9 +17,11 @@ interface Props {
   /** The page's address in the route map; omit only for the 404 page. */
   page?: PageRef;
   jsonLd?: Record<string, unknown>[];
+  image?: string;
+  type?: "website" | "article";
 }
 
-const { locale, title, description, page, jsonLd } = Astro.props;
+const { locale, title, description, page, jsonLd, image, type } = Astro.props;
 const t = useTranslations(locale);
 ---
 
@@ -57,7 +59,7 @@ const t = useTranslations(locale);
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <Seo title={title} description={description} locale={locale} page={page} jsonLd={jsonLd} />
+    <Seo title={title} description={description} locale={locale} page={page} jsonLd={jsonLd} image={image} type={type} />
   </head>
   <body>
     <a class="skip-link" href="#main">{t("skip.main")}</a>

@@ -1,0 +1,471 @@
+---
+import { getImage } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import type { Locale } from "../../i18n/ui";
+import { absoluteLocaleUrl, localePath, useTranslations } from "../../i18n/utils";
+import { person } from "../../lib/person";
+import { getProject, products } from "../../content/projects";
+import { getCaseStudy } from "../../content/case-studies";
+import ProjectMeta from "../project/ProjectMeta.astro";
+import Figure from "../ui/Figure.astro";
+import Icon from "../ui/Icon.astro";
+import ContactCta from "../home/ContactCta.astro";
+import ArchitectureDiagram from "./ArchitectureDiagram.astro";
+
+interface Props {
+  slug: string;
+  locale: Locale;
+}
+const { slug, locale } = Astro.props;
+const t = useTranslations(locale);
+const p = getProject(slug)!;
+const c = getCaseStudy(slug)!;
+const page = { route: "projects", slug } as const;
+const projectsPath = localePath({ route: "projects" }, locale);
+
+const others = products.filter((x) => x.slug !== slug);
+const next = others[0];
+
+const og = await getImage({ src: p.media[0].src, width: 1200, height: 630, fit: "cover", position: "top", format: "jpg" });
+const ogUrl = new URL(og.src, Astro.site).href;
+
+const hasResults = Boolean(p.results?.length);
+const sections = [
+  { id: "resumen", key: "case.overview" },
+  { id: "contexto", key: "case.context" },
+  { id: "rol", key: "case.role" },
+  { id: "proceso", key: "case.process" },
+  { id: "arquitectura", key: "case.architecture" },
+  { id: "solucion", key: "case.solution" },
+  ...(hasResults ? [{ id: "resultados", key: "case.results" } as const] : []),
+  { id: "aprendizajes", key: "case.learnings" },
+] as const;
+const title = (key: (typeof sections)[number]["key"]) => t(key);
+const [hero, ...shots] = p.media;
+---
+
+<BaseLayout
+  locale={locale}
+  page={page}
+  title={`${p.title}: ${t("case.titleSuffix")} · ${person.shortName}`}
+  description={p.tagline[locale]}
+  image={ogUrl}
+  type="article"
+  jsonLd={[
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      name: p.title,
+      description: p.tagline[locale],
+      url: absoluteLocaleUrl(page, locale),
+      inLanguage: locale,
+      creator: { "@type": "Person", name: person.name, url: absoluteLocaleUrl({ route: "home" }, locale) },
+    },
+  ]}
+>
+  <article class="case" aria-labelledby="case-title">
+    <header class="case__head container">
+      <a class="case__back" href={projectsPath}>
+        <Icon name="arrowRight" class="case__back-icon" />
+        <span>{t("nav.projects")}</span>
+      </a>
+      <p class="case__eyebrow">{t("case.titleSuffix")}</p>
+      <h1 id="case-title">{p.title}</h1>
+      <p class="case__tagline">{p.tagline[locale]}</p>
+      <div class="case__meta">
+        <ProjectMeta project={p} locale={locale} />
+      </div>
+      <div class="case__hero">
+        <Figure src={hero.src} alt={hero.alt[locale]} caption={t("projects.demoNote")} sizes="(min-width: 75rem) 75rem, 100vw" priority />
+      </div>
+    </header>
+
+    <div class="case__body container">
+      <nav class="toc" aria-labelledby="toc-title">
+        <p id="toc-title" class="toc__title">{t("case.toc")}</p>
+        <ol role="list">
+          {
+            sections.map((s) => (
+              <li>
+                <a href={`#${s.id}`}>{title(s.key)}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <div class="case__content">
+        <section id="resumen" aria-labelledby="resumen-h" class="block">
+          <h2 id="resumen-h">{t("case.overview")}</h2>
+          {c.overview.map((para) => <p class="prose">{para[locale]}</p>)}
+        </section>
+
+        <section id="contexto" aria-labelledby="contexto-h" class="block">
+          <h2 id="contexto-h">{t("case.context")}</h2>
+          {c.context.map((para) => <p class="prose">{para[locale]}</p>)}
+        </section>
+
+        <section id="rol" aria-labelledby="rol-h" class="block">
+          <h2 id="rol-h">{t("case.role")}</h2>
+          <ul class="ticks" role="list">
+            {
+              c.role.map((r) => (
+                <li>
+                  <Icon name="check" />
+                  <span>{r[locale]}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section id="proceso" aria-labelledby="proceso-h" class="block">
+          <h2 id="proceso-h">{t("case.process")}</h2>
+          <ol class="steps" role="list">
+            {
+              c.process.map((step, i) => (
+                <li class="step">
+                  <span class="step__n" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3>{step.title[locale]}</h3>
+                  <p>{step.body[locale]}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+
+        <section id="arquitectura" aria-labelledby="arquitectura-h" class="block">
+          <h2 id="arquitectura-h">{t("case.architecture")}</h2>
+          <ArchitectureDiagram diagram={c.architecture.diagram} locale={locale} title={c.architecture.title[locale]} />
+          <ul class="notes">
+            {c.architecture.notes.map((n) => <li>{n[locale]}</li>)}
+          </ul>
+        </section>
+
+        <section id="solucion" aria-labelledby="solucion-h" class="block">
+          <h2 id="solucion-h">{t("case.solution")}</h2>
+          {c.solutionIntro && <p class="prose">{c.solutionIntro[locale]}</p>}
+          <div class="decisions">
+            {
+              c.decisions.map((d) => (
+                <article class="decision">
+                  <h3>{d.title[locale]}</h3>
+                  <p>{d.body[locale]}</p>
+                  {d.tradeoff && (
+                    <p class="decision__tradeoff">
+                      <span>{t("case.tradeoff")}</span> {d.tradeoff[locale]}
+                    </p>
+                  )}
+                </article>
+              ))
+            }
+          </div>
+          <div class="shots">
+            {
+              shots.map((m) => (
+                <div class:list={["shot", { "shot--phone": m.src.height > m.src.width }]}>
+                  <Figure src={m.src} alt={m.alt[locale]} sizes="(min-width: 64rem) 28rem, 100vw" />
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        {
+          hasResults && (
+            <section id="resultados" aria-labelledby="resultados-h" class="block">
+              <h2 id="resultados-h">{t("case.results")}</h2>
+              <ul class="notes">
+                {p.results!.map((r) => <li>{r.text[locale]}</li>)}
+              </ul>
+            </section>
+          )
+        }
+
+        <section id="aprendizajes" aria-labelledby="aprendizajes-h" class="block">
+          <h2 id="aprendizajes-h">{t("case.learnings")}</h2>
+          {
+            c.learnings.map((l) => (
+              <div class="learning">
+                <h3>{l.title[locale]}</h3>
+                <p>{l.body[locale]}</p>
+              </div>
+            ))
+          }
+        </section>
+      </div>
+    </div>
+
+    {
+      next && (
+        <nav class="next container" aria-label={t("case.next")}>
+          <p class="next__label">{t("case.next")}</p>
+          <a class="next__link" href={localePath({ route: "projects", slug: next.slug }, locale)}>
+            <span class="next__title">{next.title}</span>
+            <span class="next__tagline">{next.tagline[locale]}</span>
+            <Icon name="arrowRight" class="next__icon" />
+          </a>
+        </nav>
+      )
+    }
+  </article>
+  <ContactCta locale={locale} />
+</BaseLayout>
+
+<style>
+  .case__head {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-6) var(--space-7);
+  }
+  .case__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    justify-self: start;
+    min-height: var(--target-min);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+  .case__back :global(.case__back-icon) {
+    transform: scaleX(-1);
+  }
+  .case__eyebrow {
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+  h1 {
+    font-size: var(--text-3xl);
+  }
+  .case__tagline {
+    max-width: 48ch;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+  .case__meta {
+    max-width: 44rem;
+    margin-top: var(--space-3);
+  }
+  .case__hero {
+    margin-top: var(--space-5);
+  }
+
+  .case__body {
+    display: grid;
+    gap: var(--space-6);
+    padding-bottom: var(--space-8);
+  }
+  .toc {
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  .toc__title {
+    margin-bottom: var(--space-2);
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .toc ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+  .toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+    font-size: var(--text-sm);
+  }
+
+  .case__content {
+    display: grid;
+    gap: var(--space-8);
+    min-width: 0;
+  }
+  .block {
+    display: grid;
+    gap: var(--space-4);
+    scroll-margin-top: var(--space-6);
+  }
+  .block > h2 {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-2xl);
+  }
+  .block h3 {
+    font-size: var(--text-lg);
+  }
+  .prose,
+  .step p,
+  .decision p,
+  .learning p {
+    max-width: var(--measure);
+  }
+  .ticks {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+  .ticks li {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: var(--space-3);
+    max-width: var(--measure);
+  }
+  .ticks :global(svg) {
+    margin-top: 0.3em;
+    color: var(--color-accent);
+  }
+  .steps {
+    display: grid;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    column-gap: var(--space-4);
+    row-gap: var(--space-2);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .step > :not(.step__n) {
+    grid-column: 2;
+  }
+  .step__n {
+    grid-row: 1 / span 2;
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.9;
+    font-variant-numeric: tabular-nums;
+  }
+  .step p {
+    color: var(--color-text-muted);
+  }
+  .notes {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--measure);
+    padding-inline-start: 1.25rem;
+  }
+  .notes li::marker {
+    color: var(--color-accent-decor);
+  }
+  .decisions {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .decision {
+    display: grid;
+    gap: var(--space-2);
+    padding-inline-start: var(--space-5);
+    border-inline-start: 2px solid var(--color-accent-decor);
+  }
+  .decision__tradeoff {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .decision__tradeoff span {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  .shots {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-4);
+  }
+  .learning {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .next {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-6);
+  }
+  .next__label {
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+  .next__link {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-1) var(--space-5);
+    align-items: center;
+    padding: var(--space-5) var(--space-6);
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-lg);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .next__title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+  }
+  .next__tagline {
+    grid-column: 1;
+    color: var(--color-text-muted);
+  }
+  .next__link :global(.next__icon) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: var(--color-accent);
+  }
+  @media (hover: hover) {
+    .next__link:hover {
+      background: var(--color-surface-2);
+    }
+  }
+
+  @media (width >= 48rem) {
+    .shots {
+      grid-template-columns: repeat(5, 1fr);
+      align-items: start;
+    }
+    .shot {
+      grid-column: span 2;
+    }
+    .shot--phone {
+      grid-column: span 1;
+    }
+  }
+  @media (width >= 64rem) {
+    .case__body {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+    .toc {
+      position: sticky;
+      top: var(--space-6);
+      align-self: start;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    .toc ol {
+      flex-direction: column;
+      padding-inline-start: var(--space-4);
+      border-inline-start: 1px solid var(--color-border);
+    }
+    .toc a {
+      min-height: 2.25rem;
+    }
+  }
+</style>

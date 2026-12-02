@@ -1,6 +1,7 @@
 ---
 import type { Locale } from "../../i18n/ui";
-import { useTranslations } from "../../i18n/utils";
+import { localePath, useTranslations } from "../../i18n/utils";
+import Button from "../ui/Button.astro";
 import type { Project } from "../../content/projects";
 import Figure from "../ui/Figure.astro";
 import Icon from "../ui/Icon.astro";
@@ -66,6 +67,9 @@ const [lead, ...rest] = p.media;
     </div>
     <aside class="product__meta">
       <ProjectMeta project={p} locale={locale} />
+      <Button href={localePath({ route: "projects", slug: p.slug }, locale)} variant="secondary" iconAfter="arrowRight" aria-label={`${t("projects.case")}: ${p.title}`}>
+        {t("projects.case")}
+      </Button>
     </aside>
   </div>
 
@@ -85,6 +89,12 @@ const [lead, ...rest] = p.media;
 </article>
 
 <style>
+  .product__meta {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+    justify-items: start;
+  }
   .product {
     display: grid;
     gap: var(--space-7);

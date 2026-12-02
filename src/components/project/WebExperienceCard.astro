@@ -43,7 +43,7 @@ const related = p.relatedProduct ? getProject(p.relatedProduct) : undefined;
       {
         related && (
           <li>
-            <a href={`${localePath({ route: "projects" }, locale)}#${related.slug}`}>
+            <a href={localePath({ route: "projects", slug: related.slug }, locale)}>
               <Icon name="arrowRight" />
               <span>
                 {t("web.related")}: {related.title}
