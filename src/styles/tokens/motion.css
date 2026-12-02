@@ -49,7 +49,7 @@
  * Lines that draw themselves when they reach the viewport.
  * Mark an element that has a 1px top or bottom border with data-line="top" or "bottom" (the value
  * documents which edge; the rule below repaints whichever border the element has). The border is
- * the no-JS and reduced-motion state. With motion, motion.ts adds .has-motion to <html> and
+ * the no-JS and reduced-motion state. With motion, motion-gsap.ts adds .has-motion to <html> and
  * .is-drawn to the element when it is reached.
  */
 @property --line-k {

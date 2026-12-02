@@ -127,7 +127,7 @@ Ratios are against the background unless noted in `semantic.css`. In dark, the d
 
 ## 6. Motion
 
-GSAP + ScrollTrigger, in `src/scripts/motion.ts`, loaded once from `BaseLayout`. Components opt in with data attributes (`data-depth`, `data-reveal`, `data-parallax`, `data-rule`, `data-line`, `data-stagger`, `data-timeline`, `data-steps`, `data-progress`).
+GSAP + ScrollTrigger, in `src/scripts/motion-gsap.ts`. `BaseLayout` loads only a small `motion.ts`, which fetches GSAP as a separate chunk when the visitor allows motion and the page opts in; with reduced motion it is never downloaded. Components opt in with data attributes (`data-depth`, `data-reveal`, `data-parallax`, `data-rule`, `data-line`, `data-stagger`, `data-timeline`, `data-steps`, `data-progress`).
 
 - **Hero blueprint**: boxes rise and lines draw in on load; then faint dots flow along every line, a request packet loops Interface → Caddy → API → PostgreSQL and back over NOTIFY/SSE (8 s), and the print agent polls every 2 s. CSS only, paused off screen.
 - **Lines**: every structural 1px separator is marked `data-line` (top/bottom) and grows from the left the first time it is reached, in a short cascade per list. The border itself stays the no-JS / reduced-motion state.

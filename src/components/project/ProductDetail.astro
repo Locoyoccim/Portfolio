@@ -79,11 +79,18 @@ const [lead, ...rest] = p.media;
       <Figure src={lead.src} narrow={lead.narrow} alt={lead.alt[locale]} caption={t("projects.demoNote")} sizes="(min-width: 75rem) 75rem, 100vw" />
     </div>
     {
-      rest.map((m) => (
-        <div class:list={["gallery__item", { "gallery__item--phone": m.src.height > m.src.width }]}>
-          <Figure src={m.crop ?? m.src} alt={m.alt[locale]} sizes="(min-width: 64rem) 30rem, 100vw" />
-        </div>
-      ))
+      rest.map((m) => {
+        const phone = m.src.height > m.src.width;
+        return (
+          <div class:list={["gallery__item", { "gallery__item--phone": phone }]}>
+            <Figure
+              src={m.crop ?? m.src}
+              alt={m.alt[locale]}
+              sizes={phone ? "(min-width: 64rem) 12rem, (min-width: 30rem) 22rem, 100vw" : "(min-width: 64rem) 30rem, 100vw"}
+            />
+          </div>
+        );
+      })
     }
   </section>
 </article>
@@ -166,6 +173,12 @@ const [lead, ...rest] = p.media;
   .gallery {
     display: grid;
     gap: var(--space-5);
+  }
+  /* A phone capture keeps a phone's width on tablets instead of stretching to the column. */
+  @media (width >= 30rem) {
+    .gallery__item--phone {
+      max-width: 22rem;
+    }
   }
   @media (width >= 64rem) {
     .product__grid {

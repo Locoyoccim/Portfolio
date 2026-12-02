@@ -167,11 +167,18 @@ const [hero, ...shots] = p.media;
           </div>
           <div class="shots">
             {
-              shots.map((m) => (
-                <div class:list={["shot", { "shot--phone": m.src.height > m.src.width }]}>
-                  <Figure src={m.crop ?? m.src} alt={m.alt[locale]} sizes="(min-width: 64rem) 28rem, 100vw" />
-                </div>
-              ))
+              shots.map((m) => {
+                const phone = m.src.height > m.src.width;
+                return (
+                  <div class:list={["shot", { "shot--phone": phone }]}>
+                    <Figure
+                      src={m.crop ?? m.src}
+                      alt={m.alt[locale]}
+                      sizes={phone ? "(min-width: 64rem) 11rem, (min-width: 48rem) 20vw, (min-width: 30rem) 22rem, 100vw" : "(min-width: 64rem) 28rem, 100vw"}
+                    />
+                  </div>
+                );
+              })
             }
           </div>
         </section>
@@ -493,6 +500,11 @@ const [hero, ...shots] = p.media;
     }
   }
 
+  @media (30rem <= width < 48rem) {
+    .shot--phone {
+      max-width: 22rem;
+    }
+  }
   @media (width >= 48rem) {
     .shots {
       grid-template-columns: repeat(5, 1fr);

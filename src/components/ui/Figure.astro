@@ -26,7 +26,7 @@ const t = useTranslations(getLocale(Astro.currentLocale));
  *   never gets a file narrower than what it paints;
  * - quality 80: AVIF at the default quality smears 12px text, 80 keeps it crisp at about twice the bytes.
  */
-const PARALLAX = 1.03; // keep in sync with the [data-parallax] tween in scripts/motion.ts
+const PARALLAX = 1.03; // keep in sync with the [data-parallax] tween in scripts/motion-gsap.ts
 const NARROW = "(width < 48rem)";
 const scale = (list: string) =>
   list
