@@ -81,7 +81,7 @@ const [lead, ...rest] = p.media;
     {
       rest.map((m) => (
         <div class:list={["gallery__item", { "gallery__item--phone": m.src.height > m.src.width }]}>
-          <Figure src={m.src} alt={m.alt[locale]} sizes="(min-width: 64rem) 30rem, 100vw" />
+          <Figure src={m.crop ?? m.src} alt={m.alt[locale]} sizes="(min-width: 64rem) 30rem, 100vw" />
         </div>
       ))
     }

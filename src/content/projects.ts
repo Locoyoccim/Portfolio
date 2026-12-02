@@ -9,6 +9,12 @@ import nexoFinanzas from "../assets/projects/nexomesa/finanzas-resumen.webp";
 import nexoMesas from "../assets/projects/nexomesa/mesas.webp";
 import nexoRecetas from "../assets/projects/nexomesa/recetas-costo.webp";
 import nexoMovil from "../assets/projects/nexomesa/movil-mesas.webp";
+import preveOrdenRecorte from "../assets/projects/preveapp/orden-detalle-recorte.webp";
+import preveOrdenesRecorte from "../assets/projects/preveapp/ordenes-recorte.webp";
+import preveCotizacionesRecorte from "../assets/projects/preveapp/cotizaciones-recorte.webp";
+import nexoFinanzasRecorte from "../assets/projects/nexomesa/finanzas-resumen-recorte.webp";
+import nexoMesasRecorte from "../assets/projects/nexomesa/mesas-recorte.webp";
+import nexoRecetasRecorte from "../assets/projects/nexomesa/recetas-costo-recorte.webp";
 import webAroma from "../assets/projects/web/cafe-aroma.webp";
 import webNexo from "../assets/projects/web/nexomesa-landing.webp";
 import webPrevencion from "../assets/projects/web/prevencion-360.webp";
@@ -18,6 +24,12 @@ type L10n = Record<Locale, string>;
 
 export interface Media {
   src: ImageMetadata;
+  /**
+   * The same capture cut to the main area (sidebar and empty space removed, 16:10 kept), for small
+   * slots where the full 1440px screen would shrink the UI text to under half size. It must still
+   * show everything the alt text describes.
+   */
+  crop?: ImageMetadata;
   alt: L10n;
   kind: "screenshot" | "diagram";
   /** Demo or public data only. A false value fails the build. */
@@ -133,6 +145,7 @@ const projects: Project[] = [
     media: [
       {
         src: nexoFinanzas,
+        crop: nexoFinanzasRecorte,
         kind: "screenshot",
         sanitized: true,
         alt: {
@@ -142,6 +155,7 @@ const projects: Project[] = [
       },
       {
         src: nexoMesas,
+        crop: nexoMesasRecorte,
         kind: "screenshot",
         sanitized: true,
         alt: {
@@ -151,6 +165,7 @@ const projects: Project[] = [
       },
       {
         src: nexoRecetas,
+        crop: nexoRecetasRecorte,
         kind: "screenshot",
         sanitized: true,
         alt: {
@@ -254,6 +269,7 @@ const projects: Project[] = [
     media: [
       {
         src: preveOrden,
+        crop: preveOrdenRecorte,
         kind: "screenshot",
         sanitized: true,
         alt: {
@@ -263,6 +279,7 @@ const projects: Project[] = [
       },
       {
         src: preveOrdenes,
+        crop: preveOrdenesRecorte,
         kind: "screenshot",
         sanitized: true,
         alt: {
@@ -272,6 +289,7 @@ const projects: Project[] = [
       },
       {
         src: preveCotizaciones,
+        crop: preveCotizacionesRecorte,
         kind: "screenshot",
         sanitized: true,
         alt: {

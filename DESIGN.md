@@ -137,7 +137,7 @@ GSAP + ScrollTrigger, in `src/scripts/motion.ts`, loaded once from `BaseLayout`.
 ## 7. Do's and Don'ts
 
 ### Do
-- Use real screenshots with demo or seed data, with alt text that says what is on screen. Sources live in `src/assets/projects` at full capture resolution (2880px desktop, lossless WebP for app UI), generated from the PNGs in `capturas/`; never re-save a lossy export as the source.
+- Use real screenshots with demo or seed data, with alt text that says what is on screen. Sources live in `src/assets/projects` at full capture resolution (2880px desktop, lossless WebP for app UI), generated from the PNGs in `capturas/`; never re-save a lossy export as the source. Small slots (Home features, project and case-study galleries) use a `crop` of the same capture: the main area at 16:10 with about 30px of air, still showing everything the alt text describes; the full screen stays for the wide lead images.
 - Keep every claim backed by the code or the content files; results need evidence or the build fails.
 - Check both themes and 390px / 1440px widths before shipping.
 

@@ -169,7 +169,7 @@ const [hero, ...shots] = p.media;
             {
               shots.map((m) => (
                 <div class:list={["shot", { "shot--phone": m.src.height > m.src.width }]}>
-                  <Figure src={m.src} alt={m.alt[locale]} sizes="(min-width: 64rem) 28rem, 100vw" />
+                  <Figure src={m.crop ?? m.src} alt={m.alt[locale]} sizes="(min-width: 64rem) 28rem, 100vw" />
                 </div>
               ))
             }
