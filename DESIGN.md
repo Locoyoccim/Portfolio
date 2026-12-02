@@ -121,6 +121,7 @@ Ratios are against the background unless noted in `semantic.css`. In dark, the d
 - **Case study**: two-column header on wide screens (title left, facts right), sticky table of contents that marks the current section, readable architecture diagram with a scroll hint on narrow screens.
 - **ContactCta**: one card per page, with a question written for that page (Experience asks whether you are hiring; a case study offers more detail).
 - **Contact form**: email and message required; phone/WhatsApp and business optional. Inline errors tied with `aria-describedby`, a live region for success, a summary for network failure.
+- **Footer**: cement/gunmetal band with the full name, role and place (the place never splits), contact links (email, WhatsApp, GitHub, LinkedIn), the main nav (two columns under 48rem) and a bottom row with © and the language switch.
 - **404**: bilingual, links to both case studies, Projects and Experience; no CTA.
 
 ## 6. Motion
