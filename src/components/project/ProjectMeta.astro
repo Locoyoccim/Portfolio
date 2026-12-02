@@ -43,8 +43,8 @@ const t = useTranslations(locale);
   {
     full && p.client?.public && (
       <div data-line="bottom" class="meta__row">
-        <dt>{t("meta.client")}</dt>
-        <dd>{p.client.name}</dd>
+        <dt>{t(p.client.partner ? "meta.business" : "meta.client")}</dt>
+        <dd>{p.client.partner ? `${p.client.name} · ${t("meta.partner")}` : p.client.name}</dd>
       </div>
     )
   }

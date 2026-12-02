@@ -318,8 +318,8 @@ const preveapp: CaseStudy = {
   slug: "preveapp",
   overview: [
     s(
-      "PreveApp es el sistema de operación de Prevención 360, un taller que vende, recarga y da mantenimiento a extintores. Lleva cada equipo desde la cotización hasta la entrega y el cobro, con inventario, firmas y documentos en PDF.",
-      "PreveApp is the operations system for Prevención 360, a shop that sells, refills and services fire extinguishers. It carries each unit from quote to delivery and payment, with inventory, signatures and PDF documents.",
+      "PreveApp es el sistema de operación de Prevención 360, un taller del que soy socio, que vende, recarga y da mantenimiento a extintores. Lleva cada equipo desde la cotización hasta la entrega y el cobro, con inventario, firmas y documentos en PDF.",
+      "PreveApp is the operations system for Prevención 360, a shop I co-own that sells, refills and services fire extinguishers. It carries each unit from quote to delivery and payment, with inventory, signatures and PDF documents.",
     ),
     s(
       "La API y la web están completas y probadas; falta el despliegue a producción, que espera el almacenamiento de archivos y la configuración de correo.",
@@ -352,7 +352,7 @@ const preveapp: CaseStudy = {
       ),
     },
     {
-      title: s("Decisiones abiertas con el cliente", "Open decisions with the client"),
+      title: s("Decisiones abiertas con el taller", "Open decisions with the shop"),
       body: s(
         "La especificación dejó tres decisiones abiertas; al implementar aparecieron diecisiete más. Cada una quedó en un documento con el hueco, la propuesta y la respuesta del dueño del taller.",
         "The specification left three open decisions; implementation surfaced seventeen more. Each one went into a document with the gap, the proposal and the shop owner's answer.",

@@ -49,7 +49,8 @@ export interface Project {
   problem: L10n;
   role: L10n;
   team: "solo" | "team";
-  client?: { name: string; public: boolean };
+  /** partner: the owner is a partner in this business (owner's answer, 2 Dec 2026), so it is not shown as a client. */
+  client?: { name: string; public: boolean; partner?: boolean };
   /** ISO "YYYY-MM"; no end means still active. */
   period?: { start: string; end?: string };
   stage: "in-development" | "deployed" | "archived";
@@ -206,7 +207,7 @@ const projects: Project[] = [
       en: "The whole product, solo: data model, API, interface and tests.",
     },
     team: "solo",
-    client: { name: "Prevención 360", public: true },
+    client: { name: "Prevención 360", public: true, partner: true },
     period: { start: "2026-10" },
     stage: "in-development",
     stack: ["React", "TypeScript", "NestJS", "Prisma", "PostgreSQL", "PWA", "Playwright"],
@@ -318,8 +319,8 @@ const projects: Project[] = [
     order: 1,
     title: "Café Aroma",
     tagline: {
-      es: "El sitio de mi cafetería de especialidad en Tequila, Jalisco.",
-      en: "The website of my specialty coffee shop in Tequila, Jalisco.",
+      es: "El sitio de la cafetería de especialidad de la que soy socio, en Tequila, Jalisco.",
+      en: "The website of the specialty coffee shop I co-own in Tequila, Jalisco.",
     },
     problem: {
       es: "Menú, cenas de autor y juegos de mesa, con reservas por WhatsApp. Lo diseñé, lo construí y lo opero. Se prerenderiza para que los buscadores lean HTML real y tiene versión en inglés.",
@@ -390,12 +391,12 @@ const projects: Project[] = [
       en: "Website for an industrial-safety company in Tequila, Jalisco.",
     },
     problem: {
-      es: "Servicios, productos con catálogos en PDF y capacitación. El formulario arma la solicitud y la abre en WhatsApp. Es el mismo negocio para el que construyo PreveApp.",
-      en: "Services, products with PDF catalogs and training. The form builds the request and opens it in WhatsApp. It is the same business PreveApp is built for.",
+      es: "Servicios, productos con catálogos en PDF y capacitación. El formulario arma la solicitud y la abre en WhatsApp. Es el mismo negocio, del que soy socio, para el que construyo PreveApp.",
+      en: "Services, products with PDF catalogs and training. The form builds the request and opens it in WhatsApp. It is the same business PreveApp is built for, and I co-own it.",
     },
     role: { es: "Diseño y desarrollo", en: "Design and development" },
     team: "solo",
-    client: { name: "Prevención 360", public: true },
+    client: { name: "Prevención 360", public: true, partner: true },
     stage: "deployed",
     stack: ["HTML", "CSS", "JavaScript", "JSON-LD"],
     code: { visibility: "private" },

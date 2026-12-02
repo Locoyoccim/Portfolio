@@ -23,10 +23,13 @@ export const roles: Role[] = [
     period: { start: "2025-02" },
     points: [
       s(
-        "Dos productos construidos de punta a punta: NexoMesa, en piloto en producción, y PreveApp, para el taller Prevención 360.",
-        "Two products built end to end: NexoMesa, in a production pilot, and PreveApp, for the Prevención 360 service shop.",
+        "Dos productos construidos de punta a punta: NexoMesa, en piloto en producción, y PreveApp, para Prevención 360, el taller del que soy socio.",
+        "Two products built end to end: NexoMesa, in a production pilot, and PreveApp, for Prevención 360, the service shop I co-own.",
       ),
-      s("Cuatro sitios web en producción, entre ellos el de mi cafetería, Café Aroma.", "Four production websites, including the one for my own café, Café Aroma."),
+      s(
+        "Cuatro sitios web en producción, entre ellos el de Café Aroma, la cafetería de la que soy socio.",
+        "Four production websites, including the one for Café Aroma, the café I co-own.",
+      ),
     ],
     projects: ["nexomesa", "preveapp"],
   },
