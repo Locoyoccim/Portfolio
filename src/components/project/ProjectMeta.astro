@@ -10,8 +10,10 @@ interface Props {
   locale: Locale;
   /** Shows client and period; cards keep only status and stack. */
   full?: boolean;
+  /** The private-code note is said once per page (Projects lead, case header), not on every card. */
+  showPrivate?: boolean;
 }
-const { project: p, locale, full = true } = Astro.props;
+const { project: p, locale, full = true, showPrivate = false } = Astro.props;
 const t = useTranslations(locale);
 const period = formatPeriod(p.period, locale, t("meta.present"));
 ---
@@ -21,7 +23,7 @@ const period = formatPeriod(p.period, locale, t("meta.present"));
     <dt>{t("meta.status")}</dt>
     <dd class="meta__badges">
       <StatusBadge status={p.stage} locale={locale} />
-      {p.code.visibility === "private" && <StatusBadge status="private-code" locale={locale} />}
+      {showPrivate && p.code.visibility === "private" && <StatusBadge status="private-code" locale={locale} />}
     </dd>
   </div>
   {
@@ -62,6 +64,22 @@ const period = formatPeriod(p.period, locale, t("meta.present"));
       </ul>
     </dd>
   </div>
+  {
+    full && p.infra && (
+      <div class="meta__row">
+        <dt>{t("meta.infra")}</dt>
+        <dd>
+          <ul class="meta__tags" role="list">
+            {p.infra.map((s) => (
+              <li>
+                <Tag>{s}</Tag>
+              </li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    )
+  }
 </dl>
 
 <style>

@@ -39,6 +39,8 @@ export interface Project {
   period?: { start: string; end?: string };
   stage: "in-development" | "deployed" | "archived";
   stack: string[];
+  /** Hosting and deployment, kept apart from the application stack. */
+  infra?: string[];
   code: { visibility: "public" | "private"; repos?: { label: string; url: string }[] };
   live?: { url: string; label: string; kind: "production" | "demo"; verifiedAt: string };
   /** Code-verified facts about size and testing. Not outcomes. */
@@ -70,7 +72,8 @@ const projects: Project[] = [
     team: "solo",
     period: { start: "2026-08" },
     stage: "deployed",
-    stack: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Docker", "Caddy", "Playwright"],
+    stack: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Playwright"],
+    infra: ["Docker", "Caddy"],
     code: { visibility: "private" },
     scope: [
       { es: "63 rutas y 211 componentes en el front", en: "63 routes and 211 components on the front end" },
@@ -337,7 +340,8 @@ const projects: Project[] = [
     role: { es: "Diseño y desarrollo", en: "Design and development" },
     team: "solo",
     stage: "deployed",
-    stack: ["Astro", "Netlify"],
+    stack: ["Astro"],
+    infra: ["Netlify"],
     code: { visibility: "private" },
     live: { url: "https://nexomesa.app/", label: "nexomesa.app", kind: "production", verifiedAt: "2026-12-02" },
     features: [],

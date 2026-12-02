@@ -73,7 +73,7 @@ const [hero, ...shots] = p.media;
       <h1 id="case-title">{p.title}</h1>
       <p class="case__tagline">{p.tagline[locale]}</p>
       <div class="case__meta">
-        <ProjectMeta project={p} locale={locale} />
+        <ProjectMeta project={p} locale={locale} showPrivate />
       </div>
       <div class="case__hero">
         <Figure src={hero.src} alt={hero.alt[locale]} caption={t("projects.demoNote")} sizes="(min-width: 75rem) 75rem, 100vw" priority />

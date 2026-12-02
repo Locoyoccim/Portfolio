@@ -27,7 +27,7 @@ const href = localePath({ route: "projects", slug: p.slug }, locale);
   <div class="feature__body">
     <h3 id={`feature-${p.slug}`} class="feature__title">{p.title}</h3>
     <p class="feature__tagline">{p.tagline[locale]}</p>
-    <ProjectMeta project={p} locale={locale} />
+    <ProjectMeta project={p} locale={locale} full={false} />
     <Button href={href} variant="secondary" iconAfter="arrowRight" aria-label={`${t("projects.case")}: ${p.title}`}>
       {t("projects.case")}
     </Button>
