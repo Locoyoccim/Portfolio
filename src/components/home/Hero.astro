@@ -1,32 +1,15 @@
 ---
 import type { Locale } from "../../i18n/ui";
 import { localePath, useTranslations } from "../../i18n/utils";
-import { getImage } from "astro:assets";
 import { person } from "../../lib/person";
 import Button from "../ui/Button.astro";
-import { getProject } from "../../content/projects";
+import SystemBlueprint from "./SystemBlueprint.astro";
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const media = getProject("nexomesa")!.media;
-const wide = media[0];
-// On phones the dashboard text is unreadable at ~355px; the phone capture reads at that width.
-const phone = media.find((m) => m.src.height > m.src.width)!;
-const fmt = async (src: typeof wide.src, widths: number[], format: "avif" | "webp") => {
-  const imgs = await Promise.all(widths.filter((w) => w <= src.width).map((width) => getImage({ src, width, format })));
-  return imgs.map((i) => `${i.src} ${i.attributes.width}w`).join(", ");
-};
-const sources = {
-  phoneAvif: await fmt(phone.src, [320, 480, 720], "avif"),
-  phoneWebp: await fmt(phone.src, [320, 480, 720], "webp"),
-  wideAvif: await fmt(wide.src, [480, 768, 1200, wide.src.width], "avif"),
-  wideWebp: await fmt(wide.src, [480, 768, 1200, wide.src.width], "webp"),
-};
-const fallback = await getImage({ src: wide.src, width: 1200, format: "webp" });
-const phoneFallback = await getImage({ src: phone.src, width: 320, format: "webp" });
 ---
 
 <section class="hero container" aria-labelledby="hero-title" data-hero>
@@ -42,27 +25,10 @@ const phoneFallback = await getImage({ src: phone.src, width: 320, format: "webp
     </div>
   </div>
   <figure class="hero__media">
-    <div class="hero__stage">
-    <div class="hero__frame" data-depth="40">
-      <picture>
-        <source media="(width < 48rem)" type="image/avif" srcset={sources.phoneAvif} sizes="16rem" width={phone.src.width} height={phone.src.height} />
-        <source media="(width < 48rem)" type="image/webp" srcset={sources.phoneWebp} sizes="16rem" width={phone.src.width} height={phone.src.height} />
-        <source type="image/avif" srcset={sources.wideAvif} sizes="(min-width: 64rem) 40rem, 100vw" />
-        <source type="image/webp" srcset={sources.wideWebp} sizes="(min-width: 64rem) 40rem, 100vw" />
-        <img src={fallback.src} width={wide.src.width} height={wide.src.height} alt={wide.alt[locale]} loading="eager" fetchpriority="high" decoding="async" />
-      </picture>
+    <div class="hero__stage" data-depth="40">
+      <SystemBlueprint locale={locale} />
     </div>
-    {/* Second depth layer from 48rem up; under that the main frame already shows this phone shot. */}
-    <div class="hero__phone" data-depth="120">
-      <picture>
-        <source media="(width < 48rem)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-        <source type="image/avif" srcset={sources.phoneAvif} sizes="9rem" />
-        <source type="image/webp" srcset={sources.phoneWebp} sizes="9rem" />
-        <img src={phoneFallback.src} width={phone.src.width} height={phone.src.height} alt={phone.alt[locale]} loading="eager" decoding="async" />
-      </picture>
-    </div>
-    </div>
-    <figcaption>NexoMesa · {t("projects.demoNote")}</figcaption>
+    <figcaption>{t("hero.blueprintCaption")}</figcaption>
   </figure>
 </section>
 
@@ -105,37 +71,6 @@ const phoneFallback = await getImage({ src: phone.src, width: 320, format: "webp
     line-height: 1.08;
     text-wrap: balance;
   }
-  .hero__media {
-    display: grid;
-    gap: var(--space-3);
-    justify-items: center;
-  }
-  .hero__frame {
-    width: min(100%, 16rem);
-    overflow: hidden;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface-2);
-  }
-  .hero__stage {
-    position: relative;
-    width: 100%;
-    display: grid;
-    justify-items: center;
-  }
-  .hero__phone {
-    display: none;
-  }
-  .hero__frame img,
-  .hero__phone img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  figcaption {
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-  }
   .hero__lead {
     max-width: 52ch;
     color: var(--color-text-muted);
@@ -147,35 +82,19 @@ const phoneFallback = await getImage({ src: phone.src, width: 320, format: "webp
     gap: var(--space-3);
     margin-top: var(--space-2);
   }
-  @media (width >= 48rem) {
-    .hero__media {
-      justify-items: stretch;
-    }
-    .hero__stage {
-      padding-bottom: var(--space-7);
-    }
-    .hero__phone {
-      position: absolute;
-      bottom: 0;
-      left: var(--space-5);
-      display: block;
-      width: clamp(7rem, 20%, 9rem);
-      overflow: hidden;
-      border: 1px solid var(--color-border-control);
-      border-radius: var(--radius-lg);
-      /* Separates the phone from the dashboard behind it without a shadow. */
-      outline: 6px solid var(--color-bg);
-      background: var(--color-surface);
-    }
-    .hero__frame {
-      width: 100%;
-    }
+  .hero__media {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .hero__stage {
+    width: 100%;
+  }
+  figcaption {
+    max-width: 52ch;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
   }
   @media (width >= 64rem) {
-    /* The phone hangs into the column gap, so it reads as a layer in front, not a sticker on top. */
-    .hero__phone {
-      left: calc(-1 * var(--space-6));
-    }
     .hero {
       grid-template-columns: 5fr 6fr;
       align-items: center;
