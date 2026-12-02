@@ -129,7 +129,7 @@ GSAP + ScrollTrigger, in `src/scripts/motion.ts`, loaded once from `BaseLayout`.
 - **Hero blueprint**: boxes rise and lines draw in on load; then faint dots flow along every line, a request packet loops Interface → Caddy → API → PostgreSQL and back over NOTIFY/SSE (8 s), and the print agent polls every 2 s. CSS only, paused off screen.
 - **Lines**: every structural 1px separator is marked `data-line` (top/bottom) and grows from the left the first time it is reached, in a short cascade per list. The border itself stays the no-JS / reduced-motion state.
 - **Constant flow, only where there is a path**: the hero blueprint, the case-study architecture diagram (one packet per edge in turn) and the Experience timeline (a dot travelling down the track). Nowhere else.
-- **Screenshot frames**: open bottom-up with `clip-path` the first time they enter, and the picture drifts ±3% inside its frame.
+- **Screenshot frames**: open bottom-up with `clip-path` the first time they enter, and the picture drifts ±1.5% inside its frame (scale 1.03, so the screenshot's edges and small text survive).
 - **Sequences**: dimension rules draw from the left, Capabilities and the owner band rise in order, the Experience timeline fills with scroll, case-study steps light up as they pass, and a 2px copper bar tracks reading progress.
 - **Feedback**: button press, form errors, success check, menu, TOC bar, theme crossfade, cross-page fade.
 - **Rules**: only transform, opacity and clip-path; no pinning or scroll-jacking; everything is visible without JS and static under `prefers-reduced-motion` (via `gsap.matchMedia`). CSS "before" states live under `.has-motion`.
@@ -137,7 +137,7 @@ GSAP + ScrollTrigger, in `src/scripts/motion.ts`, loaded once from `BaseLayout`.
 ## 7. Do's and Don'ts
 
 ### Do
-- Use real screenshots with demo or seed data, with alt text that says what is on screen.
+- Use real screenshots with demo or seed data, with alt text that says what is on screen. Sources live in `src/assets/projects` at full capture resolution (2880px desktop, lossless WebP for app UI), generated from the PNGs in `capturas/`; never re-save a lossy export as the source.
 - Keep every claim backed by the code or the content files; results need evidence or the build fails.
 - Check both themes and 390px / 1440px widths before shipping.
 

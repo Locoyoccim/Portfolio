@@ -56,15 +56,18 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
     );
   }
 
+  // Kept small on purpose: the drift (±1.5%) must stay inside the overflow that the scale (3%)
+  // creates, and a bigger scale crops the screenshot's edges and resamples its small UI text.
+  // Figure.astro sizes its srcset for the same 1.03.
   for (const frame of all("[data-parallax]")) {
     const pic = frame.querySelector("picture, img");
     if (!pic) continue;
     gsap.fromTo(
       pic,
-      { yPercent: -3, scale: 1.08 },
+      { yPercent: -1.5, scale: 1.03 },
       {
-        yPercent: 3,
-        scale: 1.08,
+        yPercent: 1.5,
+        scale: 1.03,
         ease: "none",
         scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true },
       },

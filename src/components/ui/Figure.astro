@@ -11,6 +11,21 @@ interface Props {
   priority?: boolean;
 }
 const { src, alt, caption, sizes = "(min-width: 75rem) 75rem, 100vw", priority = false } = Astro.props;
+
+/*
+ * Screenshots are mostly small UI text, so they need real pixels:
+ * - every slot size is raised by 3%, because the parallax scales the picture to 1.03 inside its frame;
+ * - a fine ladder of widths up to the source (2880px desktop captures, 2x of 1440), so a retina screen
+ *   never gets a file narrower than what it paints;
+ * - quality 80: AVIF at the default quality smears 12px text, 80 keeps it crisp at about twice the bytes.
+ */
+const PARALLAX = 1.03; // keep in sync with the [data-parallax] tween in scripts/motion.ts
+const slotSizes = sizes
+  .split(",")
+  .map((entry) => entry.trim().replace(/(\S+)$/, (len) => `calc(${len} * ${PARALLAX})`))
+  .join(", ");
+const ladder = [480, 640, 800, 1080, 1280, 1600, 2000, 2400];
+const widths = [...ladder.filter((w) => w < src.width), src.width];
 ---
 
 <figure class="figure">
@@ -20,9 +35,10 @@ const { src, alt, caption, sizes = "(min-width: 75rem) 75rem, 100vw", priority =
     <Picture
       src={src}
       alt={alt}
-      sizes={sizes}
-      widths={[480, 768, 1200, src.width].filter((w) => w <= src.width)}
+      sizes={slotSizes}
+      widths={widths}
       formats={["avif", "webp"]}
+      quality={80}
       loading={priority ? "eager" : "lazy"}
       fetchpriority={priority ? "high" : "auto"}
     />
