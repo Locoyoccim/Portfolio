@@ -62,28 +62,30 @@ const t = useTranslations(Astro.props.locale);
 </style>
 
 <script>
-  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
   const root = document.documentElement;
 
   function sync() {
-    if (!button) return;
     const isDark = root.dataset.theme === "dark";
-    button.setAttribute("aria-label", (isDark ? button.dataset.labelLight : button.dataset.labelDark) ?? "");
+    buttons.forEach((b) =>
+      b.setAttribute("aria-label", (isDark ? b.dataset.labelLight : b.dataset.labelDark) ?? ""),
+    );
   }
 
-  button?.addEventListener("click", () => {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    root.style.colorScheme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      /* storage blocked: the choice lasts for this page only */
-    }
-    sync();
-  });
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      root.style.colorScheme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        /* storage blocked: the choice lasts for this page only */
+      }
+    }),
+  );
 
-  // The head script may switch theme later when the OS preference changes.
+  // Fires for clicks and for OS preference changes applied by the head script.
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   sync();
 </script>

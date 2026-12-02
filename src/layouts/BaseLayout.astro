@@ -6,6 +6,7 @@ import soraLatin from "@fontsource-variable/sora/files/sora-latin-wght-normal.wo
 import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import Seo from "../components/seo/Seo.astro";
 import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
 import { localeTag, type Locale } from "../i18n/ui";
 import { useTranslations, type PageRef } from "../i18n/utils";
 
@@ -64,10 +65,18 @@ const t = useTranslations(locale);
     <main id="main" tabindex="-1">
       <slot />
     </main>
+    <Footer locale={locale} page={page ?? { route: "home" }} />
   </body>
 </html>
 
 <style>
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+  main {
+    flex: 1;
+  }
   main:focus {
     outline: none;
   }

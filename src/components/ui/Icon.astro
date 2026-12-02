@@ -1,0 +1,28 @@
+---
+import { icons, type IconName } from "./icons";
+
+interface Props {
+  name: IconName;
+  size?: string;
+  class?: string;
+}
+const { name, size = "1em", class: className } = Astro.props;
+---
+
+<svg
+  class:list={["icon", className]}
+  width={size}
+  height={size}
+  viewBox="0 0 16 16"
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path fill-rule="evenodd" d={icons[name]}></path>
+</svg>
+
+<style>
+  .icon {
+    flex: none;
+  }
+</style>

@@ -1,7 +1,10 @@
 ---
 import type { Locale } from "../../i18n/ui";
-import { localePath, type PageRef } from "../../i18n/utils";
+import { localePath, useTranslations, type PageRef } from "../../i18n/utils";
+import { person } from "../../lib/person";
+import Icon from "../ui/Icon.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
+import MainNav from "./MainNav.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
 interface Props {
@@ -9,17 +12,37 @@ interface Props {
   page: PageRef;
 }
 const { locale, page } = Astro.props;
+const t = useTranslations(locale);
 ---
 
-<header class="site-header">
-  <div class="container site-header__inner">
-    <a class="brand" href={localePath({ route: "home" }, locale)}>
-      Carlos Hernández
-    </a>
-    <!-- Main navigation lands in phase 3, once its pages exist. -->
+<header class="site-header" data-site-header>
+  <div class="container site-header__bar">
+    <a class="brand" href={localePath({ route: "home" }, locale)}>{person.shortName}</a>
+
+    <MainNav class="site-header__nav" locale={locale} current={page.route} label={t("nav.label")} />
+
     <div class="site-header__tools">
       <LanguageSwitcher locale={locale} page={page} />
       <ThemeToggle locale={locale} />
+      <button
+        type="button"
+        class="menu-button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-button
+        data-label-open={t("menu.open")}
+        data-label-close={t("menu.close")}
+        aria-label={t("menu.open")}
+      >
+        <Icon name="menu" size="20" class="menu-button__open" />
+        <Icon name="close" size="20" class="menu-button__close" />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" hidden data-menu-panel>
+    <div class="container">
+      <MainNav locale={locale} current={page.route} label={t("menu.label")} class="mobile-menu__nav" />
     </div>
   </div>
 </header>
@@ -32,10 +55,9 @@ const { locale, page } = Astro.props;
     background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
   }
-  .site-header__inner {
+  .site-header__bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: var(--space-4);
     min-height: 4rem;
   }
@@ -43,15 +65,97 @@ const { locale, page } = Astro.props;
     display: inline-flex;
     align-items: center;
     min-height: var(--target-min);
+    margin-inline-end: auto;
     color: var(--color-text);
     font-family: var(--font-display);
     font-weight: 600;
     letter-spacing: var(--tracking-heading);
     text-decoration: none;
+    white-space: nowrap;
   }
   .site-header__tools {
     display: flex;
     align-items: center;
     gap: var(--space-2);
   }
+  .menu-button {
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--target-min);
+    min-height: var(--target-min);
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .menu-button :global(.menu-button__close),
+  .menu-button[aria-expanded="true"] :global(.menu-button__open) {
+    display: none;
+  }
+  .menu-button[aria-expanded="true"] :global(.menu-button__close) {
+    display: block;
+  }
+
+  /* Desktop: inline navigation, no menu button. */
+  .site-header :global(.site-header__nav) {
+    display: none;
+  }
+  @media (width >= 64rem) {
+    .site-header :global(.site-header__nav) {
+      display: block;
+    }
+    .menu-button,
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+
+  .mobile-menu {
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-3) var(--space-5);
+    box-shadow: 0 12px 24px -16px rgb(0 0 0 / 0.35);
+  }
+  .mobile-menu :global(.mobile-menu__nav ul) {
+    flex-direction: column;
+  }
+  .mobile-menu :global(.mobile-menu__nav a) {
+    width: 100%;
+    font-size: var(--text-base);
+  }
 </style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  const button = header?.querySelector<HTMLButtonElement>("[data-menu-button]");
+  const panel = header?.querySelector<HTMLElement>("[data-menu-panel]");
+
+  if (header && button && panel) {
+    const setOpen = (open: boolean, returnFocus = false) => {
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", (open ? button.dataset.labelClose : button.dataset.labelOpen) ?? "");
+      panel.hidden = !open;
+      if (!open && returnFocus) button.focus();
+    };
+
+    button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.hidden) setOpen(false, true);
+    });
+
+    // Close on a tap outside the header, and when a link is followed.
+    document.addEventListener("pointerdown", (e) => {
+      if (!panel.hidden && !header.contains(e.target as Node)) setOpen(false);
+    });
+    panel.addEventListener("click", (e) => {
+      if ((e.target as Element).closest("a")) setOpen(false);
+    });
+
+    // Leaving the mobile layout with the menu open must not strand it.
+    window.matchMedia("(width >= 64rem)").addEventListener("change", (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+</script>

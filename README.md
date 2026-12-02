@@ -24,6 +24,6 @@ src/
   styles/tokens/   primitivos, semánticos (por tema), tipo, espacio, movimiento
   i18n/            textos de interfaz y helpers de rutas por idioma
   layouts/         BaseLayout (head, tema, skip link, cabecera)
-  components/      layout/, seo/, home/
-  pages/           /, /en/, 404
+  components/      layout/ (Header, MainNav, Footer, idioma, tema), ui/, contact/, seo/, home/
+  pages/           /, /en/, contacto, proyectos, experiencia, sobre-mi (+ /en/…), 404
 ```

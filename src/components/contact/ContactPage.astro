@@ -1,0 +1,94 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import ContactForm from "./ContactForm";
+import Icon from "../ui/Icon.astro";
+import type { Locale } from "../../i18n/ui";
+import { useTranslations } from "../../i18n/utils";
+import { person } from "../../lib/person";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const strings = {
+  email: t("form.email"),
+  message: t("form.message"),
+  messagePlaceholder: t("form.messagePlaceholder"),
+  submit: t("form.submit"),
+  submitting: t("form.submitting"),
+  required: t("form.required"),
+  emailMissing: t("form.emailMissing"),
+  emailInvalid: t("form.emailInvalid"),
+  messageMissing: t("form.messageMissing"),
+  success: t("form.success"),
+  failure: t("form.failure"),
+  errorSummary: t("form.errorSummary"),
+};
+---
+
+<PageLayout
+  locale={locale}
+  page={{ route: "contact" }}
+  heading={t("contact.title")}
+  lead={t("contact.lead")}
+  description={t("contact.description")}
+>
+  <div class="contact container">
+    <section class="contact__channels" aria-labelledby="channels-title">
+      <h2 id="channels-title">{t("contact.channels")}</h2>
+      <ul>
+        <li>
+          <a href={`mailto:${person.email}`}><Icon name="mail" size="1.125em" />{person.email}</a>
+        </li>
+        <li>
+          <a href={person.linkedin} rel="me"><Icon name="linkedin" size="1.125em" />LinkedIn</a>
+        </li>
+        <li>
+          <a href={person.github} rel="me"><Icon name="github" size="1.125em" />GitHub</a>
+        </li>
+      </ul>
+      <p class="contact__where">{t("footer.location")}</p>
+    </section>
+
+    <section class="contact__form" aria-labelledby="form-title">
+      <h2 id="form-title">{t("contact.formTitle")}</h2>
+      <ContactForm client:visible formId={person.formspreeId} strings={strings} labelledBy="form-title" />
+    </section>
+  </div>
+</PageLayout>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+  h2 {
+    margin-bottom: var(--space-5);
+    font-size: var(--text-xl);
+  }
+  ul {
+    display: grid;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--target-min);
+    font-size: var(--text-lg);
+    overflow-wrap: anywhere;
+  }
+  .contact__where {
+    margin-top: var(--space-4);
+    color: var(--color-text-muted);
+  }
+  @media (width >= 64rem) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    }
+  }
+</style>

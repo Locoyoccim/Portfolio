@@ -1,9 +1,13 @@
-/** Verified public profile data, reused by JSON-LD and (later) contact links. */
+/** Verified public profile data, shared by JSON-LD, footer and contact page. */
 export const person = {
   name: "Carlos Antonio Hernández Robles",
+  shortName: "Carlos Hernández",
   jobTitle: "Product Engineer",
+  email: "carlos_360@outlook.es",
   github: "https://github.com/Locoyoccim",
   linkedin: "https://www.linkedin.com/in/carlos-antonio-hernandez-robles-1990021a4/",
+  /** Formspree form id; public by design (it is in the form action). */
+  formspreeId: "xpzveawr",
 };
 
 export function personJsonLd(url: string) {

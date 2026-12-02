@@ -46,3 +46,6 @@ export function useTranslations(locale: Locale) {
 export function otherLocale(locale: Locale): Locale {
   return locale === "es" ? "en" : "es";
 }
+
+/** Pages in the main navigation, in order. */
+export const navRoutes = ["projects", "experience", "about", "contact"] as const satisfies readonly RouteKey[];

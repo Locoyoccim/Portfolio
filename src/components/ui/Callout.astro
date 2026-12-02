@@ -1,0 +1,29 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<aside class="callout">
+  <p class="callout__title">{title}</p>
+  <div class="callout__body"><slot /></div>
+</aside>
+
+<style>
+  .callout {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-2);
+  }
+  .callout__title {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  .callout__body {
+    color: var(--color-text-muted);
+  }
+</style>

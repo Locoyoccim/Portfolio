@@ -1,0 +1,90 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "./Icon.astro";
+import type { IconName } from "./icons";
+
+type Variant = "primary" | "secondary" | "quiet";
+
+type Props = {
+  variant?: Variant;
+  icon?: IconName;
+  iconAfter?: IconName;
+  class?: string;
+} & (
+  | ({ href: string } & Omit<HTMLAttributes<"a">, "href">)
+  | ({ href?: undefined } & HTMLAttributes<"button">)
+);
+
+const { variant = "primary", icon, iconAfter, class: className, href, ...rest } = Astro.props;
+const Tag = href ? "a" : "button";
+const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?? "button");
+---
+
+<Tag
+  class:list={["button", `button--${variant}`, className]}
+  href={href}
+  {...rest}
+  type={buttonType}
+>
+  {icon && <Icon name={icon} />}
+  <span><slot /></span>
+  {iconAfter && <Icon name={iconAfter} class="button__after" />}
+</Tag>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--target-min);
+    padding: var(--space-2) var(--space-5);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+  .button--primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .button--secondary {
+    background: transparent;
+    border-color: var(--color-border-control);
+    color: var(--color-text);
+  }
+  .button--quiet {
+    padding-inline: var(--space-3);
+    background: transparent;
+    color: var(--color-accent);
+  }
+  .button[disabled],
+  .button[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  @media (hover: hover) {
+    .button--primary:not([disabled]):hover {
+      background: var(--color-text);
+      color: var(--color-bg);
+    }
+    .button--secondary:not([disabled]):hover,
+    .button--quiet:not([disabled]):hover {
+      background: var(--color-surface-2);
+    }
+    .button:hover :global(.button__after) {
+      transform: translateX(2px);
+    }
+  }
+  .button :global(.button__after) {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+</style>
