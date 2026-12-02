@@ -124,6 +124,7 @@ Ratios are against the background unless noted in `semantic.css`. In dark, the d
 - **Contact form**: email and message required; phone/WhatsApp and business optional. Inline errors tied with `aria-describedby`, a live region for success, a summary for network failure.
 - **Footer**: cement/gunmetal band with the full name, role and place (the place never splits), contact links (email, WhatsApp, GitHub, LinkedIn), the main nav (two columns under 48rem) and a bottom row with © and the language switch.
 - **About**: lead (role, place, hospitality years), then the story, without a facts card that repeats them; stack and education below.
+- **Favicon** (`public/favicon.svg`, `favicon.ico` 16+32, `favicon-32.png`): "CH" in porcelain on a graphite tile over a copper dimension line with end ticks, drawn on the 32px grid so strokes land on whole pixels.
 - **404**: bilingual, links to both case studies, Projects and Experience; no CTA.
 
 ## 6. Motion
