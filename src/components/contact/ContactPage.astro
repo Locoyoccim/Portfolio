@@ -42,6 +42,9 @@ const strings = {
           <a href={`mailto:${person.email}`}><Icon name="mail" size="1.125em" />{person.email}</a>
         </li>
         <li>
+          <a href={`tel:${person.phone.tel}`}><Icon name="phone" size="1.125em" />{person.phone.display}</a>
+        </li>
+        <li>
           <a href={person.linkedin} rel="me"><Icon name="linkedin" size="1.125em" />LinkedIn</a>
         </li>
         <li>
@@ -49,6 +52,9 @@ const strings = {
         </li>
       </ul>
       <p class="contact__where">{t("footer.location")}</p>
+      <p class="contact__cv">
+        <a href={person.cv} download><Icon name="resume" size="1.125em" />{t("about.cv")}</a>
+      </p>
     </section>
 
     <section class="contact__form" aria-labelledby="form-title">
@@ -74,13 +80,17 @@ const strings = {
     padding: 0;
     list-style: none;
   }
-  li a {
+  li a,
+  .contact__cv a {
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
     min-height: var(--target-min);
     font-size: var(--text-lg);
     overflow-wrap: anywhere;
+  }
+  .contact__cv {
+    margin-top: var(--space-4);
   }
   .contact__where {
     margin-top: var(--space-4);

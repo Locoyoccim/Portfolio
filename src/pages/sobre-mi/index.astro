@@ -1,14 +1,5 @@
 ---
-// Shell: content arrives in phases 4 and 6, after the phase 1 inventory.
-import PageLayout from "../../layouts/PageLayout.astro";
-import { useTranslations } from "../../i18n/utils";
-
-const t = useTranslations("es");
+import AboutPage from "../../components/profile/AboutPage.astro";
 ---
 
-<PageLayout
-  locale="es"
-  page={{ route: "about" }}
-  heading={t("about.title")}
-  description={t("home.description")}
-/>
+<AboutPage locale="es" />
