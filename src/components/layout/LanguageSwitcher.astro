@@ -17,7 +17,8 @@ const t = useTranslations(locale);
   hreflang={localeTag[target].hreflang}
   lang={localeTag[target].lang}
 >
-  {t("lang.switch")}
+  <span class="lang-switch__long">{t("lang.switch")}</span>
+  <span class="lang-switch__short" aria-hidden="true">{target.toUpperCase()}</span>
 </a>
 
 <style>
@@ -34,6 +35,23 @@ const t = useTranslations(locale);
     font-weight: 600;
     text-decoration: none;
     transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  /* Under 24rem the full name pushes the header onto two rows; show the code and keep the name for screen readers. */
+  .lang-switch__short {
+    display: none;
+  }
+  @media (width < 24rem) {
+    .lang-switch__short {
+      display: inline;
+    }
+    .lang-switch__long {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
   }
   @media (hover: hover) {
     .lang-switch:hover {

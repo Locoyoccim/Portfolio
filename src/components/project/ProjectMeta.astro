@@ -89,7 +89,7 @@ const period = formatPeriod(p.period, locale, t("meta.present"));
   }
   .meta__row {
     display: grid;
-    grid-template-columns: 6rem 1fr;
+    grid-template-columns: minmax(0, 6rem) minmax(0, 1fr);
     gap: var(--space-4);
     padding-block: var(--space-3);
     border-bottom: 1px solid var(--color-border);
@@ -117,7 +117,7 @@ const period = formatPeriod(p.period, locale, t("meta.present"));
   }
   @media (width >= 30rem) {
     .meta__row {
-      grid-template-columns: 7.5rem 1fr;
+      grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr);
     }
   }
   .meta--compact .meta__row {

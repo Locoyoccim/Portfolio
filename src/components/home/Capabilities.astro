@@ -109,10 +109,12 @@ const items = [
     font-size: var(--text-sm);
     font-weight: 500;
   }
+  /* 44px tap target like the rest of the site; negative margins keep the row's visual rhythm. */
   .cap__proof a {
     display: inline-flex;
     align-items: center;
-    min-height: 1.5rem;
+    min-height: var(--target-min);
+    margin-block: calc((1.9em - var(--target-min)) / 2);
   }
   @media (width >= 48rem) {
     .caps {

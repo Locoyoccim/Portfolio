@@ -48,18 +48,26 @@ const t = useTranslations(locale);
 </header>
 
 <style>
+  /*
+   * Sticky only when the screen is tall enough in rem. With a large system font (or a landscape
+   * phone) 30rem exceeds the viewport height, the header scrolls away, and it cannot cover a third
+   * of the screen when its controls wrap.
+   */
   .site-header {
-    position: sticky;
+    position: relative;
     top: 0;
     z-index: 10;
     background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
   }
+  /* With large text the tools wrap under the name instead of pushing the page sideways (WCAG 1.4.4 / 1.4.10). */
   .site-header__bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-2) var(--space-4);
     min-height: 4rem;
+    padding-block: var(--space-2);
   }
   .brand {
     display: inline-flex;
@@ -71,12 +79,21 @@ const t = useTranslations(locale);
     font-weight: 600;
     letter-spacing: var(--tracking-heading);
     text-decoration: none;
-    white-space: nowrap;
   }
   .site-header__tools {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2);
+  }
+  /* 320px phones: name + three 44px controls fit on one row only with tighter gaps. */
+  @media (width < 24rem) {
+    .site-header__bar {
+      column-gap: var(--space-2);
+    }
+    .site-header__tools {
+      gap: var(--space-1);
+    }
   }
   .menu-button {
     display: inline-grid;
@@ -114,6 +131,11 @@ const t = useTranslations(locale);
 
   .site-header {
     view-transition-name: site-header;
+  }
+  @media (height >= 30rem) {
+    .site-header {
+      position: sticky;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     .mobile-menu:not([hidden]) {

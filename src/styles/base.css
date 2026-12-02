@@ -29,6 +29,12 @@ body {
   line-height: var(--leading-body);
   caret-color: var(--color-accent);
   -webkit-font-smoothing: antialiased;
+  /*
+   * A word only breaks when it cannot fit its line on its own. At 200% text a heading like
+   * "Experiencia" is wider than a phone; without this it widens its grid column and the page
+   * scrolls sideways (WCAG 1.4.4 / 1.4.10). At normal sizes nothing changes.
+   */
+  overflow-wrap: anywhere;
 }
 
 h1,
