@@ -8,7 +8,8 @@
  * Motion (CSS only, skipped under prefers-reduced-motion): lines draw in, then a request
  * packet travels Interface → Caddy → API → PostgreSQL and the NOTIFY comes back to the
  * interface; the print agent polls every ~2 s; faint dots keep every line alive.
- * Two layouts share the data: a wide one and a narrow one so text stays ~1:1 on phones.
+ * Two layouts share the data: a wide one and a narrow one so text stays ~1:1 on phones. The narrow
+ * one drops the detail lines inside each box, so the hero ends before the products on a phone.
  */
 import type { Locale } from "../../i18n/ui";
 
@@ -36,7 +37,7 @@ const nodes: Node[] = [
     sub: "React · TypeScript",
     items: [s("PWA", "PWA"), s("Cola sin conexión", "Offline queue")],
     wide: { x: 0, y: 40, w: 170, h: 100 },
-    narrow: { x: 0, y: 0, w: 140, h: 100 },
+    narrow: { x: 0, y: 0, w: 140, h: 56 },
   },
   {
     id: "agent",
@@ -44,7 +45,7 @@ const nodes: Node[] = [
     sub: "Windows · ESC/POS",
     items: [s("Imprime por red o USB", "Prints over LAN or USB")],
     wide: { x: 0, y: 250, w: 184, h: 82 },
-    narrow: { x: 152, y: 0, w: 188, h: 100 },
+    narrow: { x: 152, y: 0, w: 188, h: 56 },
   },
   {
     id: "caddy",
@@ -53,7 +54,7 @@ const nodes: Node[] = [
     items: [s("Única URL pública", "Only public URL")],
     key: true,
     wide: { x: 244, y: 56, w: 150, h: 82 },
-    narrow: { x: 80, y: 150, w: 180, h: 82 },
+    narrow: { x: 80, y: 106, w: 180, h: 56 },
   },
   {
     id: "api",
@@ -62,7 +63,7 @@ const nodes: Node[] = [
     items: [s("Permisos en el servidor", "Permissions on the server"), s("Llaves de idempotencia", "Idempotency keys")],
     key: true,
     wide: { x: 424, y: 48, w: 202, h: 100 },
-    narrow: { x: 16, y: 300, w: 308, h: 100 },
+    narrow: { x: 16, y: 214, w: 308, h: 56 },
   },
   {
     id: "db",
@@ -70,7 +71,7 @@ const nodes: Node[] = [
     sub: "LISTEN/NOTIFY",
     items: [s("Modelo relacional", "Relational model")],
     wide: { x: 424, y: 222, w: 202, h: 82 },
-    narrow: { x: 16, y: 450, w: 190, h: 82 },
+    narrow: { x: 16, y: 322, w: 190, h: 56 },
   },
   {
     id: "r2",
@@ -78,7 +79,7 @@ const nodes: Node[] = [
     sub: "Cloudflare R2",
     items: [],
     wide: { x: 244, y: 236, w: 130, h: 56 },
-    narrow: { x: 16, y: 588, w: 190, h: 56 },
+    narrow: { x: 16, y: 420, w: 190, h: 56 },
   },
 ];
 
@@ -94,11 +95,11 @@ type Edge = {
   split?: boolean;
 };
 const edges: Edge[] = [
-  { id: "ui-caddy", wide: "M170 90 H244", narrow: "M100 100 V150", label: s("HTTPS + SSE", "HTTPS + SSE"), lw: [207, 82], ln: [48, 128], split: true },
-  { id: "agent-caddy", wide: "M184 291 H214 V118 H244", narrow: "M240 100 V150", label: s("consulta ~2 s", "polls ~2 s"), lw: [214, 200], ln: [292, 128], dashed: true },
-  { id: "caddy-api", wide: "M394 97 H424", narrow: "M170 232 V300", label: s("/api", "/api"), lw: [409, 87], ln: [200, 270] },
-  { id: "api-db", wide: "M525 148 V222", narrow: "M111 400 V450", label: s("NOTIFY", "NOTIFY"), lw: [556, 190], ln: [145, 428] },
-  { id: "db-r2", wide: "M424 263 H374", narrow: "M111 532 V588", label: s("respaldo", "backup"), lw: [399, 252], ln: [145, 564], dashed: true },
+  { id: "ui-caddy", wide: "M170 90 H244", narrow: "M100 56 V106", label: s("HTTPS + SSE", "HTTPS + SSE"), lw: [207, 82], ln: [48, 86], split: true },
+  { id: "agent-caddy", wide: "M184 291 H214 V118 H244", narrow: "M240 56 V106", label: s("consulta ~2 s", "polls ~2 s"), lw: [214, 200], ln: [292, 86], dashed: true },
+  { id: "caddy-api", wide: "M394 97 H424", narrow: "M170 162 V214", label: s("/api", "/api"), lw: [409, 87], ln: [196, 179] },
+  { id: "api-db", wide: "M525 148 V222", narrow: "M111 270 V322", label: s("NOTIFY", "NOTIFY"), lw: [556, 190], ln: [145, 300] },
+  { id: "db-r2", wide: "M424 263 H374", narrow: "M111 378 V420", label: s("respaldo", "backup"), lw: [399, 252], ln: [145, 403], dashed: true },
 ];
 const edge = (id: string) => edges.find((e) => e.id === id)!;
 
@@ -115,7 +116,7 @@ const story: { id: string; back?: boolean }[] = [
 
 const layouts = [
   { name: "wide", w: 640, h: 420, band: 386 },
-  { name: "narrow", w: 340, h: 700, band: 684 },
+  { name: "narrow", w: 340, h: 524, band: 510 },
 ] as const;
 
 const title = s(
@@ -123,8 +124,8 @@ const title = s(
   "System blueprint: interface and print agent talk to Caddy; Caddy forwards to a private API with PostgreSQL; changes come back in real time over LISTEN/NOTIFY and SSE; backups go to Cloudflare R2.",
 );
 const band = {
-  wide: s("Pruebas · 767 unitarias · 53 specs E2E con Playwright", "Tests · 767 unit · 53 Playwright E2E specs"),
-  narrow: s("767 pruebas unitarias · 53 E2E", "767 unit tests · 53 E2E"),
+  wide: s("Pruebas · más de 760 unitarias · 53 specs E2E con Playwright", "Tests · 760+ unit · 53 Playwright E2E specs"),
+  narrow: s("Más de 760 pruebas unitarias · 53 E2E", "760+ unit tests · 53 E2E"),
 };
 const group = s("Red privada · Docker", "Private network · Docker");
 ---
@@ -192,7 +193,7 @@ const group = s("Red privada · Docker", "Private network · Docker");
                 <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="6" class:list={["bp__box", { "bp__box--key": n.key }]} />
                 <text x={b.x + 14} y={b.y + 24} class="bp__title">{n.title[locale]}</text>
                 <text x={b.x + 14} y={b.y + 42} class="bp__sub">{n.sub}</text>
-                {n.items.map((it, j) => (
+                {L.name === "wide" && n.items.map((it, j) => (
                   <text x={b.x + 14} y={b.y + 64 + j * 18} class="bp__item">
                     <tspan class="bp__dash">— </tspan>
                     {it[locale]}

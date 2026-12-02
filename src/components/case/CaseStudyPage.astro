@@ -79,7 +79,7 @@ const [hero, ...shots] = p.media;
         <ProjectMeta project={p} locale={locale} showPrivate />
       </div>
       <div class="case__hero">
-        <Figure src={hero.src} alt={hero.alt[locale]} caption={t("projects.demoNote")} sizes="(min-width: 75rem) 75rem, 100vw" priority />
+        <Figure src={hero.src} narrow={hero.narrow} alt={hero.alt[locale]} caption={t("projects.demoNote")} sizes="(min-width: 75rem) 75rem, 100vw" priority />
       </div>
     </header>
 

@@ -15,6 +15,7 @@ import preveCotizacionesRecorte from "../assets/projects/preveapp/cotizaciones-r
 import nexoFinanzasRecorte from "../assets/projects/nexomesa/finanzas-resumen-recorte.webp";
 import nexoMesasRecorte from "../assets/projects/nexomesa/mesas-recorte.webp";
 import nexoRecetasRecorte from "../assets/projects/nexomesa/recetas-costo-recorte.webp";
+import nexoFinanzasMovil from "../assets/projects/nexomesa/movil-finanzas-recorte.webp";
 import webAroma from "../assets/projects/web/cafe-aroma.webp";
 import webNexo from "../assets/projects/web/nexomesa-landing.webp";
 import webPrevencion from "../assets/projects/web/prevencion-360.webp";
@@ -30,6 +31,8 @@ export interface Media {
    * show everything the alt text describes.
    */
   crop?: ImageMetadata;
+  /** The same screen captured on a phone (from capturas/), shown under 48rem. Same alt rule as crop. */
+  narrow?: ImageMetadata;
   alt: L10n;
   kind: "screenshot" | "diagram";
   /** Demo or public data only. A false value fails the build. */
@@ -146,6 +149,7 @@ const projects: Project[] = [
       {
         src: nexoFinanzas,
         crop: nexoFinanzasRecorte,
+        narrow: nexoFinanzasMovil,
         kind: "screenshot",
         sanitized: true,
         alt: {

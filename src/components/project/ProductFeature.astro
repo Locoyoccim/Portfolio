@@ -22,7 +22,7 @@ const href = localePath({ route: "projects", slug: p.slug }, locale);
 
 <article class:list={["feature", { "feature--flip": flip }]} aria-labelledby={`feature-${p.slug}`}>
   <div class="feature__media">
-    <Figure src={shot.crop ?? shot.src} alt={shot.alt[locale]} sizes="(min-width: 64rem) 42rem, 100vw" />
+    <Figure src={shot.crop ?? shot.src} narrow={shot.narrow} alt={shot.alt[locale]} sizes="(min-width: 64rem) 42rem, 100vw" />
   </div>
   <div class="feature__body">
     <h3 id={`feature-${p.slug}`} class="feature__title">{p.title}</h3>

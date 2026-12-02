@@ -29,6 +29,17 @@ export interface Diagram {
   nodes: DiagramNode[];
   edges: DiagramEdge[];
   groups?: { label: L10n; x: number; y: number; w: number; h: number }[];
+  /**
+   * Vertical drawing for screens under 48rem: new positions for the same nodes and groups, and
+   * label offsets for edges keyed "from-to". Everything else comes from the wide drawing.
+   */
+  narrow?: {
+    width: number;
+    height: number;
+    nodes: Record<string, { x: number; y: number; w: number; h: number }>;
+    groups?: { x: number; y: number; w: number; h: number }[];
+    edges?: Record<string, { dx?: number; dy?: number }>;
+  };
 }
 
 export interface CaseStudy {
@@ -154,6 +165,32 @@ const nexomesa: CaseStudy = {
         { from: "agent", to: "caddy", label: s("consulta cada ~2 s", "polls every ~2 s"), dx: -6, dy: -10 },
         { from: "agent", to: "printer", label: s("ESC/POS", "ESC/POS"), dx: 36, dy: 4 },
       ],
+      narrow: {
+        width: 392,
+        height: 666,
+        groups: [{ x: 1, y: 96, w: 390, h: 352 }],
+        nodes: {
+          browser: { x: 10, y: 0, w: 170, h: 56 },
+          mail: { x: 214, y: 0, w: 166, h: 56 },
+          caddy: { x: 10, y: 136, w: 170, h: 56 },
+          api: { x: 214, y: 136, w: 166, h: 56 },
+          db: { x: 209, y: 248, w: 176, h: 56 },
+          cron: { x: 214, y: 360, w: 166, h: 56 },
+          agent: { x: 10, y: 490, w: 170, h: 56 },
+          r2: { x: 214, y: 490, w: 166, h: 56 },
+          printer: { x: 10, y: 606, w: 170, h: 56 },
+        },
+        edges: {
+          "browser-caddy": { dx: 52, dy: -10 },
+          "caddy-api": { dy: -8 },
+          "api-db": { dx: 24, dy: 4 },
+          "api-mail": { dx: 32, dy: -6 },
+          "cron-db": { dx: 36, dy: 4 },
+          "cron-r2": { dx: 28, dy: 4 },
+          "agent-caddy": { dy: 4 },
+          "agent-printer": { dx: 36, dy: 4 },
+        },
+      },
     },
     notes: [
       s(
@@ -362,6 +399,27 @@ const preveapp: CaseStudy = {
         { from: "api", to: "mail", label: s("HTTPS", "HTTPS"), dx: -10, dy: 26 },
         { from: "jobs", to: "db", label: s("vencer y entregar", "expire and deliver"), dx: 58, dy: 4 },
       ],
+      narrow: {
+        width: 392,
+        height: 578,
+        nodes: {
+          pwa: { x: 2, y: 0, w: 178, h: 56 },
+          customer: { x: 212, y: 0, w: 178, h: 56 },
+          api: { x: 96, y: 130, w: 200, h: 56 },
+          storage: { x: 2, y: 260, w: 178, h: 56 },
+          mail: { x: 212, y: 260, w: 178, h: 56 },
+          db: { x: 96, y: 390, w: 200, h: 56 },
+          jobs: { x: 96, y: 520, w: 200, h: 56 },
+        },
+        edges: {
+          "pwa-api": { dx: -18, dy: 0 },
+          "customer-api": { dx: 20, dy: 0 },
+          "api-db": { dy: 4 },
+          "api-storage": { dx: -16, dy: 0 },
+          "api-mail": { dx: 16, dy: 0 },
+          "jobs-db": { dy: 4 },
+        },
+      },
     },
     notes: [
       s(

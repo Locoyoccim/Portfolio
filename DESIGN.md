@@ -118,7 +118,8 @@ Ratios are against the background unless noted in `semantic.css`. In dark, the d
 - **ProductFeature / WebExperienceCard**: screenshot, title, tagline, status and stack only. The full facts table lives on the Projects page and in the case study header.
 - **ProjectMeta**: a definition list (status, role, client, period, stack, infrastructure). Infrastructure (Docker, Caddy, Netlify) is kept apart from the application stack.
 - **OwnerBand**: full-width cement band on Home for restaurant owners, with a link to nexomesa.app and a WhatsApp button.
-- **Case study**: two-column header on wide screens (title left, facts right), sticky table of contents that marks the current section, readable architecture diagram with a scroll hint on narrow screens.
+- **Case study**: two-column header on wide screens (title left, facts right), sticky table of contents that marks the current section, architecture diagram drawn twice: wide, and a vertical layout under 48rem (`narrow` in `case-studies.ts`), so it never scrolls sideways on a phone.
+- **Figure**: every screenshot opens the full-size capture in a new tab ("Ampliar ↗" shows under 64rem). A `narrow` capture (same screen taken on a phone) replaces the desktop one under 48rem; never stand in a different screen.
 - **ContactCta**: one card per page, with a question written for that page (Experience asks whether you are hiring; a case study offers more detail).
 - **Contact form**: email and message required; phone/WhatsApp and business optional. Inline errors tied with `aria-describedby`, a live region for success, a summary for network failure.
 - **Footer**: cement/gunmetal band with the full name, role and place (the place never splits), contact links (email, WhatsApp, GitHub, LinkedIn), the main nav (two columns under 48rem) and a bottom row with © and the language switch.

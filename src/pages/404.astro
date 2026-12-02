@@ -14,10 +14,10 @@ const links = (locale: Locale) => [
 ];
 ---
 
-<BaseLayout locale="es" title={`404 · ${es("404.title")}`} description={es("404.body")}>
+<BaseLayout locale="es" title={`404 · ${es("404.title")} · ${en("404.title")}`} description={es("404.body")}>
   <section class="not-found container" aria-labelledby="nf-title">
     <p class="not-found__code" aria-hidden="true">404</p>
-    <h1 id="nf-title">{es("404.title")}</h1>
+    <h1 id="nf-title">{es("404.title")} <span class="not-found__alt" lang="en">· {en("404.title")}</span></h1>
     <div class="not-found__cols">
       <div>
         <p>{es("404.body")} <a href={localePath({ route: "home" }, "es")}>{es("404.home")}</a></p>
@@ -48,6 +48,10 @@ const links = (locale: Locale) => [
   }
   h1 {
     font-size: var(--text-3xl);
+  }
+  /* The English half of the bilingual heading reads second, in the muted voice. */
+  .not-found__alt {
+    color: var(--color-text-muted);
   }
   .not-found__cols {
     display: grid;

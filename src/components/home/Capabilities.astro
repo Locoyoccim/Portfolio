@@ -18,8 +18,7 @@ const items = [
       es: "58 modelos y 208 endpoints con permisos por acción revisados en el servidor, no solo escondidos en la pantalla.",
       en: "58 models and 208 endpoints with per-action permissions enforced on the server, not just hidden in the UI.",
     },
-    proof: "preveapp",
-    label: "PreveApp",
+    proof: [{ slug: "preveapp", label: "PreveApp" }],
   },
   {
     title: { es: "Pantallas para operar", en: "Screens for daily operations" },
@@ -27,8 +26,7 @@ const items = [
       es: "Mesas, comandas en tiempo real, corte de caja y finanzas pensadas para quien cobra, cocina o administra.",
       en: "Tables, real-time kitchen orders, cash counts and finance built for whoever charges, cooks or runs the place.",
     },
-    proof: "nexomesa",
-    label: "NexoMesa",
+    proof: [{ slug: "nexomesa", label: "NexoMesa" }],
   },
   {
     title: { es: "Fallas previstas", en: "Designed for failure" },
@@ -36,8 +34,10 @@ const items = [
       es: "Cobros idempotentes y una cola sin conexión para que un doble clic o una caída de red no dupliquen ni pierdan nada.",
       en: "Idempotent payments and an offline queue so a double click or a dropped connection neither duplicates nor loses anything.",
     },
-    proof: "nexomesa",
-    label: "NexoMesa · PreveApp",
+    proof: [
+      { slug: "nexomesa", label: "NexoMesa" },
+      { slug: "preveapp", label: "PreveApp" },
+    ],
   },
   {
     title: { es: "Pruebas y entrega", en: "Testing and delivery" },
@@ -45,8 +45,7 @@ const items = [
       es: "CI con pruebas unitarias, E2E contra una base de datos real y escaneo de secretos; despliegue con Docker y Caddy.",
       en: "CI with unit tests, E2E against a real database and secret scanning; deployment with Docker and Caddy.",
     },
-    proof: "nexomesa",
-    label: "NexoMesa",
+    proof: [{ slug: "nexomesa", label: "NexoMesa" }],
   },
 ];
 ---
@@ -63,7 +62,12 @@ const items = [
           <p class="cap__body">{item.body[locale]}</p>
           <p class="cap__proof">
             <span class="visually-hidden">{t("cap.proof")}: </span>
-            <a href={`${projectsPath}#${item.proof}`}>{item.label}</a>
+            {item.proof.map((p, j) => (
+              <>
+                {j > 0 && <span aria-hidden="true"> · </span>}
+                <a href={`${projectsPath}#${p.slug}`}>{p.label}</a>
+              </>
+            ))}
           </p>
         </li>
       ))
