@@ -83,11 +83,11 @@ export const story: L10n[] = [
     "I build software for businesses that run every day: the interface, the server and the database. Today that means two products, NexoMesa and PreveApp, and four websites in production.",
   ),
   s(
-    "Antes de programar trabajé más de cinco años en hostelería: recepción de hotel y, después, coordinación de banquetes y restaurantes. Ahí aprendí a sostener un servicio en marcha, con gente y plazos reales de por medio, también cuando algo falla.",
-    "Before writing code I worked more than five years in hospitality: hotel front desk, then banquet and restaurant coordination. That is where I learned to keep a service running with real people and real deadlines, including when something breaks.",
+    "Antes de programar trabajé en hostelería: recepción de hotel y, después, coordinación de banquetes y restaurantes. Ahí aprendí a sostener un servicio en marcha, con gente y plazos reales de por medio, también cuando algo falla.",
+    "Before writing code I worked in hospitality: hotel front desk, then banquet and restaurant coordination. That is where I learned to keep a service running with real people and real deadlines, including when something breaks.",
   ),
   s(
-    "Hoy construyo para ese mismo tipo de negocio: restaurantes, cafeterías y un taller de servicio. Vivo en Tequila, Jalisco.",
-    "Today I build for that same kind of business: restaurants, cafés and a service shop. I live in Tequila, Jalisco.",
+    "Hoy construyo para ese mismo tipo de negocio: restaurantes, cafeterías y un taller de servicio.",
+    "Today I build for that same kind of business: restaurants, cafés and a service shop.",
   ),
 ];

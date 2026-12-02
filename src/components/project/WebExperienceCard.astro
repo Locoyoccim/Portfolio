@@ -25,7 +25,8 @@ const related = p.relatedProduct ? getProject(p.relatedProduct) : undefined;
     <Heading id={`web-${p.slug}`} class="web__title">{p.title}</Heading>
     <p class="web__tagline">{p.tagline[locale]}</p>
     {detailed && <p class="web__desc">{p.problem[locale]}</p>}
-    <ProjectMeta project={p} locale={locale} full={false} />
+    {/* The section lead says they are all live; a card shows status only when it differs. */}
+    <ProjectMeta project={p} locale={locale} full={false} showStatus={p.stage !== "deployed"} />
     <ul class="web__links" role="list">
       {
         p.live && (

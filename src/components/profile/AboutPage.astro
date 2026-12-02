@@ -2,7 +2,6 @@
 import PageLayout from "../../layouts/PageLayout.astro";
 import type { Locale } from "../../i18n/ui";
 import { localePath, useTranslations } from "../../i18n/utils";
-import { person } from "../../lib/person";
 import { products } from "../../content/projects";
 import { education, story } from "../../content/profile";
 import Section from "../ui/Section.astro";
@@ -21,24 +20,13 @@ const stack = [...new Set(products.flatMap((p) => [...p.stack, ...(p.infra ?? []
 
 <PageLayout locale={locale} page={{ route: "about" }} heading={t("about.title")} lead={t("about.lead")} description={t("about.description")}>
   <div class="about container">
+    <!-- Role and place are in the lead above; the story does not repeat them in a facts card. -->
     <div class="about__story">
       {story.map((para) => <p>{para[locale]}</p>)}
     </div>
-    <aside class="about__card" aria-label={t("about.facts")}>
-      <dl>
-        <div>
-          <dt>{t("about.role")}</dt>
-          <dd>{person.jobTitle}</dd>
-        </div>
-        <div>
-          <dt>{t("about.base")}</dt>
-          <dd>{t("footer.location")}</dd>
-        </div>
-      </dl>
-      <div class="about__actions">
-        <Button href={localePath({ route: "experience" }, locale)} variant="quiet" iconAfter="arrowRight">{t("experience.title")}</Button>
-      </div>
-    </aside>
+    <div class="about__actions">
+      <Button href={localePath({ route: "experience" }, locale)} variant="quiet" iconAfter="arrowRight">{t("experience.title")}</Button>
+    </div>
   </div>
 
   <Section id="stack" title={t("about.stack")} lead={t("about.stackLead")}>
@@ -73,7 +61,7 @@ const stack = [...new Set(products.flatMap((p) => [...p.stack, ...(p.infra ?? []
 <style>
   .about {
     display: grid;
-    gap: var(--space-7);
+    gap: var(--space-5);
     padding-bottom: var(--space-6);
   }
   .about__story {
@@ -82,28 +70,9 @@ const stack = [...new Set(products.flatMap((p) => [...p.stack, ...(p.infra ?? []
     max-width: var(--measure);
     font-size: var(--text-lg);
   }
-  .about__card {
-    display: grid;
-    gap: var(--space-5);
-    align-content: start;
-    padding: var(--space-5);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-  }
-  dl {
-    display: grid;
-    gap: var(--space-4);
-  }
-  dt {
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-  }
-  dd {
-    font-family: var(--font-display);
-    font-weight: 600;
-  }
+  /* The quiet button's padding pulled out so its label lines up with the text. */
   .about__actions {
+    margin-inline-start: calc(-1 * var(--space-3));
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
@@ -134,10 +103,6 @@ const stack = [...new Set(products.flatMap((p) => [...p.stack, ...(p.infra ?? []
     color: var(--color-text-muted);
   }
   @media (width >= 64rem) {
-    .about {
-      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-      align-items: start;
-    }
     .edu {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

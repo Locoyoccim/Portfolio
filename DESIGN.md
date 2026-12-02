@@ -115,7 +115,7 @@ Ratios are against the background unless noted in `semantic.css`. In dark, the d
 - **Blueprint language** (site-wide, from the hero): section heads carry a full-width dimension line with end ticks and a mono index (01, 02…); screenshot frames, the contact card and callouts carry copper registration marks on two corners; in interactive cards the marks close into a full copper frame on hover or focus.
 - **Buttons**: primary fills with graphite from the left; secondary gets its border drawn clockwise in copper; quiet grows an underline from the left. The main hero CTA (`signal`) also runs a dot along its bottom edge on hover. Keyboard focus shows the same state as hover; pointer hover only applies on devices that can hover, so a tap never leaves a button stuck.
 - **Navbar**: links and the language switch draw a 2px copper line under the label from the left on hover or focus (the current page keeps it drawn) and turn copper; the theme toggle and menu button frames turn copper, and the theme icon turns a little (moon tilts, sun spins). No background fills.
-- **ProductFeature / WebExperienceCard**: screenshot, title, tagline, status and stack only. The full facts table lives on the Projects page and in the case study header.
+- **ProductFeature / WebExperienceCard**: screenshot, title, tagline, status and stack only. Website cards drop the status when it is "in production", since the section lead already says so. The full facts table lives on the Projects page and in the case study header.
 - **ProjectMeta**: a definition list (status, role, client, period, stack, infrastructure). Infrastructure (Docker, Caddy, Netlify) is kept apart from the application stack.
 - **OwnerBand**: full-width cement band on Home for restaurant owners, with a link to nexomesa.app and a WhatsApp button.
 - **Case study**: two-column header on wide screens (title left, facts right), sticky table of contents that marks the current section, architecture diagram drawn twice: wide, and a vertical layout under 48rem (`narrow` in `case-studies.ts`), so it never scrolls sideways on a phone.
@@ -123,6 +123,7 @@ Ratios are against the background unless noted in `semantic.css`. In dark, the d
 - **ContactCta**: one card per page, with a question written for that page (Experience asks whether you are hiring; a case study offers more detail).
 - **Contact form**: email and message required; phone/WhatsApp and business optional. Inline errors tied with `aria-describedby`, a live region for success, a summary for network failure.
 - **Footer**: cement/gunmetal band with the full name, role and place (the place never splits), contact links (email, WhatsApp, GitHub, LinkedIn), the main nav (two columns under 48rem) and a bottom row with © and the language switch.
+- **About**: lead (role, place, hospitality years), then the story, without a facts card that repeats them; stack and education below.
 - **404**: bilingual, links to both case studies, Projects and Experience; no CTA.
 
 ## 6. Motion

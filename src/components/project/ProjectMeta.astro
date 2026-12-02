@@ -13,19 +13,25 @@ interface Props {
   full?: boolean;
   /** The private-code note is said once per page (Projects lead, case header), not on every card. */
   showPrivate?: boolean;
+  /** Off where the section already says the status for every item (the websites list). */
+  showStatus?: boolean;
 }
-const { project: p, locale, full = true, showPrivate = false } = Astro.props;
+const { project: p, locale, full = true, showPrivate = false, showStatus = true } = Astro.props;
 const t = useTranslations(locale);
 ---
 
 <dl data-line="top" class:list={["meta", { "meta--compact": !full }]}>
-  <div data-line="bottom" class="meta__row">
-    <dt>{t("meta.status")}</dt>
-    <dd class="meta__badges">
-      <StatusBadge status={p.stage} locale={locale} />
-      {showPrivate && p.code.visibility === "private" && <StatusBadge status="private-code" locale={locale} />}
-    </dd>
-  </div>
+  {
+    showStatus && (
+      <div data-line="bottom" class="meta__row">
+        <dt>{t("meta.status")}</dt>
+        <dd class="meta__badges">
+          <StatusBadge status={p.stage} locale={locale} />
+          {showPrivate && p.code.visibility === "private" && <StatusBadge status="private-code" locale={locale} />}
+        </dd>
+      </div>
+    )
+  }
   {
     full && (
       <div data-line="bottom" class="meta__row">
