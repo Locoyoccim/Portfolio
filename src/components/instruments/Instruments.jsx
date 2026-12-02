@@ -1,5 +1,5 @@
 import "/src/components/instruments/instruments.css";
-import { PROJECTS, LIVE_COUNT } from "../data/projects.js";
+import { PROJECTS, LIVE_COUNT, PUBLIC_CODE_COUNT } from "../data/projects.js";
 
 // Each instrument owns exactly one true reading. Nothing here is a metric:
 // the six-pack reports state and orientation, the way a real panel does.
@@ -229,14 +229,14 @@ const SIX_PACK = [
     tone: LIVE_COUNT === PROJECTS.length ? "live" : "caution",
     detail:
       LIVE_COUNT === PROJECTS.length
-        ? "Las tres aplicaciones responden en producción."
-        : `De ${PROJECTS.length} aplicaciones, ${LIVE_COUNT} responden ahora mismo. Las demás están fuera de servicio; su código sigue disponible.`,
+        ? "Todas las aplicaciones responden en línea."
+        : `De ${PROJECTS.length} aplicaciones, ${LIVE_COUNT} ${LIVE_COUNT === 1 ? "responde" : "responden"} ahora mismo. Las demás están fuera de servicio.`,
   },
   {
     label: "Código",
-    reading: "PÚBLICO",
+    reading: `${PUBLIC_CODE_COUNT}/${PROJECTS.length} PÚBLICO`,
     Face: CodeFace,
-    detail: "Los repositorios de los tres proyectos son públicos y se pueden revisar.",
+    detail: `De ${PROJECTS.length} proyectos, ${PUBLIC_CODE_COUNT} tienen el repositorio público y se pueden revisar.`,
   },
   {
     label: "Rumbo",

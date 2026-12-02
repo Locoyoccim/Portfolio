@@ -42,6 +42,12 @@ function ProjectArticle({
             <dt>Stack</dt>
             <dd>{skills.join(" · ")}</dd>
           </div>
+          {!githubLink && (
+            <div>
+              <dt>Código</dt>
+              <dd>No disponible públicamente</dd>
+            </div>
+          )}
         </dl>
 
         <div className="bay_actions">
@@ -57,16 +63,18 @@ function ProjectArticle({
               Ver en vivo
             </a>
           )}
-          <a
-            className={`btn ${isLive ? "btn--secondary" : "btn--primary"}`}
-            href={githubLink}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Ver el código de ${projectName} en GitHub`}
-          >
-            <GithubIcon />
-            Código
-          </a>
+          {githubLink && (
+            <a
+              className={`btn ${isLive ? "btn--secondary" : "btn--primary"}`}
+              href={githubLink}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Ver el código de ${projectName} en GitHub`}
+            >
+              <GithubIcon />
+              Código
+            </a>
+          )}
         </div>
       </div>
     </article>

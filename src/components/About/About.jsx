@@ -1,6 +1,6 @@
 import "/src/components/About/about.css";
 import SixPack from "../instruments/Instruments.jsx";
-import { PROJECTS } from "../data/projects.js";
+import { PROJECTS, PUBLIC_CODE_COUNT } from "../data/projects.js";
 import { GithubIcon, LinkedinIcon, MailIcon, ResumeIcon } from "../icons/Icons.jsx";
 
 const FRONT = ["React", "TypeScript", "JavaScript", "HTML5", "CSS"];
@@ -46,7 +46,7 @@ function About() {
 
           <p className="hero_verify">
             <span className="verify_mark" aria-hidden="true" />
-            {PROJECTS.length} aplicaciones full-stack · Repositorios públicos
+            {PROJECTS.length} aplicaciones full-stack · {PUBLIC_CODE_COUNT} con código público
           </p>
 
           <div className="hero_links">

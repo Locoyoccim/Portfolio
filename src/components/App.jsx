@@ -4,7 +4,7 @@ import Navbar from "/src/components/navbar/Navbar.jsx";
 import ProjectArticle from "./ProjectArticle/ProjectArticle.jsx";
 import Experience from "/src/components/experience/Experience.jsx";
 import Footer from "/src/components/footer/Footer.jsx";
-import { PROJECTS, LIVE_COUNT } from "./data/projects.js";
+import { PROJECTS, LIVE_COUNT, PUBLIC_CODE_COUNT } from "./data/projects.js";
 
 function App() {
   return (
@@ -24,9 +24,9 @@ function App() {
               Proyectos
             </h2>
             <p className="section_lead">
-              {LIVE_COUNT === PROJECTS.length
-                ? "Tres aplicaciones desplegadas en producción. Cada una se puede abrir y revisar por dentro, y su código es público."
-                : "Tres aplicaciones full-stack, front y back construidos por mí. El código de las tres es público y se puede revisar; las demos desplegadas están fuera de servicio ahora mismo."}
+              {`${PROJECTS.length} aplicaciones full-stack, front y back construidos por mí. ` +
+                `${LIVE_COUNT} de ${PROJECTS.length} responde${LIVE_COUNT === 1 ? "" : "n"} en línea ahora mismo ` +
+                `y ${PUBLIC_CODE_COUNT} de ${PROJECTS.length} tiene${PUBLIC_CODE_COUNT === 1 ? "" : "n"} el código público.`}
             </p>
           </header>
 

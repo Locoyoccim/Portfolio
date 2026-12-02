@@ -91,7 +91,7 @@ function Footer() {
                 />
                 <ValidationError
                   className="form_error"
-                  prefix="Email"
+                  prefix="Correo:"
                   field="email"
                   errors={state.errors}
                 />
@@ -112,7 +112,7 @@ function Footer() {
                 />
                 <ValidationError
                   className="form_error"
-                  prefix="Message"
+                  prefix="Mensaje:"
                   field="message"
                   errors={state.errors}
                 />

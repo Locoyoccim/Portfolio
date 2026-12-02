@@ -47,6 +47,7 @@
   padding: 0.85rem 1.4rem;
   border-radius: var(--radius-plate);
   border: 1px solid var(--plate);
+  background: transparent;
   color: var(--lum);
   cursor: pointer;
   transition: background-color var(--dur-state) var(--ease-instrument),

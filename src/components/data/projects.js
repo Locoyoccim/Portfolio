@@ -4,14 +4,15 @@ import Users from "/Users.webp";
 
 // `status` is the panel's single source of truth for liveness. The Lit-Means-Live
 // rule means a green lamp is a claim, so it may only be set to "live" when the
-// deployment actually answers. Verified 2026-09-04: all three Railway hosts return
-// 404 from the edge router, so all three are "offline" until redeployed.
+// deployment actually answers. Verified 2026-12-01: GymApp answers 200; QuizForm and
+// Gestión de Usuarios return 404 from the edge router, so they stay "offline".
+// `githubLink: null` means the repository is not publicly reachable (404).
 export const PROJECTS = [
   {
     code: "PRY-01",
     projectName: "GymApp",
     imgProject: GymApp,
-    status: "offline",
+    status: "live",
     githubLink: "https://github.com/Locoyoccim/gym_frontend",
     webLink: "https://gymapp.up.railway.app/",
     skills: ["React", "TypeScript", "Django", "Python"],
@@ -35,7 +36,7 @@ export const PROJECTS = [
     projectName: "Gestión de Usuarios",
     imgProject: Users,
     status: "offline",
-    githubLink: "https://github.com/Locoyoccim/FE_Transition_Task4",
+    githubLink: null,
     webLink: "https://fetransitiontask4-production.up.railway.app/",
     skills: ["React", "Django", "Python", "PostgreSQL"],
     description:
@@ -44,3 +45,4 @@ export const PROJECTS = [
 ];
 
 export const LIVE_COUNT = PROJECTS.filter((p) => p.status === "live").length;
+export const PUBLIC_CODE_COUNT = PROJECTS.filter((p) => p.githubLink).length;
