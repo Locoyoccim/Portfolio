@@ -112,7 +112,7 @@ Ratios are against the background unless noted in `semantic.css`.
 
 - **Hero**: name and role eyebrow, H1 about what he builds, lead with the hospitality background, two actions (projects, contact), and the system blueprint (`SystemBlueprint.astro`): the real architecture pieces of both products, with a vertical layout under 48rem.
 - **Blueprint language** (site-wide, from the hero): section heads carry a full-width dimension line with end ticks and a mono index (01, 02…); screenshot frames, the contact card and callouts carry copper registration marks on two corners; in interactive cards the marks close into a full copper frame on hover or focus.
-- **Buttons**: primary fills with graphite from the left; secondary gets its border drawn clockwise in copper; quiet grows an underline from the left. The main hero CTA (`signal`) also runs a dot along its bottom edge on hover. Keyboard focus shows the same state as hover.
+- **Buttons**: primary fills with graphite from the left; secondary gets its border drawn clockwise in copper; quiet grows an underline from the left. The main hero CTA (`signal`) also runs a dot along its bottom edge on hover. Keyboard focus shows the same state as hover; pointer hover only applies on devices that can hover, so a tap never leaves a button stuck.
 - **ProductFeature / WebExperienceCard**: screenshot, title, tagline, status and stack only. The full facts table lives on the Projects page and in the case study header.
 - **ProjectMeta**: a definition list (status, role, client, period, stack, infrastructure). Infrastructure (Docker, Caddy, Netlify) is kept apart from the application stack.
 - **OwnerBand**: full-width cement band on Home for restaurant owners, with a link to nexomesa.app and a WhatsApp button.

@@ -47,11 +47,10 @@
 
 /*
  * Lines that draw themselves when they reach the viewport.
- * Mark an element with data-line="top", "bottom" or "top bottom"; its own 1px border stays the
- * source of truth (visible without JS and under reduced motion). With motion, motion.ts adds
- * .has-motion to <html>; the border is hidden and redrawn as a background that grows from the
- * left when the element gets .is-drawn. !important is needed because component styles are scoped
- * (higher specificity) and some set the background shorthand.
+ * Mark an element that has a 1px top or bottom border with data-line="top" or "bottom" (the value
+ * documents which edge; the rule below repaints whichever border the element has). The border is
+ * the no-JS and reduced-motion state. With motion, motion.ts adds .has-motion to <html> and
+ * .is-drawn to the element when it is reached.
  */
 @property --line-k {
   syntax: "<percentage>";
@@ -60,29 +59,11 @@
 }
 .has-motion [data-line] {
   --line-c: var(--line-color, var(--color-border));
-  background-repeat: no-repeat !important;
-  background-origin: border-box !important;
+  /* The element keeps its own border; border-image repaints that same 1px edge as a line that
+     grows from the left. Components never set border-image, so nothing here has to win a fight. */
+  border-image: linear-gradient(to right, var(--line-c) var(--line-k), transparent var(--line-k)) 1;
   transition: --line-k 900ms var(--ease-out) var(--line-delay, 0ms);
 }
 .has-motion [data-line]:not(.is-drawn) {
   --line-k: 0%;
-}
-.has-motion [data-line="top"] {
-  border-top-color: transparent !important;
-  background-image: linear-gradient(var(--line-c), var(--line-c)) !important;
-  background-size: var(--line-k) 1px !important;
-  background-position: 0 0 !important;
-}
-.has-motion [data-line="bottom"] {
-  border-bottom-color: transparent !important;
-  background-image: linear-gradient(var(--line-c), var(--line-c)) !important;
-  background-size: var(--line-k) 1px !important;
-  background-position: 0 100% !important;
-}
-.has-motion [data-line="top bottom"] {
-  border-top-color: transparent !important;
-  border-bottom-color: transparent !important;
-  background-image: linear-gradient(var(--line-c), var(--line-c)), linear-gradient(var(--line-c), var(--line-c)) !important;
-  background-size: var(--line-k) 1px, var(--line-k) 1px !important;
-  background-position: 0 0, 0 100% !important;
 }

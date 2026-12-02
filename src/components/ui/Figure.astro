@@ -70,10 +70,17 @@ const { src, alt, caption, sizes = "(min-width: 75rem) 75rem, 100vw", priority =
     border-bottom-width: 1px;
     clip-path: inset(calc(100% - 14px) 0 0 calc(100% - 14px));
   }
-  :global(:is(.feature, .web):is(:hover, :focus-within)) .figure__marks::before,
-  :global(:is(.feature, .web):is(:hover, :focus-within)) .figure__marks::after {
+  :global(:is(.feature, .web):focus-within) .figure__marks::before,
+  :global(:is(.feature, .web):focus-within) .figure__marks::after {
     clip-path: inset(0);
     border-color: var(--color-accent);
+  }
+  @media (hover: hover) {
+    :global(:is(.feature, .web):hover) .figure__marks::before,
+    :global(:is(.feature, .web):hover) .figure__marks::after {
+      clip-path: inset(0);
+      border-color: var(--color-accent);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .figure__marks::before,

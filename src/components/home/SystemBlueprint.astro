@@ -90,9 +90,11 @@ type Edge = {
   lw?: [number, number];
   ln?: [number, number];
   dashed?: boolean;
+  /** Wide layout only: the label is longer than its edge, so it goes half above and half below the line. */
+  split?: boolean;
 };
 const edges: Edge[] = [
-  { id: "ui-caddy", wide: "M170 90 H244", narrow: "M100 100 V150", label: s("HTTPS + SSE", "HTTPS + SSE"), lw: [207, 82], ln: [48, 128] },
+  { id: "ui-caddy", wide: "M170 90 H244", narrow: "M100 100 V150", label: s("HTTPS + SSE", "HTTPS + SSE"), lw: [207, 82], ln: [48, 128], split: true },
   { id: "agent-caddy", wide: "M184 291 H214 V118 H244", narrow: "M240 100 V150", label: s("consulta ~2 s", "polls ~2 s"), lw: [214, 200], ln: [292, 128], dashed: true },
   { id: "caddy-api", wide: "M394 97 H424", narrow: "M170 232 V300", label: s("/api", "/api"), lw: [409, 87], ln: [200, 270] },
   { id: "api-db", wide: "M525 148 V222", narrow: "M111 400 V450", label: s("NOTIFY", "NOTIFY"), lw: [556, 190], ln: [145, 428] },
@@ -166,11 +168,21 @@ const group = s("Red privada · Docker", "Private network · Docker");
 
           {edges.map((e, i) => {
             const [x, y] = (L.name === "wide" ? e.lw : e.ln) ?? [0, 0];
-            return e.label ? (
+            if (!e.label) return null;
+            if (e.split && L.name === "wide") {
+              const [above, below] = e.label[locale].split(" + ");
+              return (
+                <text x={x} y={y} text-anchor="middle" class="bp__edge-label" style={`--i:${i}`}>
+                  <tspan x={x}>{above} +</tspan>
+                  <tspan x={x} dy="21">{below}</tspan>
+                </text>
+              );
+            }
+            return (
               <text x={x} y={y} text-anchor="middle" class="bp__edge-label" style={`--i:${i}`}>
                 {e.label[locale]}
               </text>
-            ) : null;
+            );
           })}
 
           {nodes.map((n, i) => {

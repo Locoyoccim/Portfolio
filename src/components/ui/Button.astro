@@ -145,34 +145,65 @@ const buttonType = href ? undefined : ((rest as HTMLAttributes<"button">).type ?
     opacity: 0;
   }
 
-  .button--primary:not([disabled]):is(:hover, :focus-visible) {
+  /* Keyboard focus always shows the state; pointer hover only where hover exists, so a tap on a
+     touch screen does not leave a button stuck in its hover state. */
+  .button--primary:not([disabled]):focus-visible {
     color: var(--color-bg);
   }
-  .button--primary:not([disabled]):is(:hover, :focus-visible)::before {
+  .button--primary:not([disabled]):focus-visible::before {
     transform: scaleX(1);
     transform-origin: left;
   }
-  .button--secondary:not([disabled]):is(:hover, :focus-visible)::before,
-  .button--secondary:not([disabled]):is(:hover, :focus-visible)::after {
+  .button--secondary:not([disabled]):focus-visible::before,
+  .button--secondary:not([disabled]):focus-visible::after {
     opacity: 1;
     transition: none;
   }
-  .button--quiet:not([disabled]):is(:hover, :focus-visible)::after {
+  .button--quiet:not([disabled]):focus-visible::after {
     transform: scaleX(1);
     transform-origin: left;
   }
-  .button:not([disabled]):is(:hover, :focus-visible) :global(.button__after) {
+  .button:not([disabled]):focus-visible :global(.button__after) {
     transform: translateX(4px);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .button--secondary:not([disabled]):is(:hover, :focus-visible)::before {
+    .button--secondary:not([disabled]):focus-visible::before {
       animation: button-draw-tr 360ms var(--ease-out) both;
     }
-    .button--secondary:not([disabled]):is(:hover, :focus-visible)::after {
+    .button--secondary:not([disabled]):focus-visible::after {
       animation: button-draw-bl 360ms var(--ease-out) 360ms both;
     }
-    .button--signal:not([disabled]):hover::after {
-      animation: button-signal 1.4s var(--ease-out) infinite;
+  }
+  @media (hover: hover) {
+    .button--primary:not([disabled]):hover {
+      color: var(--color-bg);
+    }
+    .button--primary:not([disabled]):hover::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .button--secondary:not([disabled]):hover::before,
+    .button--secondary:not([disabled]):hover::after {
+      opacity: 1;
+      transition: none;
+    }
+    .button--quiet:not([disabled]):hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .button:not([disabled]):hover :global(.button__after) {
+      transform: translateX(4px);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .button--secondary:not([disabled]):hover::before {
+        animation: button-draw-tr 360ms var(--ease-out) both;
+      }
+      .button--secondary:not([disabled]):hover::after {
+        animation: button-draw-bl 360ms var(--ease-out) 360ms both;
+      }
+      .button--signal:not([disabled]):hover::after {
+        animation: button-signal 1.4s var(--ease-out) infinite;
+      }
     }
   }
   @media (prefers-reduced-motion: reduce) {
