@@ -28,7 +28,7 @@ function ends(fromKey: string, toKey: string) {
 }
 ---
 
-<figure class="diagram">
+<figure class="diagram" tabindex="0" role="group" aria-label={title}>
   <svg viewBox={`0 0 ${d.width} ${d.height}`} role="img" aria-labelledby={`${id}-t`}>
     <title id={`${id}-t`}>{title}</title>
     <defs>
@@ -93,6 +93,10 @@ function ends(fromKey: string, toKey: string) {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface);
+  }
+  .diagram:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
   svg {
     width: 100%;

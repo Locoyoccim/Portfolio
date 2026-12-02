@@ -27,11 +27,11 @@ const [lead, ...rest] = p.media;
 
   <div class="product__grid">
     <div class="product__text">
-      <section aria-labelledby={`${p.slug}-problem`}>
+      <div class="product__part">
         <h3 id={`${p.slug}-problem`}>{t("projects.problem")}</h3>
         <p>{p.problem[locale]}</p>
-      </section>
-      <section aria-labelledby={`${p.slug}-features`}>
+      </div>
+      <div class="product__part">
         <h3 id={`${p.slug}-features`}>{t("projects.features")}</h3>
         <ul class="checklist" role="list">
           {
@@ -43,25 +43,25 @@ const [lead, ...rest] = p.media;
             ))
           }
         </ul>
-      </section>
+      </div>
       {
         planned.length > 0 && (
-          <section aria-labelledby={`${p.slug}-planned`}>
+          <div class="product__part">
             <h3 id={`${p.slug}-planned`}>{t("projects.planned")}</h3>
             <ul class="plain">
               {planned.map((f) => <li>{f.text[locale]}</li>)}
             </ul>
-          </section>
+          </div>
         )
       }
       {
         p.scope && (
-          <section aria-labelledby={`${p.slug}-scope`}>
+          <div class="product__part">
             <h3 id={`${p.slug}-scope`}>{t("projects.scope")}</h3>
             <ul class="plain">
               {p.scope.map((s) => <li>{s[locale]}</li>)}
             </ul>
-          </section>
+          </div>
         )
       }
     </div>
@@ -129,7 +129,7 @@ const [lead, ...rest] = p.media;
     display: grid;
     gap: var(--space-6);
   }
-  .product__text section {
+  .product__part {
     display: grid;
     gap: var(--space-3);
   }
