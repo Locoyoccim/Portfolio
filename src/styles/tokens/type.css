@@ -1,9 +1,14 @@
 :root {
   --font-display: "Sora Variable", "Sora Fallback", system-ui, sans-serif;
   --font-body: "Inter Variable", "Inter Fallback", system-ui, sans-serif;
-  /* Metadata and blueprint labels (stack, dates, protocols). System face: no extra download. */
-  --font-mono: ui-monospace, monospace;
+  /*
+   * Metadata and blueprint labels (stack, dates, protocols). System faces only, no download.
+   * ui-monospace is Safari-only, so the named faces keep Chrome/Firefox/Windows/Linux off Courier.
+   */
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
+  /* Fixed micro step for labels set in mono (tags, section index). Below body size on purpose; never for prose. */
+  --text-xs: 0.8125rem;
   /* Fluid scale, 360px → 1440px viewport. */
   --text-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
   --text-base: clamp(1rem, 0.96rem + 0.19vw, 1.125rem);

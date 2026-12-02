@@ -45,7 +45,7 @@ typography:
     fontSize: "clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem)"
     fontWeight: 400
   mono:
-    fontFamily: "ui-monospace, monospace"
+    fontFamily: "ui-monospace, SF Mono, Menlo, Consolas, Liberation Mono, monospace"
     fontSize: "0.8125rem"
     fontWeight: 500
 spacing:
@@ -95,7 +95,9 @@ Ratios are against the background unless noted in `semantic.css`.
 
 - **Sora** (display): headings, eyebrows, nav, buttons. Tight tracking (-0.025em), line height 1.1.
 - **Inter** (body): paragraphs, tables, form text. Line height 1.6, measure 62ch.
-- **System monospace** (`--font-mono`, no download): blueprint labels and metadata only — stack tags, dates on Experience, section indexes, protocol labels in diagrams. Never for prose or headings.
+- **System monospace** (`--font-mono`: ui-monospace, SF Mono, Menlo, Consolas, Liberation Mono; no download): blueprint labels and metadata only — stack tags, dates on Experience, section indexes, protocol labels in diagrams. Never for prose or headings. The named faces matter: `ui-monospace` alone works only in Safari and everything else falls back to Courier.
+- **Micro step** `--text-xs` (0.8125rem, fixed): mono labels only (tags, section index). Everything readable as text starts at `--text-sm`.
+- SVG diagram labels are sized in viewBox units (11–15px), so they scale with the drawing, not with the root font size.
 - Fluid scale from 360px to 1440px viewports: `--text-sm` to `--text-3xl`.
 - The hero H1 has its own clamp (2rem → 3.5rem) and max 20ch, so it stays within three lines.
 
