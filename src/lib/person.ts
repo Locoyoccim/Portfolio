@@ -1,3 +1,5 @@
+import { products } from "../content/projects";
+
 /** Verified public profile data, shared by JSON-LD, footer and contact page. */
 export const person = {
   name: "Carlos Antonio Hernández Robles",
@@ -31,8 +33,13 @@ export function personJsonLd(url: string) {
     "@context": "https://schema.org",
     "@type": "Person",
     name: person.name,
+    alternateName: person.shortName,
     jobTitle: person.jobTitle,
     url,
+    // The place the site already states on every page (footer, About).
+    address: { "@type": "PostalAddress", addressLocality: "Tequila", addressRegion: "Jalisco", addressCountry: "MX" },
+    // Only what the two products actually run on, same list as the About page.
+    knowsAbout: [...new Set(products.flatMap((p) => [...p.stack, ...(p.infra ?? [])]))],
     sameAs: [person.github, person.linkedin],
   };
 }

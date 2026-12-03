@@ -18,7 +18,7 @@ const t = useTranslations(locale);
 const stack = [...new Set(products.flatMap((p) => [...p.stack, ...(p.infra ?? [])]))];
 ---
 
-<PageLayout locale={locale} page={{ route: "about" }} heading={t("about.title")} lead={t("about.lead")} description={t("about.description")}>
+<PageLayout locale={locale} page={{ route: "about" }} heading={t("about.title")} title={t("about.metaTitle")} lead={t("about.lead")} description={t("about.description")}>
   <div class="about container">
     <!-- Role and place are in the lead above; the story does not repeat them in a facts card. -->
     <div class="about__story">
